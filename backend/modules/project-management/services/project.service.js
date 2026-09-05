@@ -87,7 +87,22 @@ class ProjectService {
       throw new Error(`Error fetching projects: ${error.message}`);
     }
   }
+  async getProjectNames() {
+    try {
+      const { data, error } = await supabase
+        .from("projects")
+        .select("id, name")
+        .order("updated_at", { ascending: false });
 
+      if (error) {
+        throw error;
+      }
+
+      return data;
+    } catch (error) {
+      throw new Error(`Error fetching project names: ${error.message}`);
+    }
+  }
   /**
    * Gets a single project by ID with relations
    * @param {string} id - Project UUID

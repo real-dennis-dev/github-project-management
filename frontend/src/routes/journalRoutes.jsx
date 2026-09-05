@@ -27,6 +27,9 @@ const JournalChart = React.lazy(() =>
 const JournalDashboard = React.lazy(() =>
   import("../components/journal/JournalDashboard")
 );
+const JournalNewEntrySelector = React.lazy(() =>
+  import("../components/journal/JournalNewEntrySelector")
+);
 
 const LoadingFallback = () => (
   <div className="flex items-center justify-center min-h-[400px]">
@@ -44,6 +47,10 @@ const journalRoutes = [
   {
     path: "/journal",
     element: withSuspense(JournalDashboard), // or a project-picker page
+  },
+  {
+    path: "journal/new",
+    element: withSuspense(JournalNewEntrySelector),
   },
   {
     path: "/projects/:projectId/journal",

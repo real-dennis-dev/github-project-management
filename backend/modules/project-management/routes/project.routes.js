@@ -96,6 +96,23 @@ router.get(
 
 /**
  * @swagger
+ * /api/projects/names:
+ *   get:
+ *     summary: Get all project names and IDs
+ *     tags: [Projects]
+ *     description: Returns all projects containing only their ID and name, sorted by most recently updated.
+ *     responses:
+ *       200:
+ *         description: List of projects
+ */
+router.get(
+  "/projects/names",
+  AuthMiddleware.authenticate,
+  projectController.getProjectNames
+);
+
+/**
+ * @swagger
  * /api/projects:
  *   post:
  *     summary: Create a new project

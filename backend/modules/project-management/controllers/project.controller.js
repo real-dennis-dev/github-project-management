@@ -41,16 +41,28 @@ class ProjectController {
         }
       );
     } catch (error) {
-      console.error("ERROR IN getAllProjects:");
-      console.error(error);
-      console.error("MESSAGE:", error.message);
-      console.error("STACK:", error.stack);
-      logger.error("Error in getAllProjects:", error);
-
       next(error);
     }
   }
 
+  async getProjectNames(req, res, next) {
+    try {
+      const projects = await projectService.getProjectNames();
+
+      logger.info(`Fetched ${projects.length} project names`, {
+        userId: req.user?.id,
+      });
+
+      return response.sendSuccess(
+        res,
+        projects,
+        "Projects fetched successfully",
+        200
+      );
+    } catch (error) {
+      next(error);
+    }
+  }
   /**
    * GET /api/projects/:id
    * Get project by ID with relations

@@ -33,6 +33,7 @@ const releasesRoutes = [
     path: "projects/:projectId/releases/stats",
     element: <ReleaseStats />,
   },
+
   {
     path: "projects/:projectId/milestones",
     element: <MilestoneList />,
