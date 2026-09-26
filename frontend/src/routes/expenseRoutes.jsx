@@ -29,6 +29,10 @@ const ExpenseExport = React.lazy(() =>
   import("../components/expenses/ExpenseExport")
 );
 
+const NewExpense = React.lazy(() =>
+  import("../components/expenses/NewExpense")
+);
+
 const LoadingFallback = () => (
   <div className="flex justify-center items-center min-h-[400px]">
     <LoadingSpinner size="lg" />
@@ -45,6 +49,10 @@ const expenseRoutes = [
   {
     path: "expenses",
     element: withSuspense(ExpensesDashboard),
+  },
+  {
+    path: "expenses/new",
+    element: withSuspense(NewExpense),
   },
   {
     path: "expenses/summary",

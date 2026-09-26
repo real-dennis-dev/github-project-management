@@ -491,26 +491,25 @@ class JournalService {
       }
 
       /*
-       * ---------------------------------------------------------
-       * 1. Get projects belonging to the authenticated user
-       * ---------------------------------------------------------
+       * =========================================================
+       * 1. GET ALL PROJECTS OWNED BY THE USER
+       * =========================================================
        *
-       * This assumes projects.owner_id identifies the project owner.
+       * There are no members.
        *
-       * If your application uses project_members instead,
-       * replace this query with your membership query.
+       * A project belongs to a user through owner_id.
        */
       const { data: projects, error: projectsError } = await supabase
         .from("projects")
         .select(
           `
-          id,
-          name,
-          description,
-          owner_id,
-          created_at,
-          updated_at
-        `
+        id,
+        name,
+        description,
+        owner_id,
+        created_at,
+        updated_at
+      `
         )
         .eq("owner_id", userId)
         .order("updated_at", {
@@ -526,10 +525,19 @@ class JournalService {
         throw new Error("Failed to fetch user projects");
       }
 
-      if (!projects || projects.length === 0) {
+      const userProjects = projects || [];
+
+      /*
+       * =========================================================
+       * 2. NO PROJECTS
+       * =========================================================
+       */
+      if (userProjects.length === 0) {
         return {
           stats: this.getEmptyDashboardStats(),
+
           projects: [],
+
           pagination: {
             page,
             limit,
@@ -539,12 +547,27 @@ class JournalService {
         };
       }
 
-      const projectIds = projects.map((project) => project.id);
+      /*
+       * =========================================================
+       * 3. PROJECT IDS
+       * =========================================================
+       */
+      const projectIds = userProjects.map((project) => project.id);
 
       /*
-       * ---------------------------------------------------------
-       * 2. Get all journal entries for those projects
-       * ---------------------------------------------------------
+       * =========================================================
+       * 4. GET JOURNALS
+       * =========================================================
+       *
+       * IMPORTANT:
+       *
+       * Every journal MUST belong to one of the user's projects.
+       *
+       * There is intentionally NO support for:
+       *
+       * project_id = null
+       *
+       * or "general journals".
        */
       let journalQuery = supabase
         .from("daily_journal")
@@ -554,6 +577,9 @@ class JournalService {
           ascending: false,
         });
 
+      /*
+       * Optional date filters
+       */
       if (fromDate) {
         journalQuery = journalQuery.gte("entry_date", fromDate);
       }
@@ -576,61 +602,95 @@ class JournalService {
       const journalEntries = entries || [];
 
       /*
-       * ---------------------------------------------------------
-       * 3. Group journal entries by project
-       * ---------------------------------------------------------
+       * =========================================================
+       * 5. GROUP JOURNALS BY PROJECT
+       * =========================================================
+       *
+       * Initialize EVERY project first.
+       *
+       * This guarantees that projects with zero journals are
+       * still returned.
        */
       const entriesByProject = {};
 
-      for (const projectId of projectIds) {
-        entriesByProject[projectId] = [];
+      for (const project of userProjects) {
+        entriesByProject[project.id] = [];
       }
 
       for (const entry of journalEntries) {
+        /*
+         * Safety check.
+         *
+         * A journal without project_id should never exist,
+         * but we don't allow it into project statistics.
+         */
+        if (!entry.project_id) {
+          logger.warn(`Journal ${entry.id} has no project_id and was ignored`);
+
+          continue;
+        }
+
+        /*
+         * Only process journals belonging to the user's projects.
+         */
         if (!entriesByProject[entry.project_id]) {
-          entriesByProject[entry.project_id] = [];
+          continue;
         }
 
         entriesByProject[entry.project_id].push(entry);
       }
 
       /*
-       * ---------------------------------------------------------
-       * 4. Calculate GLOBAL statistics
-       * ---------------------------------------------------------
+       * =========================================================
+       * 6. GLOBAL STATISTICS
+       * =========================================================
        */
-      const totalEntries = journalEntries.length;
+      const totalEntries = journalEntries.filter(
+        (entry) => entry.project_id && entriesByProject[entry.project_id]
+      ).length;
 
-      const projectsWithEntries = projects.filter(
+      /*
+       * Projects that have at least one journal
+       */
+      const projectsWithEntries = userProjects.filter(
         (project) =>
           entriesByProject[project.id] &&
           entriesByProject[project.id].length > 0
       ).length;
 
-      const projectsWithoutEntries = projects.length - projectsWithEntries;
+      const projectsWithoutEntries = userProjects.length - projectsWithEntries;
 
-      const withFinished = journalEntries.filter(
+      /*
+       * =========================================================
+       * 7. COMPLETION STATISTICS
+       * =========================================================
+       */
+      const validEntries = journalEntries.filter(
+        (entry) => entry.project_id && entriesByProject[entry.project_id]
+      );
+
+      const withFinished = validEntries.filter(
         (entry) => entry.finished_today && entry.finished_today.trim()
       ).length;
 
-      const withProblems = journalEntries.filter(
+      const withProblems = validEntries.filter(
         (entry) => entry.problems && entry.problems.trim()
       ).length;
 
-      const withPlans = journalEntries.filter(
+      const withPlans = validEntries.filter(
         (entry) => entry.tomorrow_plan && entry.tomorrow_plan.trim()
       ).length;
 
-      const withNotes = journalEntries.filter(
+      const withNotes = validEntries.filter(
         (entry) => entry.notes && entry.notes.trim()
       ).length;
 
       /*
-       * ---------------------------------------------------------
-       * 5. Global mood statistics
-       * ---------------------------------------------------------
+       * =========================================================
+       * 8. GLOBAL MOOD STATISTICS
+       * =========================================================
        */
-      const moodDistribution = journalEntries.reduce((acc, entry) => {
+      const moodDistribution = validEntries.reduce((acc, entry) => {
         const mood = entry.mood || "😐";
 
         acc[mood] = (acc[mood] || 0) + 1;
@@ -638,28 +698,28 @@ class JournalService {
         return acc;
       }, {});
 
-      const moodTrend = JournalUtils.calculateMoodTrend(journalEntries);
+      const moodTrend = JournalUtils.calculateMoodTrend(validEntries);
 
       /*
-       * ---------------------------------------------------------
-       * 6. Global streak
-       * ---------------------------------------------------------
+       * =========================================================
+       * 9. GLOBAL STREAK
+       * =========================================================
        */
-      const streak = JournalUtils.calculateStreak(journalEntries);
+      const streak = JournalUtils.calculateStreak(validEntries);
 
       /*
-       * ---------------------------------------------------------
-       * 7. Latest journal activity
-       * ---------------------------------------------------------
+       * =========================================================
+       * 10. LATEST JOURNAL
+       * =========================================================
        */
-      const latestEntry = journalEntries.length > 0 ? journalEntries[0] : null;
+      const latestEntry = validEntries.length > 0 ? validEntries[0] : null;
 
       /*
-       * ---------------------------------------------------------
-       * 8. Oldest journal activity
-       * ---------------------------------------------------------
+       * =========================================================
+       * 11. OLDEST JOURNAL
+       * =========================================================
        */
-      const sortedAscending = [...journalEntries].sort(
+      const sortedAscending = [...validEntries].sort(
         (a, b) => new Date(a.entry_date) - new Date(b.entry_date)
       );
 
@@ -667,13 +727,17 @@ class JournalService {
         sortedAscending.length > 0 ? sortedAscending[0] : null;
 
       /*
-       * ---------------------------------------------------------
-       * 9. Build statistics for EVERY project
-       * ---------------------------------------------------------
+       * =========================================================
+       * 12. BUILD PROJECT STATISTICS
+       * =========================================================
        */
-      const projectStats = projects.map((project) => {
+      const projectStats = userProjects.map((project) => {
         const projectEntries = entriesByProject[project.id] || [];
 
+        /*
+         * Because journals are already ordered DESC,
+         * the first entry is the latest.
+         */
         const projectLatestEntry =
           projectEntries.length > 0 ? projectEntries[0] : null;
 
@@ -705,12 +769,13 @@ class JournalService {
       });
 
       /*
-       * ---------------------------------------------------------
-       * 10. Sort projects by latest journal activity
-       * ---------------------------------------------------------
+       * =========================================================
+       * 13. SORT PROJECTS
+       * =========================================================
        *
-       * Projects with journal activity come first.
-       * Projects without entries are placed at the bottom.
+       * Projects with journal activity appear first.
+       *
+       * Projects with no journals appear at the bottom.
        */
       projectStats.sort((a, b) => {
         const dateA = a.latestActivity
@@ -725,25 +790,27 @@ class JournalService {
       });
 
       /*
-       * ---------------------------------------------------------
-       * 11. Paginate project statistics
-       * ---------------------------------------------------------
+       * =========================================================
+       * 14. PAGINATE PROJECTS
+       * =========================================================
        */
       const totalProjects = projectStats.length;
 
-      const from = (page - 1) * limit;
+      const from = (Number(page) - 1) * Number(limit);
 
-      const paginatedProjects = projectStats.slice(from, from + limit);
+      const paginatedProjects = projectStats.slice(from, from + Number(limit));
 
       /*
-       * ---------------------------------------------------------
-       * 12. Build dashboard statistics
-       * ---------------------------------------------------------
+       * =========================================================
+       * 15. BUILD GLOBAL DASHBOARD STATS
+       * =========================================================
        */
       const stats = {
         projects: {
-          total: projects.length,
+          total: userProjects.length,
+
           withEntries: projectsWithEntries,
+
           withoutEntries: projectsWithoutEntries,
         },
 
@@ -753,7 +820,9 @@ class JournalService {
           latestEntry: latestEntry
             ? {
                 id: latestEntry.id,
+
                 projectId: latestEntry.project_id,
+
                 date: latestEntry.entry_date,
               }
             : null,
@@ -761,7 +830,9 @@ class JournalService {
           oldestEntry: oldestEntry
             ? {
                 id: oldestEntry.id,
+
                 projectId: oldestEntry.project_id,
+
                 date: oldestEntry.entry_date,
               }
             : null,
@@ -787,6 +858,7 @@ class JournalService {
 
         mood: {
           distribution: moodDistribution,
+
           trend: moodTrend,
         },
 
@@ -803,16 +875,26 @@ class JournalService {
         },
       };
 
+      /*
+       * =========================================================
+       * 16. RETURN
+       * =========================================================
+       *
+       * SAME RETURN SHAPE as your existing implementation.
+       */
       return {
         stats,
 
         projects: paginatedProjects,
 
         pagination: {
-          page,
-          limit,
+          page: Number(page),
+
+          limit: Number(limit),
+
           total: totalProjects,
-          totalPages: Math.ceil(totalProjects / limit),
+
+          totalPages: Math.ceil(totalProjects / Number(limit)),
         },
       };
     } catch (error) {

@@ -1,7 +1,7 @@
 // src/components/common/ProjectSelect.jsx
 import React from "react";
 import { useProjects } from "../../hooks/useProjects";
-import { LoadingSpinner } from "./"; // adjust path
+import { LoadingSpinner } from "../common";
 
 const ProjectSelect = ({
   value,

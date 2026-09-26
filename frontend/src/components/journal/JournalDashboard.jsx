@@ -1,8 +1,9 @@
 // src/components/journal/JournalDashboard.jsx
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useJournalDashboard } from "../../hooks/useJournalDashboard";
 import { useToast } from "../../hooks/useToast";
+import ProjectSelect from "../projects/ProjectSelect";
 import {
   LoadingSpinner,
   Alert,
@@ -24,6 +25,7 @@ import {
   ClipboardList,
   FileText,
   RefreshCw,
+  Plus,
   ChevronRight,
   Smile,
   Meh,
@@ -46,6 +48,7 @@ const JournalDashboard = () => {
   const [limit] = useState(10);
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
+  const [selectedProjectId, setSelectedProjectId] = useState("");
 
   const {
     stats,
@@ -92,6 +95,7 @@ const JournalDashboard = () => {
     { id: "overview", label: "Overview", icon: LayoutDashboard },
     { id: "projects", label: "Projects", icon: Building2 },
     { id: "analytics", label: "Analytics", icon: BarChart3 },
+    { id: "create-journal", label: "Create Journal", icon: Plus },
   ];
 
   if (isLoading && !stats) {
@@ -714,6 +718,49 @@ const JournalDashboard = () => {
     );
   };
 
+  // 2. Render Create Journal Tab
+  const renderCreateJournal = () => {
+    return (
+      <div className="space-y-6 max-w-xl mx-auto">
+        <div className="bg-neutral-100 border border-neutral-300 rounded-lg p-6">
+          <h3 className="text-lg font-semibold text-neutral-900 mb-2">
+            Create New Journal Entry
+          </h3>
+          <p className="text-sm text-neutral-600 mb-6">
+            Select a project to write a new journal entry for.
+          </p>
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-neutral-700 mb-1">
+                Select Project
+              </label>
+              <ProjectSelect
+                value={selectedProjectId}
+                onChange={(val) => setSelectedProjectId(val)}
+                placeholder="Choose a project..."
+              />
+            </div>
+
+            <Link
+              to={
+                selectedProjectId
+                  ? `/projects/${selectedProjectId}/journal/new`
+                  : "#"
+              }
+              className={!selectedProjectId ? "pointer-events-none" : ""}
+            >
+              <Button className="w-full mt-4" disabled={!selectedProjectId}>
+                Create Entry
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // 3. Update renderContent switch block
   const renderContent = () => {
     switch (activeTab) {
       case "overview":
@@ -722,6 +769,8 @@ const JournalDashboard = () => {
         return renderProjects();
       case "analytics":
         return renderAnalytics();
+      case "create-journal":
+        return renderCreateJournal();
       default:
         return renderOverview();
     }

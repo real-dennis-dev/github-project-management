@@ -59,6 +59,7 @@ class ProjectController {
         "Projects fetched successfully",
         200
       );
+      console.log("Project names response:", projects);
     } catch (error) {
       next(error);
     }

@@ -27,6 +27,7 @@ import {
   Calendar,
   ArrowUpRight,
   ArrowDownRight,
+  Plus,
 } from "lucide-react";
 
 // Import existing components (reused with dashboard data)
@@ -715,6 +716,9 @@ const ExpensesDashboard = () => {
           </p>
         </div>
         <div className="flex items-center space-x-3">
+          <Button variant="primary" onClick={() => navigate("/expenses/new")}>
+            <Plus w-4 h-4 mr-2 /> New Expense
+          </Button>
           <Button
             variant="ghost"
             size="sm"

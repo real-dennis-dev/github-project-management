@@ -149,6 +149,7 @@ class ProjectService {
   }
   async getProjectNames() {
     const response = await axiosInstance.get(`/projects/names`);
+    console.log("Project names response:", response.data);
     return response.data;
   }
 }

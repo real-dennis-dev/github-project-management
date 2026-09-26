@@ -22,6 +22,7 @@ const PROJECT_KEYS = {
   subtasks: (featureId, params) => ["subtasks", featureId, params],
   subtask: (id) => ["subtask", id],
   stats: (projectId) => ["project-stats", projectId],
+  projectNames: () => ["project-names"],
 };
 
 const getErrorMessage = (error, fallback) => {
@@ -118,6 +119,12 @@ export const useProjects = () => {
     queryFn: () => projectService.getSubtasks(null, {}),
 
     enabled: false,
+  });
+
+  const projectNamesQuery = useQuery({
+    queryKey: PROJECT_KEYS.projectNames(),
+    queryFn: () => projectService.getProjectNames(),
+    staleTime: 1000 * 60 * 5, // 5 min
   });
 
   /*
@@ -844,6 +851,12 @@ export const useProjects = () => {
     reset,
     setFilters,
     setPagination,
+
+    // Project names query
+    projectNames: projectNamesQuery.data?.data ?? projectNamesQuery.data ?? [],
+    isProjectNamesLoading: projectNamesQuery.isLoading,
+    isProjectNamesError: projectNamesQuery.isError,
+    refetchProjectNames: projectNamesQuery.refetch,
   };
 };
 

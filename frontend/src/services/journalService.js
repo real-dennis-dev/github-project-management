@@ -36,7 +36,7 @@ class JournalService {
   async createEntry(projectId, data) {
     const response = await axiosInstance.post(
       `/projects/${projectId}/journal`,
-      data
+      { ...data, project_id: projectId }
     );
     return response.data;
   }
@@ -87,6 +87,7 @@ class JournalService {
     const response = await axiosInstance.get(`/daily-journal/stats`, {
       params,
     });
+    console.log("dasboard data", response);
     return response.data;
   }
 }
