@@ -918,6 +918,8 @@ export const useDocumentationKnowledge = ({
 
     search,
 
+    setSearchResults,
+
     /**
      * Mutations
      */

@@ -171,19 +171,19 @@ const ExpensesDashboard = () => {
         label: "Average",
         value: statistics?.formatted_average || "$0.00",
         icon: TrendingUp,
-        color: "text-info-500",
+        color: "text-info",
       },
       {
         label: "Total Count",
         value: statistics?.count || 0,
         icon: Receipt,
-        color: "text-success-500",
+        color: "text-success",
       },
       {
         label: "Recurring Total",
         value: statistics?.formatted_recurring_total || "$0.00",
         icon: Repeat,
-        color: "text-warning-500",
+        color: "text-warning",
       },
       {
         label: "This Month",
@@ -225,17 +225,17 @@ const ExpensesDashboard = () => {
                     {stat.change !== undefined && (
                       <div className="flex items-center space-x-1 mt-0.5">
                         {isPositive && (
-                          <ArrowUpRight className="w-3 h-3 text-success-500" />
+                          <ArrowUpRight className="w-3 h-3 text-success" />
                         )}
                         {isNegative && (
-                          <ArrowDownRight className="w-3 h-3 text-error-500" />
+                          <ArrowDownRight className="w-3 h-3 text-error" />
                         )}
                         <span
                           className={`text-xs ${
                             isPositive
-                              ? "text-success-500"
+                              ? "text-success"
                               : isNegative
-                              ? "text-error-500"
+                              ? "text-error"
                               : "text-neutral-500"
                           }`}
                         >
@@ -311,7 +311,7 @@ const ExpensesDashboard = () => {
                 <Badge variant="info" size="sm">
                   {topExpense.category_label || topExpense.category}
                 </Badge>
-                <span className="text-lg font-bold text-error-500">
+                <span className="text-lg font-bold text-error">
                   {topExpense.formatted_amount ||
                     formatCurrency(topExpense.amount)}
                 </span>
@@ -436,7 +436,7 @@ const ExpensesDashboard = () => {
           <SearchBar
             value={searchTerm}
             onChange={(e) => handleSearch(e.target.value)}
-            placeholder="Search expenses by description or vendor..."
+            placeholder="Search expenses by vendor..."
             className="flex-1"
           />
           <ExpenseFilters onFilterChange={handleFilterChange} />
@@ -574,9 +574,9 @@ const ExpensesDashboard = () => {
                 <p
                   className={`text-xl font-bold ${
                     statistics.monthly_change_percentage > 0
-                      ? "text-success-500"
+                      ? "text-success"
                       : statistics.monthly_change_percentage < 0
-                      ? "text-error-500"
+                      ? "text-error"
                       : "text-neutral-500"
                   }`}
                 >
@@ -748,7 +748,7 @@ const ExpensesDashboard = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-t-lg transition-colors ${
                   activeTab === tab.id
-                    ? "bg-primary-500 text-white"
+                    ? "bg-primary-500 text-brand-black"
                     : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-200"
                 }`}
               >

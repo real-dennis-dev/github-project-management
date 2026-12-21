@@ -631,19 +631,23 @@ class TechDebtService {
   /**
    * Gets global tech debt statistics for the dashboard.
    *
-   * Unlike getTechDebtStatistics(), this method does NOT accept
-   * a project ID. It aggregates tech debt across all projects.
+   * Results are scoped to the projects owned by the authenticated
+   * user unless the user is an admin.
    *
    * @param {Object} options
    * @param {number} options.page
    * @param {number} options.limit
+   * @param {string} [userId] Authenticated user id (for tenant scoping)
+   * @param {string} [userRole] Authenticated user role
    * @returns {Promise<Object>}
    */
-  async getGlobalTechDebtStats(options = {}) {
+  async getGlobalTechDebtStats(options = {}, userId, userRole) {
     try {
       const { page = 1, limit = 20 } = options;
 
-      const cacheKey = `tech_debt:global:stats:${page}:${limit}`;
+      const cacheKey = `tech_debt:global:stats:${
+        userId || "anonymous"
+      }:${page}:${limit}`;
 
       // -----------------------------------------
       // Cache
@@ -656,13 +660,42 @@ class TechDebtService {
       }
 
       // -----------------------------------------
+      // Tenant scoping
+      // Resolve the project ids owned by the user
+      // unless the caller is an admin.
+      // -----------------------------------------
+
+      let ownerProjectIds = null;
+
+      if (userId && userRole !== "admin") {
+        const { data: ownedProjects, error: ownerError } = await supabase
+          .from("projects")
+          .select("id")
+          .eq("owner_id", userId);
+
+        if (ownerError) {
+          logger.error(
+            "Error fetching owned projects for tech debt stats:",
+            ownerError
+          );
+
+          throw new Error("Failed to resolve accessible projects");
+        }
+
+        ownerProjectIds = (ownedProjects || []).map((project) => project.id);
+      }
+
+      // -----------------------------------------
       // Fetch dashboard data
       // -----------------------------------------
 
       const from = (page - 1) * limit;
       const to = from + limit - 1;
 
-      const { data, error, count } = await supabase
+      const userOwnsNoProjects =
+        Array.isArray(ownerProjectIds) && ownerProjectIds.length === 0;
+
+      let paginatedQuery = supabase
         .from("tech_debt")
         .select(
           `
@@ -681,25 +714,30 @@ class TechDebtService {
         })
         .range(from, to);
 
-      if (error) {
-        logger.error("Error fetching global tech debt statistics:", error);
-
-        throw new Error("Failed to fetch global tech debt statistics");
-      }
-
-      // -----------------------------------------
-      // Get ALL records for aggregate statistics
-      // -----------------------------------------
-
-      const { data: allTechDebt, error: aggregateError } = await supabase.from(
-        "tech_debt"
-      ).select(`
+      let aggregateQuery = supabase.from("tech_debt").select(`
         *,
         projects (
           id,
           name
         )
       `);
+
+      if (ownerProjectIds) {
+        paginatedQuery = paginatedQuery.in("project_id", ownerProjectIds);
+        aggregateQuery = aggregateQuery.in("project_id", ownerProjectIds);
+      }
+
+      const [{ data, error, count }, aggregateResult] = userOwnsNoProjects
+        ? [{ data: [], error: null, count: 0 }, { data: [], error: null }]
+        : await Promise.all([paginatedQuery, aggregateQuery]);
+
+      const { data: allTechDebt, error: aggregateError } = aggregateResult;
+
+      if (error) {
+        logger.error("Error fetching global tech debt statistics:", error);
+
+        throw new Error("Failed to fetch global tech debt statistics");
+      }
 
       if (aggregateError) {
         logger.error(

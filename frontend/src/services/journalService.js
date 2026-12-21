@@ -87,7 +87,6 @@ class JournalService {
     const response = await axiosInstance.get(`/daily-journal/stats`, {
       params,
     });
-    console.log("dasboard data", response);
     return response.data;
   }
 }

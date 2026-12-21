@@ -20,20 +20,20 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800">
+    <footer className="bg-neutral-200 border-t border-neutral-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-lg bg-primary-500 flex items-center justify-center">
-                <span className="text-white font-bold text-lg">P</span>
+                <span className="text-brand-black font-bold text-lg">P</span>
               </div>
-              <span className="text-xl font-bold text-neutral-900 dark:text-white">
+              <span className="text-xl font-bold text-neutral-900">
                 Proj<span className="text-primary-500">Mate</span>
               </span>
             </Link>
-            <p className="text-neutral-600 dark:text-neutral-400 text-sm max-w-md">
+            <p className="text-neutral-600 text-sm max-w-md">
               Streamline your project management with powerful tools for
               tracking expenses, technical debt, GitHub integration, and more.
             </p>
@@ -79,14 +79,14 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-semibold text-neutral-900 uppercase tracking-wider mb-4">
               Product
             </h3>
             <ul className="space-y-2">
               <li>
                 <Link
                   to="/features"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Features
                 </Link>
@@ -94,7 +94,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/pricing"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Pricing
                 </Link>
@@ -102,7 +102,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/docs"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Documentation
                 </Link>
@@ -110,7 +110,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/changelog"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Changelog
                 </Link>
@@ -120,14 +120,14 @@ const Footer = () => {
 
           {/* Support */}
           <div>
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-semibold text-neutral-900 uppercase tracking-wider mb-4">
               Support
             </h3>
             <ul className="space-y-2">
               <li>
                 <Link
                   to="/help"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Help Center
                 </Link>
@@ -135,7 +135,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/contact"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Contact Us
                 </Link>
@@ -143,7 +143,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/privacy"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -151,7 +151,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/terms"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
+                  className="text-neutral-600 hover:text-primary-500 dark:hover:text-primary-400 text-sm transition-colors"
                 >
                   Terms of Service
                 </Link>
@@ -161,9 +161,9 @@ const Footer = () => {
         </div>
 
         {/* Contact Info */}
-        <div className="mt-8 pt-8 border-t border-neutral-200 dark:border-neutral-800">
+        <div className="mt-8 pt-8 border-t border-neutral-300">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-600 dark:text-neutral-400">
+            <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-600">
               <span className="flex items-center gap-2">
                 <FontAwesomeIcon icon={faEnvelope} className="w-4 h-4" />
                 support@projmate.com
@@ -177,7 +177,7 @@ const Footer = () => {
                 123 Tech Street, SF, CA 94105
               </span>
             </div>
-            <p className="text-sm text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
+            <p className="text-sm text-neutral-500 flex items-center gap-1">
               Made with{" "}
               <FontAwesomeIcon icon={faHeart} className="w-4 h-4 text-error" />{" "}
               &copy; {currentYear} ProjMate

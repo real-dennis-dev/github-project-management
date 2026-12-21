@@ -4,19 +4,27 @@ const logger = require("../../../common/config/logger");
 
 class DecisionRiskStatsService {
   /**
-   * Get dashboard statistics and unified activity feed across all projects.
+   * Get dashboard statistics and unified activity feed.
+   *
+   * By default the results are scoped to the projects owned by the
+   * authenticated user. Admins (role "admin") receive unscoped,
+   * platform-wide statistics.
    *
    * @param {Object} options
+   * @param {string} options.projectId Optional project filter
    * @param {string} options.decisionImpact
    * @param {string} options.riskLevel
    * @param {string} options.riskStatus
    * @param {Date} options.fromDate
    * @param {Date} options.toDate
    * @param {number} options.months
+   * @param {string} [userId] Authenticated user id (for tenant scoping)
+   * @param {string} [userRole] Authenticated user role
    */
-  async getDecisionRiskStats(options = {}) {
+  async getDecisionRiskStats(options = {}, userId, userRole) {
     try {
       const {
+        projectId,
         decisionImpact,
         riskLevel,
         riskStatus,
@@ -26,7 +34,38 @@ class DecisionRiskStatsService {
       } = options;
 
       // --------------------------------------------------
-      // DECISIONS QUERY (Removed projectId scope)
+      // TENANT SCOPING
+      // Resolve the project ids owned by the user unless the
+      // caller is an admin (admins see all projects).
+      // --------------------------------------------------
+
+      let ownerProjectIds = null;
+
+      if (userId && userRole !== "admin") {
+        const { data: ownedProjects, error: ownerError } = await supabase
+          .from("projects")
+          .select("id")
+          .eq("owner_id", userId);
+
+        if (ownerError) {
+          logger.error(
+            "DecisionRiskStatsService owner projects query error:",
+            ownerError
+          );
+
+          throw new Error("Failed to resolve accessible projects");
+        }
+
+        ownerProjectIds = (ownedProjects || []).map((project) => project.id);
+
+        // Short-circuit: user owns no projects at all.
+        if (ownerProjectIds.length === 0) {
+          return this.buildEmptyStats(months);
+        }
+      }
+
+      // --------------------------------------------------
+      // DECISIONS QUERY
       // --------------------------------------------------
 
       let decisionsQuery = supabase.from("decisions").select(`
@@ -37,6 +76,14 @@ class DecisionRiskStatsService {
           decision_date,
           created_at
         `);
+
+      if (projectId) {
+        decisionsQuery = decisionsQuery.eq("project_id", projectId);
+      }
+
+      if (ownerProjectIds) {
+        decisionsQuery = decisionsQuery.in("project_id", ownerProjectIds);
+      }
 
       if (decisionImpact) {
         decisionsQuery = decisionsQuery.eq("impact", decisionImpact);
@@ -51,7 +98,7 @@ class DecisionRiskStatsService {
       }
 
       // --------------------------------------------------
-      // RISKS QUERY (Removed projectId scope)
+      // RISKS QUERY
       // --------------------------------------------------
 
       let risksQuery = supabase.from("risks").select(`
@@ -62,6 +109,14 @@ class DecisionRiskStatsService {
           status,
           created_at
         `);
+
+      if (projectId) {
+        risksQuery = risksQuery.eq("project_id", projectId);
+      }
+
+      if (ownerProjectIds) {
+        risksQuery = risksQuery.in("project_id", ownerProjectIds);
+      }
 
       if (riskLevel) {
         risksQuery = risksQuery.eq("risk_level", riskLevel);
@@ -398,6 +453,59 @@ class DecisionRiskStatsService {
 
       throw error;
     }
+  }
+
+  /**
+   * Empty dashboard payload used when the user owns no projects.
+   * Mirrors the shape returned by getDecisionRiskStats.
+   */
+  buildEmptyStats(months = 12) {
+    return {
+      overview: {
+        totalDecisions: 0,
+        totalRisks: 0,
+        criticalDecisions: 0,
+        criticalRisks: 0,
+        highRisks: 0,
+        activeRisks: 0,
+        mitigatedRisks: 0,
+        realizedRisks: 0,
+        closedRisks: 0,
+        averageRiskScore: 0,
+        overallRiskLevel: "low",
+        totalProjects: 0,
+      },
+
+      decisions: {
+        total: 0,
+        byImpact: { low: 0, medium: 0, high: 0, critical: 0 },
+      },
+
+      risks: {
+        total: 0,
+        byLevel: { low: 0, medium: 0, high: 0, critical: 0 },
+        byStatus: {
+          identified: 0,
+          monitoring: 0,
+          mitigated: 0,
+          realized: 0,
+          closed: 0,
+        },
+        averageScore: 0,
+        overallLevel: "low",
+      },
+
+      trends: {
+        months,
+        data: [],
+      },
+
+      projects: [],
+
+      items: [],
+
+      generatedAt: new Date().toISOString(),
+    };
   }
 }
 

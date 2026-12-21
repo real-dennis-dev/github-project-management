@@ -118,7 +118,7 @@ const Docs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="text-center mb-12">
@@ -128,11 +128,11 @@ const Docs = () => {
               Documentation
             </span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
             Welcome to the
             <span className="text-primary-500"> Docs</span>
           </h1>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
             Everything you need to know about ProjMate. Find guides, tutorials,
             and API references.
           </p>
@@ -150,7 +150,7 @@ const Docs = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search documentation..."
-              className="w-full pl-12 pr-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-neutral-900 dark:text-white placeholder:text-neutral-400"
+              className="w-full pl-12 pr-4 py-3 bg-neutral-200 border border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-neutral-900 placeholder:text-neutral-400"
             />
           </div>
         </div>
@@ -159,7 +159,7 @@ const Docs = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
           <Link
             to="/docs/getting-started"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon
               icon={faRocket}
@@ -173,7 +173,7 @@ const Docs = () => {
           </Link>
           <Link
             to="/docs/api"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon icon={faFileAlt} className="text-info w-5 h-5" />
             <span className="text-sm font-medium">API Reference</span>
@@ -184,7 +184,7 @@ const Docs = () => {
           </Link>
           <Link
             to="/docs/video-tutorials"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon icon={faVideo} className="text-success w-5 h-5" />
             <span className="text-sm font-medium">Video Tutorials</span>
@@ -195,7 +195,7 @@ const Docs = () => {
           </Link>
           <Link
             to="/downloads"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon
               icon={faDownload}
@@ -215,7 +215,7 @@ const Docs = () => {
             {filteredCategories.map((category, index) => (
               <div
                 key={index}
-                className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 hover:shadow-lg transition-all"
+                className="bg-neutral-200 rounded-xl border border-neutral-300 p-6 hover:shadow-lg transition-all"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div
@@ -225,11 +225,11 @@ const Docs = () => {
                   >
                     <FontAwesomeIcon icon={category.icon} className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+                  <h3 className="text-lg font-semibold text-neutral-900">
                     {category.title}
                   </h3>
                 </div>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
+                <p className="text-sm text-neutral-600 mb-4">
                   {category.description}
                 </p>
                 <ul className="space-y-2">
@@ -239,7 +239,7 @@ const Docs = () => {
                         to={`/docs/${article
                           .toLowerCase()
                           .replace(/\s+/g, "-")}`}
-                        className="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 hover:text-primary-500 transition-colors"
+                        className="flex items-center gap-2 text-sm text-neutral-600 hover:text-primary-500 transition-colors"
                       >
                         <FontAwesomeIcon
                           icon={faChevronRight}
@@ -257,9 +257,9 @@ const Docs = () => {
           <div className="text-center py-16">
             <FontAwesomeIcon
               icon={faQuestionCircle}
-              className="w-16 h-16 text-neutral-300 dark:text-neutral-700 mx-auto mb-4"
+              className="w-16 h-16 text-neutral-300 mx-auto mb-4"
             />
-            <p className="text-neutral-600 dark:text-neutral-400">
+            <p className="text-neutral-600">
               No results found for "{searchQuery}"
             </p>
             <button
@@ -272,21 +272,21 @@ const Docs = () => {
         )}
 
         {/* Help Section */}
-        <div className="mt-16 p-8 bg-primary-500/5 dark:bg-primary-500/10 rounded-2xl border border-primary-500/20 text-center">
+        <div className="mt-16 p-8 bg-primary-500/10 rounded-2xl border border-primary-500/20 text-center">
           <FontAwesomeIcon
             icon={faQuestionCircle}
             className="w-12 h-12 text-primary-500 mb-4"
           />
-          <h2 className="text-2xl font-bold text-neutral-900 dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-neutral-900 mb-2">
             Still have questions?
           </h2>
-          <p className="text-neutral-600 dark:text-neutral-400 mb-6">
+          <p className="text-neutral-600 mb-6">
             Our support team is here to help you with any questions you might
             have.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-500 hover:bg-primary-400 text-brand-black font-medium rounded-lg transition-colors"
           >
             Contact Support
             <FontAwesomeIcon icon={faChevronRight} className="w-4 h-4" />

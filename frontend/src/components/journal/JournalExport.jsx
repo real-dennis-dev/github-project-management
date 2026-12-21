@@ -48,10 +48,10 @@ const JournalExport = () => {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+          <h1 className="text-2xl font-bold text-neutral-900">
             Export Journal
           </h1>
-          <p className="text-neutral-500 dark:text-neutral-400">
+          <p className="text-neutral-500">
             Export your journal entries in your preferred format
           </p>
         </div>
@@ -73,10 +73,10 @@ const JournalExport = () => {
       )}
 
       {/* Export Options */}
-      <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-300 p-6 space-y-6">
+      <div className="bg-neutral-200 rounded-lg shadow-sm border border-neutral-300 p-6 space-y-6">
         {/* Format Selection */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+          <label className="block text-sm font-medium text-neutral-700 mb-2">
             Export Format
           </label>
           <div className="flex gap-4">
@@ -88,7 +88,7 @@ const JournalExport = () => {
                 ${
                   format === "json"
                     ? "border-primary-500 bg-primary-500/10"
-                    : "border-neutral-200 dark:border-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-400"
+                    : "border-neutral-300 hover:border-neutral-400"
                 }
               `}
             >
@@ -98,10 +98,10 @@ const JournalExport = () => {
                 }`}
               />
               <div className="text-left">
-                <p className="font-medium text-neutral-900 dark:text-neutral-800">
+                <p className="font-medium text-neutral-900">
                   JSON
                 </p>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs text-neutral-500">
                   Raw data format
                 </p>
               </div>
@@ -120,7 +120,7 @@ const JournalExport = () => {
                 ${
                   format === "csv"
                     ? "border-primary-500 bg-primary-500/10"
-                    : "border-neutral-200 dark:border-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-400"
+                    : "border-neutral-300 hover:border-neutral-400"
                 }
               `}
             >
@@ -130,10 +130,10 @@ const JournalExport = () => {
                 }`}
               />
               <div className="text-left">
-                <p className="font-medium text-neutral-900 dark:text-neutral-800">
+                <p className="font-medium text-neutral-900">
                   CSV
                 </p>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs text-neutral-500">
                   Spreadsheet format
                 </p>
               </div>
@@ -148,12 +148,12 @@ const JournalExport = () => {
 
         {/* Date Range */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+          <label className="block text-sm font-medium text-neutral-700 mb-2">
             Date Range (Optional)
           </label>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs text-neutral-500 dark:text-neutral-400">
+              <label className="text-xs text-neutral-500">
                 From
               </label>
               <Input
@@ -164,7 +164,7 @@ const JournalExport = () => {
               />
             </div>
             <div>
-              <label className="text-xs text-neutral-500 dark:text-neutral-400">
+              <label className="text-xs text-neutral-500">
                 To
               </label>
               <Input
@@ -178,8 +178,8 @@ const JournalExport = () => {
         </div>
 
         {/* Export Info */}
-        <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-200">
-          <p className="text-sm text-neutral-600 dark:text-neutral-500">
+        <div className="p-4 rounded-lg bg-neutral-100">
+          <p className="text-sm text-neutral-600">
             <Filter className="w-4 h-4 inline mr-2" />
             This will export all journal entries. Optionally filter by date
             range.
@@ -199,11 +199,11 @@ const JournalExport = () => {
       </div>
 
       {/* Help */}
-      <div className="mt-6 p-4 rounded-lg bg-neutral-100 dark:bg-neutral-200">
-        <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+      <div className="mt-6 p-4 rounded-lg bg-neutral-200">
+        <h4 className="text-sm font-medium text-neutral-700 mb-2">
           About Export Formats
         </h4>
-        <ul className="text-sm text-neutral-600 dark:text-neutral-500 space-y-1">
+        <ul className="text-sm text-neutral-600 space-y-1">
           <li>
             <span className="font-medium">JSON</span> - Exports raw data in JSON
             format. Ideal for data analysis or importing into other

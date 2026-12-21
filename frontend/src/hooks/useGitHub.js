@@ -1,7 +1,8 @@
 // src/hooks/useGithub.js
+import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useGithubStore } from "../store/githubStore";
-import githubService from "../services/githubService";
+import githubService from "../services/GitHubService";
 import {
   connectRepositorySchema,
   webhookSetupSchema,
@@ -15,6 +16,17 @@ import {
 export const useGithub = () => {
   const queryClient = useQueryClient();
   const store = useGithubStore();
+
+  // Tracks the query most recently requested via the `getX` wrapper methods.
+  // The actual useQuery calls live at the top level of this hook (React Query
+  // hooks must never be called inside callbacks or effects), so the wrappers
+  // below simply activate the matching query.
+  const [active, setActive] = useState({
+    type: null,
+    projectId: null,
+    repositoryId: null,
+    params: {},
+  });
 
   // Query Keys
   const GITHUB_KEYS = {
@@ -41,113 +53,162 @@ export const useGithub = () => {
     stats: (repositoryId) => ["github", "stats", repositoryId],
   };
 
-  // ============ Queries ============
+  // ============ Queries (defined unconditionally at hook top level) ============
+
+  const commitParams = commitFilterSchema.cast(active.params || {});
+  const pullRequestParams = pullRequestFilterSchema.cast(active.params || {});
+  const issueParams = issueFilterSchema.cast(active.params || {});
 
   // Get repositories query
-  const getRepositoriesQuery = (projectId) => {
-    return useQuery({
-      queryKey: GITHUB_KEYS.repositories(projectId),
-      queryFn: () => githubService.getRepositories(projectId),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setRepositories(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch repositories");
-      },
-    });
-  };
+  const repositoriesQuery = useQuery({
+    queryKey: GITHUB_KEYS.repositories(active.projectId || ""),
+    queryFn: () => githubService.getRepositories(active.projectId),
+    enabled: active.type === "repositories" && !!active.projectId,
+  });
 
   // Get commits query
-  const getCommitsQuery = (repositoryId, params = {}) => {
-    const validatedParams = commitFilterSchema.cast(params);
-    return useQuery({
-      queryKey: GITHUB_KEYS.commits(repositoryId, validatedParams),
-      queryFn: () => githubService.getCommits(repositoryId, validatedParams),
-      enabled: !!repositoryId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setCommits(response.data, response.pagination);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch commits");
-      },
-    });
-  };
+  const commitsQuery = useQuery({
+    queryKey: GITHUB_KEYS.commits(active.repositoryId || "", commitParams),
+    queryFn: () =>
+      githubService.getCommits(active.repositoryId, commitParams),
+    enabled: active.type === "commits" && !!active.repositoryId,
+  });
 
   // Get branches query
-  const getBranchesQuery = (repositoryId) => {
-    return useQuery({
-      queryKey: GITHUB_KEYS.branches(repositoryId),
-      queryFn: () => githubService.getBranches(repositoryId),
-      enabled: !!repositoryId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setBranches(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch branches");
-      },
-    });
-  };
+  const branchesQuery = useQuery({
+    queryKey: GITHUB_KEYS.branches(active.repositoryId || ""),
+    queryFn: () => githubService.getBranches(active.repositoryId),
+    enabled: active.type === "branches" && !!active.repositoryId,
+  });
 
   // Get pull requests query
-  const getPullRequestsQuery = (repositoryId, params = {}) => {
-    const validatedParams = pullRequestFilterSchema.cast(params);
-    return useQuery({
-      queryKey: GITHUB_KEYS.pullRequests(repositoryId, validatedParams),
-      queryFn: () =>
-        githubService.getPullRequests(repositoryId, validatedParams),
-      enabled: !!repositoryId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setPullRequests(response.data, response.pagination);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch pull requests");
-      },
-    });
-  };
+  const pullRequestsQuery = useQuery({
+    queryKey: GITHUB_KEYS.pullRequests(
+      active.repositoryId || "",
+      pullRequestParams
+    ),
+    queryFn: () =>
+      githubService.getPullRequests(active.repositoryId, pullRequestParams),
+    enabled: active.type === "pullRequests" && !!active.repositoryId,
+  });
 
   // Get issues query
-  const getIssuesQuery = (repositoryId, params = {}) => {
-    const validatedParams = issueFilterSchema.cast(params);
-    return useQuery({
-      queryKey: GITHUB_KEYS.issues(repositoryId, validatedParams),
-      queryFn: () => githubService.getIssues(repositoryId, validatedParams),
-      enabled: !!repositoryId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setIssues(response.data, response.pagination);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch issues");
-      },
-    });
-  };
+  const issuesQuery = useQuery({
+    queryKey: GITHUB_KEYS.issues(active.repositoryId || "", issueParams),
+    queryFn: () => githubService.getIssues(active.repositoryId, issueParams),
+    enabled: active.type === "issues" && !!active.repositoryId,
+  });
 
   // Get repository stats query
-  const getRepositoryStatsQuery = (repositoryId) => {
-    return useQuery({
-      queryKey: GITHUB_KEYS.stats(repositoryId),
-      queryFn: () => githubService.getRepositoryStats(repositoryId),
-      enabled: !!repositoryId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setRepositoryStats(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch repository stats");
-      },
-    });
-  };
+  const repositoryStatsQuery = useQuery({
+    queryKey: GITHUB_KEYS.stats(active.repositoryId || ""),
+    queryFn: () => githubService.getRepositoryStats(active.repositoryId),
+    enabled: active.type === "stats" && !!active.repositoryId,
+  });
+
+  // ============ Query -> Store sync (React Query v5 removed onSuccess/onError) ============
+
+  useEffect(() => {
+    const response = repositoriesQuery.data;
+    if (response?.success) {
+      store.setRepositories(response.data);
+    }
+  }, [repositoriesQuery.data]);
+
+  useEffect(() => {
+    if (repositoriesQuery.isError && repositoriesQuery.error) {
+      store.setError(
+        repositoriesQuery.error?.response?.data?.message ||
+          repositoriesQuery.error.message ||
+          "Failed to fetch repositories"
+      );
+    }
+  }, [repositoriesQuery.isError, repositoriesQuery.error]);
+
+  useEffect(() => {
+    const response = commitsQuery.data;
+    if (response?.success) {
+      store.setCommits(response.data, response.pagination);
+    }
+  }, [commitsQuery.data]);
+
+  useEffect(() => {
+    if (commitsQuery.isError && commitsQuery.error) {
+      store.setError(
+        commitsQuery.error?.response?.data?.message ||
+          commitsQuery.error.message ||
+          "Failed to fetch commits"
+      );
+    }
+  }, [commitsQuery.isError, commitsQuery.error]);
+
+  useEffect(() => {
+    const response = branchesQuery.data;
+    if (response?.success) {
+      store.setBranches(response.data);
+    }
+  }, [branchesQuery.data]);
+
+  useEffect(() => {
+    if (branchesQuery.isError && branchesQuery.error) {
+      store.setError(
+        branchesQuery.error?.response?.data?.message ||
+          branchesQuery.error.message ||
+          "Failed to fetch branches"
+      );
+    }
+  }, [branchesQuery.isError, branchesQuery.error]);
+
+  useEffect(() => {
+    const response = pullRequestsQuery.data;
+    if (response?.success) {
+      store.setPullRequests(response.data, response.pagination);
+    }
+  }, [pullRequestsQuery.data]);
+
+  useEffect(() => {
+    if (pullRequestsQuery.isError && pullRequestsQuery.error) {
+      store.setError(
+        pullRequestsQuery.error?.response?.data?.message ||
+          pullRequestsQuery.error.message ||
+          "Failed to fetch pull requests"
+      );
+    }
+  }, [pullRequestsQuery.isError, pullRequestsQuery.error]);
+
+  useEffect(() => {
+    const response = issuesQuery.data;
+    if (response?.success) {
+      store.setIssues(response.data, response.pagination);
+    }
+  }, [issuesQuery.data]);
+
+  useEffect(() => {
+    if (issuesQuery.isError && issuesQuery.error) {
+      store.setError(
+        issuesQuery.error?.response?.data?.message ||
+          issuesQuery.error.message ||
+          "Failed to fetch issues"
+      );
+    }
+  }, [issuesQuery.isError, issuesQuery.error]);
+
+  useEffect(() => {
+    const response = repositoryStatsQuery.data;
+    if (response?.success) {
+      store.setRepositoryStats(response.data);
+    }
+  }, [repositoryStatsQuery.data]);
+
+  useEffect(() => {
+    if (repositoryStatsQuery.isError && repositoryStatsQuery.error) {
+      store.setError(
+        repositoryStatsQuery.error?.response?.data?.message ||
+          repositoryStatsQuery.error.message ||
+          "Failed to fetch repository stats"
+      );
+    }
+  }, [repositoryStatsQuery.isError, repositoryStatsQuery.error]);
 
   // ============ Mutations ============
 
@@ -280,8 +341,37 @@ export const useGithub = () => {
 
   // ============ API Methods ============
 
+  // These are plain (non-hook) methods that activate the matching top-level
+  // query above; results are synced to the store by the effects above.
+
   const getRepositories = (projectId) => {
-    return getRepositoriesQuery(projectId);
+    store.clearError();
+    setActive({ type: "repositories", projectId, repositoryId: null, params: {} });
+  };
+
+  const getCommits = (repositoryId, params = {}) => {
+    store.clearError();
+    setActive({ type: "commits", projectId: null, repositoryId, params });
+  };
+
+  const getBranches = (repositoryId) => {
+    store.clearError();
+    setActive({ type: "branches", projectId: null, repositoryId, params: {} });
+  };
+
+  const getPullRequests = (repositoryId, params = {}) => {
+    store.clearError();
+    setActive({ type: "pullRequests", projectId: null, repositoryId, params });
+  };
+
+  const getIssues = (repositoryId, params = {}) => {
+    store.clearError();
+    setActive({ type: "issues", projectId: null, repositoryId, params });
+  };
+
+  const getRepositoryStats = (repositoryId) => {
+    store.clearError();
+    setActive({ type: "stats", projectId: null, repositoryId, params: {} });
   };
 
   const connectRepository = async (projectId, data) => {
@@ -325,26 +415,6 @@ export const useGithub = () => {
     }
   };
 
-  const getCommits = (repositoryId, params = {}) => {
-    return getCommitsQuery(repositoryId, params);
-  };
-
-  const getBranches = (repositoryId) => {
-    return getBranchesQuery(repositoryId);
-  };
-
-  const getPullRequests = (repositoryId, params = {}) => {
-    return getPullRequestsQuery(repositoryId, params);
-  };
-
-  const getIssues = (repositoryId, params = {}) => {
-    return getIssuesQuery(repositoryId, params);
-  };
-
-  const getRepositoryStats = (repositoryId) => {
-    return getRepositoryStatsQuery(repositoryId);
-  };
-
   const setupWebhook = async (repositoryId, data) => {
     store.clearError();
     store.setLoading(true);
@@ -384,12 +454,12 @@ export const useGithub = () => {
     syncStatus: store.syncStatus,
 
     // Query loading states
-    isRepositoriesLoading: getRepositoriesQuery("").isLoading,
-    isCommitsLoading: getCommitsQuery("").isLoading,
-    isBranchesLoading: getBranchesQuery("").isLoading,
-    isPullRequestsLoading: getPullRequestsQuery("").isLoading,
-    isIssuesLoading: getIssuesQuery("").isLoading,
-    isStatsLoading: getRepositoryStatsQuery("").isLoading,
+    isRepositoriesLoading: repositoriesQuery.isLoading,
+    isCommitsLoading: commitsQuery.isLoading,
+    isBranchesLoading: branchesQuery.isLoading,
+    isPullRequestsLoading: pullRequestsQuery.isLoading,
+    isIssuesLoading: issuesQuery.isLoading,
+    isStatsLoading: repositoryStatsQuery.isLoading,
 
     // Mutation loading states
     isConnecting: connectRepositoryMutation.isPending,

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "../common";
-import ProjectSelect from "../common/ProjectSelect";
+import ProjectSelect from "../projects/ProjectSelect";
 import { ArrowLeft } from "lucide-react";
 
 const JournalNewEntrySelector = () => {
@@ -33,7 +33,7 @@ const JournalNewEntrySelector = () => {
 
       <form
         onSubmit={handleContinue}
-        className="space-y-6 rounded-lg border bg-white p-6 shadow-sm"
+        className="space-y-6 rounded-lg border border-neutral-300 bg-neutral-200 p-6"
       >
         <div>
           <label className="mb-1.5 block text-sm font-medium">Project</label>

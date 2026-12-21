@@ -1,11 +1,15 @@
 class ResponseUtils {
   // Sends success response
-  sendSuccess(res, data = null, message = "Success", statusCode = 200) {
+  sendSuccess(res, data = null, message = "Success", statusCode = 200, meta = null) {
     const response = {
       success: true,
       message,
       data,
     };
+    if (meta && typeof meta === "object") {
+      Object.assign(response, meta);
+      response.meta = meta;
+    }
     return res.status(statusCode).json(response);
   }
 

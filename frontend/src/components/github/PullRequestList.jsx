@@ -114,7 +114,7 @@ const PullRequestList = ({ repositoryId }) => {
               onClick={() => setState(stateOption)}
               className={`px-3 py-1 rounded-lg text-sm transition-colors ${
                 state === stateOption
-                  ? "bg-primary-500 text-white"
+                  ? "bg-primary-500 text-brand-black"
                   : "bg-neutral-200 text-neutral-600 hover:bg-neutral-300"
               }`}
             >

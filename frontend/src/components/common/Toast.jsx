@@ -10,11 +10,11 @@ export const Toast = ({
   position = "top-right",
 }) => {
   const variants = {
-    info: "bg-info text-neutral-100",
-    success: "bg-success text-neutral-100",
-    warning: "bg-warning text-neutral-100",
-    error: "bg-error text-neutral-100",
-    primary: "bg-primary-500 text-neutral-100",
+    info: "bg-info text-white",
+    success: "bg-success text-brand-black",
+    warning: "bg-warning text-brand-black",
+    error: "bg-error text-white",
+    primary: "bg-primary-500 text-brand-black",
   };
 
   const positions = {
@@ -45,7 +45,7 @@ export const Toast = ({
       <div className="p-4">
         <div className="flex items-start">
           <div className="flex-1">
-            {title && <h4 className="font-weight-bold">{title}</h4>}
+            {title && <h4 className="font-bold">{title}</h4>}
             <div className="text-sm">{children}</div>
           </div>
           {onClose && (

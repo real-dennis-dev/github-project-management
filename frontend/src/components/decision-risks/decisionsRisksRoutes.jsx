@@ -2,7 +2,8 @@
 import React, { Suspense, lazy } from "react";
 import { Navigate } from "react-router-dom";
 import { ProtectedRoute } from "../../components/auth/ProtectedRoute";
-import { LoadingSpinner } from "../../components/common/LoadingSpinner";
+import { LoadingSpinner, EmptyState } from "../../components/common";
+import { useProjectStore } from "../../store/projectStore";
 import DecisionRisksDashboard from "./DecisionRisksDashboard";
 // Lazy load components
 const DecisionList = lazy(() => import("./components/DecisionList"));
@@ -16,40 +17,33 @@ const LoadingFallback = () => (
   </div>
 );
 
-// Wrapper component to pass projectId
-const DecisionListWrapper = () => {
-  // You can get projectId from URL params or context
-  const projectId = "current-project-id"; // Replace with actual project ID
-  return (
-    <ProtectedRoute>
-      <div className="container mx-auto px-4 py-8">
-        <DecisionList projectId={projectId} />
-      </div>
-    </ProtectedRoute>
-  );
+// Wrapper component that resolves the active project from the project store
+const withActiveProject = (ListComponent) => {
+  const Wrapper = () => {
+    const currentProject = useProjectStore((state) => state.currentProject);
+    const projectId = currentProject?.id || currentProject?.project_id;
+
+    return (
+      <ProtectedRoute>
+        <div className="container mx-auto px-4 py-8">
+          {projectId ? (
+            <ListComponent projectId={projectId} />
+          ) : (
+            <EmptyState
+              title="No project selected"
+              description="Select or create a project to manage decisions and risks."
+            />
+          )}
+        </div>
+      </ProtectedRoute>
+    );
+  };
+  return Wrapper;
 };
 
-const RiskListWrapper = () => {
-  const projectId = "current-project-id"; // Replace with actual project ID
-  return (
-    <ProtectedRoute>
-      <div className="container mx-auto px-4 py-8">
-        <RiskList projectId={projectId} />
-      </div>
-    </ProtectedRoute>
-  );
-};
-
-const DecisionStatsWrapper = () => {
-  const projectId = "current-project-id"; // Replace with actual project ID
-  return (
-    <ProtectedRoute>
-      <div className="container mx-auto px-4 py-8">
-        <DecisionStats projectId={projectId} />
-      </div>
-    </ProtectedRoute>
-  );
-};
+const DecisionListWrapper = withActiveProject(DecisionList);
+const RiskListWrapper = withActiveProject(RiskList);
+const DecisionStatsWrapper = withActiveProject(DecisionStats);
 
 const decisionsRisksRoutes = [
   {
@@ -57,6 +51,14 @@ const decisionsRisksRoutes = [
     element: (
       <Suspense fallback={<LoadingFallback />}>
         <DecisionRisksDashboard />
+      </Suspense>
+    ),
+  },
+  {
+    path: "/decisions",
+    element: (
+      <Suspense fallback={<LoadingFallback />}>
+        <DecisionListWrapper />
       </Suspense>
     ),
   },
@@ -78,11 +80,11 @@ const decisionsRisksRoutes = [
   },
   {
     path: "/decisions/*",
-    element: <Navigate to="/decisions" replace />,
+    element: <Navigate to="/decisions-risks" replace />,
   },
   {
     path: "/risks/*",
-    element: <Navigate to="/risks" replace />,
+    element: <Navigate to="/decisions-risks" replace />,
   },
 ];
 

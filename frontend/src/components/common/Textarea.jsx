@@ -17,7 +17,7 @@ export const Textarea = ({
       {label && (
         <label
           htmlFor={id}
-          className="mb-1.5 block text-sm font-weight-medium text-neutral-700"
+          className="mb-1.5 block text-sm font-medium text-neutral-700"
         >
           {label}
         </label>

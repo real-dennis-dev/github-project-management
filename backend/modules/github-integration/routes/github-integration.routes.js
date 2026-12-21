@@ -32,7 +32,7 @@ router.get(
 router.post(
   "/projects/:projectId/repositories",
   AuthMiddleware.authenticate,
-  SecurityMiddleware.rateLimiter,
+  SecurityMiddleware.rateLimiter(),
   ValidationMiddleware.validateParams({
     projectId: GitHubValidation.repositoryId,
   }),
@@ -165,7 +165,7 @@ router.get(
 );
 
 /**
- * @route   POST /api/webhooks/github
+ * @route   POST /api/github/webhooks/github
  * @desc    GitHub webhook endpoint (public)
  * @access  Public
  */
@@ -180,7 +180,7 @@ router.post(
  * @access  Private
  */
 router.get(
-  "/github/stats",
+  "/stats",
   AuthMiddleware.authenticate,
   ValidationMiddleware.validateQuery(GitHubValidation.getGitHubStats),
   controller.getGitHubStats.bind(controller)

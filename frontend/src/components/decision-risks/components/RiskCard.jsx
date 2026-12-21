@@ -39,10 +39,10 @@ const RiskCard = ({ risk, onEdit, onDelete, isDeleting = false }) => {
   };
 
   return (
-    <div className="bg-neutral-50 dark:bg-neutral-800 rounded-xl p-5 border border-neutral-200 dark:border-neutral-700 hover:border-primary-400 dark:hover:border-primary-500 transition-colors">
+    <div className="bg-neutral-200 rounded-xl p-5 border border-neutral-300 hover:border-primary-400 dark:hover:border-primary-500 transition-colors">
       <div className="flex justify-between items-start gap-4">
         <div className="flex-1 min-w-0">
-          <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 truncate">
+          <h3 className="text-lg font-semibold text-neutral-900 truncate">
             {risk.title}
           </h3>
           <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -58,7 +58,7 @@ const RiskCard = ({ risk, onEdit, onDelete, isDeleting = false }) => {
                 Score: {risk.risk_score}
               </Badge>
             )}
-            <span className="text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs text-neutral-500">
               Created: {formatDate(risk.created_at)}
             </span>
           </div>
@@ -90,28 +90,28 @@ const RiskCard = ({ risk, onEdit, onDelete, isDeleting = false }) => {
       </div>
 
       {risk.description && (
-        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2">
+        <p className="mt-2 text-sm text-neutral-600 line-clamp-2">
           {risk.description}
         </p>
       )}
 
-      <div className="mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-700">
+      <div className="mt-3 pt-3 border-t border-neutral-300">
         {risk.reason && (
           <p className="text-sm">
-            <span className="font-medium text-neutral-700 dark:text-neutral-300">
+            <span className="font-medium text-neutral-700">
               Reason:
             </span>
-            <span className="ml-1 text-neutral-600 dark:text-neutral-400">
+            <span className="ml-1 text-neutral-600">
               {risk.reason}
             </span>
           </p>
         )}
         {risk.mitigation && (
           <p className="text-sm mt-1">
-            <span className="font-medium text-neutral-700 dark:text-neutral-300">
+            <span className="font-medium text-neutral-700">
               Mitigation:
             </span>
-            <span className="ml-1 text-neutral-600 dark:text-neutral-400">
+            <span className="ml-1 text-neutral-600">
               {risk.mitigation}
             </span>
           </p>

@@ -11,21 +11,21 @@ export const Button = ({
   ...props
 }) => {
   const baseStyles =
-    "inline-flex items-center justify-center font-weight-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variants = {
     primary:
-      "bg-primary-500 text-neutral-100 hover:bg-primary-400 focus:ring-primary-500",
+      "bg-primary-500 text-brand-black hover:bg-primary-400 focus:ring-primary-500",
     secondary:
-      "bg-secondary-500 text-neutral-100 hover:bg-secondary-400 focus:ring-secondary-500",
+      "bg-secondary-500 text-brand-black hover:bg-secondary-400 focus:ring-secondary-500",
     outline:
-      "border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-neutral-100 focus:ring-primary-500",
+      "border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-brand-black focus:ring-primary-500",
     ghost: "text-primary-500 hover:bg-primary-500/10 focus:ring-primary-500",
-    danger: "bg-error text-neutral-100 hover:bg-error/90 focus:ring-error",
+    danger: "bg-error text-white hover:bg-error/90 focus:ring-error",
     success:
-      "bg-success text-neutral-100 hover:bg-success/90 focus:ring-success",
+      "bg-success text-brand-black hover:bg-success/90 focus:ring-success",
     warning:
-      "bg-warning text-neutral-100 hover:bg-warning/90 focus:ring-warning",
+      "bg-warning text-brand-black hover:bg-warning/90 focus:ring-warning",
   };
 
   const sizes = {

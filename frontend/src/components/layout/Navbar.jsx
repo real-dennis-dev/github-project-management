@@ -1,4 +1,4 @@
-// src/components/Navbar.jsx
+// src/components/layout/Navbar.jsx
 
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -16,12 +16,10 @@ import {
   faClipboardList,
   faChartLine,
   faBell,
-  faSun,
-  faMoon,
   faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
 import { useAuth } from "../../hooks/useAuth";
-import { ThemeToggle } from "../common/index";
+import { ThemeToggle } from "../common";
 
 const Navbar = () => {
   const { user, logout, isAuthenticated } = useAuth();
@@ -74,23 +72,20 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-neutral-300 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md shadow-lg"
-          : "bg-white dark:bg-neutral-900 shadow-sm"
+          ? "bg-neutral-100/95 backdrop-blur-md shadow-lg"
+          : "bg-neutral-100"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link
-            to={isAuthenticated ? "/dashboard" : "/"}
-            className="flex items-center gap-2"
-          >
+          <Link to={isAuthenticated ? "/dashboard" : "/"} className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-primary-500 flex items-center justify-center">
-              <span className="text-white font-bold text-lg">P</span>
+              <span className="text-brand-black font-bold text-lg">P</span>
             </div>
-            <span className="text-xl font-bold text-neutral-900 dark:text-white">
+            <span className="text-xl font-bold text-neutral-900">
               Proj<span className="text-primary-500">Mate</span>
             </span>
           </Link>
@@ -103,8 +98,8 @@ const Navbar = () => {
                 to={link.to}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
                   isActive(link.to)
-                    ? "bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
-                    : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                    ? "bg-primary-500/10 text-primary-600 dark:text-primary-400"
+                    : "text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900"
                 }`}
               >
                 <FontAwesomeIcon icon={link.icon} className="w-4 h-4" />
@@ -118,12 +113,12 @@ const Navbar = () => {
             {/* Notifications */}
             {isAuthenticated && (
               <button
-                className="relative p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                className="relative p-2 rounded-lg hover:bg-neutral-200 transition-colors"
                 aria-label="Notifications"
               >
                 <FontAwesomeIcon
                   icon={faBell}
-                  className="w-5 h-5 text-neutral-600 dark:text-neutral-300"
+                  className="w-5 h-5 text-neutral-600"
                 />
                 {notifications.filter((n) => !n.read).length > 0 && (
                   <span className="absolute top-1 right-1 w-2 h-2 bg-error rounded-full" />
@@ -139,10 +134,11 @@ const Navbar = () => {
               <div className="relative">
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="flex items-center gap-2 p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                  className="flex items-center gap-2 p-2 rounded-lg hover:bg-neutral-200 transition-colors"
                   aria-expanded={isDropdownOpen}
+                  aria-haspopup="menu"
                 >
-                  <div className="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white font-semibold text-sm">
+                  <div className="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-brand-black font-semibold text-sm">
                     {user?.name?.[0]?.toUpperCase() ||
                       user?.email?.[0]?.toUpperCase() ||
                       "U"}
@@ -161,19 +157,23 @@ const Navbar = () => {
                       className="fixed inset-0 z-40"
                       onClick={() => setIsDropdownOpen(false)}
                     />
-                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden z-50">
-                      <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-700">
-                        <p className="text-sm font-medium text-neutral-900 dark:text-white">
+                    <div
+                      role="menu"
+                      className="absolute right-0 mt-2 w-56 bg-neutral-200 border border-neutral-300 rounded-lg shadow-xl overflow-hidden z-50"
+                    >
+                      <div className="px-4 py-3 border-b border-neutral-300">
+                        <p className="text-sm font-medium text-neutral-900">
                           {user?.name || "User"}
                         </p>
-                        <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
+                        <p className="text-xs text-neutral-500 truncate">
                           {user?.email || ""}
                         </p>
                       </div>
                       <div className="py-1">
                         <Link
                           to="/profile"
-                          className="flex items-center gap-2 px-4 py-2 text-sm text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+                          role="menuitem"
+                          className="flex items-center gap-2 px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100 transition-colors"
                           onClick={() => setIsDropdownOpen(false)}
                         >
                           <FontAwesomeIcon icon={faUser} className="w-4 h-4" />
@@ -181,16 +181,18 @@ const Navbar = () => {
                         </Link>
                         <Link
                           to="/settings"
-                          className="flex items-center gap-2 px-4 py-2 text-sm text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+                          role="menuitem"
+                          className="flex items-center gap-2 px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100 transition-colors"
                           onClick={() => setIsDropdownOpen(false)}
                         >
                           <FontAwesomeIcon icon={faCog} className="w-4 h-4" />
                           Settings
                         </Link>
                       </div>
-                      <div className="border-t border-neutral-200 dark:border-neutral-700 py-1">
+                      <div className="border-t border-neutral-300 py-1">
                         <button
                           onClick={handleLogout}
+                          role="menuitem"
                           className="flex items-center gap-2 px-4 py-2 text-sm text-error hover:bg-error/10 transition-colors w-full"
                         >
                           <FontAwesomeIcon
@@ -207,7 +209,7 @@ const Navbar = () => {
             ) : (
               <Link
                 to="/login"
-                className="px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors text-sm font-medium"
+                className="px-4 py-2 bg-primary-500 text-brand-black rounded-lg hover:bg-primary-400 transition-colors text-sm font-medium"
               >
                 Sign In
               </Link>
@@ -216,12 +218,13 @@ const Navbar = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="md:hidden p-2 rounded-lg hover:bg-neutral-200 transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
             >
               <FontAwesomeIcon
                 icon={isMenuOpen ? faTimes : faBars}
-                className="w-5 h-5 text-neutral-600 dark:text-neutral-300"
+                className="w-5 h-5 text-neutral-600"
               />
             </button>
           </div>
@@ -229,7 +232,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-neutral-200 dark:border-neutral-700">
+          <div className="md:hidden py-4 border-t border-neutral-300">
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <Link
@@ -237,8 +240,8 @@ const Navbar = () => {
                   to={link.to}
                   className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-3 ${
                     isActive(link.to)
-                      ? "bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400"
-                      : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                      ? "bg-primary-500/10 text-primary-600 dark:text-primary-400"
+                      : "text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900"
                   }`}
                 >
                   <FontAwesomeIcon icon={link.icon} className="w-4 h-4" />
@@ -248,7 +251,7 @@ const Navbar = () => {
               {!isAuthenticated && (
                 <Link
                   to="/login"
-                  className="px-3 py-2 text-sm font-medium text-primary-600 dark:text-primary-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors"
+                  className="px-3 py-2 text-sm font-medium text-primary-600 dark:text-primary-400 hover:bg-neutral-200 rounded-lg transition-colors"
                 >
                   Sign In
                 </Link>

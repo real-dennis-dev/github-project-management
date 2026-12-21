@@ -1286,6 +1286,45 @@ class GitHubService {
 
       /*
        * ---------------------------------------------------------
+       * Group fetched raw rows by repository_id so per-repository
+       * statistics can be computed below.
+       * ---------------------------------------------------------
+       */
+
+      const commitsByRepository = new Map();
+      for (const commit of commits) {
+        const repositoryCommits =
+          commitsByRepository.get(commit.repository_id) || [];
+        repositoryCommits.push(commit);
+        commitsByRepository.set(commit.repository_id, repositoryCommits);
+      }
+
+      const branchesByRepository = new Map();
+      for (const branch of branches) {
+        const repositoryBranches =
+          branchesByRepository.get(branch.repository_id) || [];
+        repositoryBranches.push(branch);
+        branchesByRepository.set(branch.repository_id, repositoryBranches);
+      }
+
+      const prsByRepository = new Map();
+      for (const pullRequest of pullRequests) {
+        const repositoryPRs =
+          prsByRepository.get(pullRequest.repository_id) || [];
+        repositoryPRs.push(pullRequest);
+        prsByRepository.set(pullRequest.repository_id, repositoryPRs);
+      }
+
+      const issuesByRepository = new Map();
+      for (const issue of issues) {
+        const repositoryIssues =
+          issuesByRepository.get(issue.repository_id) || [];
+        repositoryIssues.push(issue);
+        issuesByRepository.set(issue.repository_id, repositoryIssues);
+      }
+
+      /*
+       * ---------------------------------------------------------
        * 5. Overall summary
        * ---------------------------------------------------------
        */

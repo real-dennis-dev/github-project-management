@@ -208,8 +208,9 @@ class RiskController {
    */
   async getRisksByStatus(req, res) {
     try {
-      const { projectId } = req.params;
-      const { status } = req.query;
+      const { projectId, status: statusParam } = req.params;
+      const { status: statusQuery } = req.query;
+      const status = statusParam || statusQuery;
 
       if (!status) {
         return ResponseUtils.sendError(

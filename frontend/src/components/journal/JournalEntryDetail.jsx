@@ -92,10 +92,10 @@ const JournalEntryDetail = () => {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+            <h1 className="text-2xl font-bold text-neutral-900">
               Journal Entry
             </h1>
-            <p className="text-neutral-500 dark:text-neutral-400">
+            <p className="text-neutral-500">
               {formatDate(entry.entry_date)}
             </p>
           </div>
@@ -120,15 +120,15 @@ const JournalEntryDetail = () => {
       </div>
 
       {/* Entry Content */}
-      <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-300 p-6 space-y-6">
+      <div className="bg-neutral-200 rounded-lg shadow-sm border border-neutral-300 p-6 space-y-6">
         {/* Mood */}
-        <div className="flex items-center gap-4 p-4 rounded-lg bg-neutral-50 dark:bg-neutral-200">
+        <div className="flex items-center gap-4 p-4 rounded-lg bg-neutral-100">
           <span className="text-4xl">{entry.mood || "😐"}</span>
           <div>
-            <h3 className="font-medium text-neutral-900 dark:text-neutral-800">
+            <h3 className="font-medium text-neutral-900">
               {getMoodLabel(entry.mood || "😐")}
             </h3>
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="text-sm text-neutral-500">
               Your mood for this day
             </p>
           </div>
@@ -143,11 +143,11 @@ const JournalEntryDetail = () => {
         {/* Finished Today */}
         {entry.finished_today && (
           <div>
-            <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+            <h3 className="text-sm font-medium text-neutral-700 mb-2">
               What I Finished Today
             </h3>
-            <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-200">
-              <p className="text-neutral-800 dark:text-neutral-700 whitespace-pre-wrap">
+            <div className="p-4 rounded-lg bg-neutral-100">
+              <p className="text-neutral-800 whitespace-pre-wrap">
                 {entry.finished_today}
               </p>
             </div>
@@ -157,11 +157,11 @@ const JournalEntryDetail = () => {
         {/* Problems */}
         {entry.problems && (
           <div>
-            <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+            <h3 className="text-sm font-medium text-neutral-700 mb-2">
               Problems I Faced
             </h3>
-            <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-200">
-              <p className="text-neutral-800 dark:text-neutral-700 whitespace-pre-wrap">
+            <div className="p-4 rounded-lg bg-neutral-100">
+              <p className="text-neutral-800 whitespace-pre-wrap">
                 {entry.problems}
               </p>
             </div>
@@ -171,11 +171,11 @@ const JournalEntryDetail = () => {
         {/* Tomorrow Plan */}
         {entry.tomorrow_plan && (
           <div>
-            <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+            <h3 className="text-sm font-medium text-neutral-700 mb-2">
               Plan for Tomorrow
             </h3>
-            <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-200">
-              <p className="text-neutral-800 dark:text-neutral-700 whitespace-pre-wrap">
+            <div className="p-4 rounded-lg bg-neutral-100">
+              <p className="text-neutral-800 whitespace-pre-wrap">
                 {entry.tomorrow_plan}
               </p>
             </div>
@@ -185,11 +185,11 @@ const JournalEntryDetail = () => {
         {/* Notes */}
         {entry.notes && (
           <div>
-            <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+            <h3 className="text-sm font-medium text-neutral-700 mb-2">
               Additional Notes
             </h3>
-            <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-200">
-              <p className="text-neutral-800 dark:text-neutral-700 whitespace-pre-wrap">
+            <div className="p-4 rounded-lg bg-neutral-100">
+              <p className="text-neutral-800 whitespace-pre-wrap">
                 {entry.notes}
               </p>
             </div>
@@ -197,8 +197,8 @@ const JournalEntryDetail = () => {
         )}
 
         {/* Metadata */}
-        <div className="pt-4 border-t border-neutral-200 dark:border-neutral-300">
-          <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-500 dark:text-neutral-400">
+        <div className="pt-4 border-t border-neutral-300">
+          <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-500">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
               <span>Created: {formatDateTime(entry.created_at)}</span>

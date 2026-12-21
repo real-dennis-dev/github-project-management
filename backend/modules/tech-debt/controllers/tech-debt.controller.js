@@ -391,7 +391,11 @@ class TechDebtController {
         return ResponseUtils.sendValidationError(res, error.details);
       }
 
-      const statistics = await TechDebtService.getGlobalTechDebtStats(value);
+      const statistics = await TechDebtService.getGlobalTechDebtStats(
+        value,
+        req.user?.id,
+        req.user?.role
+      );
 
       return ResponseUtils.sendSuccess(
         res,

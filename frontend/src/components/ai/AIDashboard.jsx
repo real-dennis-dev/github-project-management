@@ -1,5 +1,5 @@
 // src/components/ai/AIDashboard.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAIDashboard } from "../../hooks/useAIDashboard";
 import { useToast } from "../../hooks/useToast";
@@ -46,7 +46,6 @@ const AIDashboard = () => {
   const [selectedActivity, setSelectedActivity] = useState(null);
 
   const {
-    getStats,
     stats,
     activities,
     pagination,
@@ -56,7 +55,14 @@ const AIDashboard = () => {
     refetch,
     filters,
     setFilters,
-  } = useAIDashboard();
+  } = useAIDashboard({
+    page,
+    limit,
+    type: typeFilter || undefined,
+    projectId: projectFilter || undefined,
+    fromDate: fromDate || undefined,
+    toDate: toDate || undefined,
+  });
 
   // Get unique project IDs from activities for filter
   const uniqueProjects = React.useMemo(() => {
@@ -72,18 +78,6 @@ const AIDashboard = () => {
     });
     return Array.from(projectMap.values());
   }, [activities]);
-
-  useEffect(() => {
-    const params = {
-      page,
-      limit,
-      type: typeFilter || undefined,
-      projectId: projectFilter || undefined,
-      fromDate: fromDate || undefined,
-      toDate: toDate || undefined,
-    };
-    getStats(params);
-  }, [page, limit, typeFilter, projectFilter, fromDate, toDate]);
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -617,7 +611,7 @@ const AIDashboard = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-t-lg transition-colors ${
                   activeTab === tab.id
-                    ? "bg-primary-500 text-white"
+                    ? "bg-primary-500 text-brand-black"
                     : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-200"
                 }`}
               >

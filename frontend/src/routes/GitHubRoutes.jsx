@@ -1,8 +1,10 @@
-// src/routes/githubRoutes.jsx
+// src/routes/GitHubRoutes.jsx
 import React, { Suspense } from "react";
 import { Navigate } from "react-router-dom";
 import { LoadingSpinner } from "../components/common";
-//const GithubDashboard = React.lazy(() => import('../components/github/GithubDashboard'));
+const GithubDashboard = React.lazy(() =>
+  import("../components/github/GithubDashboard")
+);
 
 const GitHubIntegration = React.lazy(() =>
   import("../components/github/GitHubIntegration")
@@ -27,8 +29,8 @@ const githubRoutes = [
     path: "/github",
     element: (
       <Suspense fallback={<LoadingFallback />}>
-        {/* Project selector that then navigates to /github/:projectId */}
-        <GitHubIntegration />
+        {/* Aggregated GitHub dashboard across all projects */}
+        <GithubDashboard />
       </Suspense>
     ),
   },

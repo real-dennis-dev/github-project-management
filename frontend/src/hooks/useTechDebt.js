@@ -1,4 +1,5 @@
 // src/hooks/useTechDebt.js
+import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTechDebtStore } from "../store/techDebtStore";
 import techDebtService from "../services/techDebtService";
@@ -14,6 +15,17 @@ export const useTechDebt = () => {
   const queryClient = useQueryClient();
   const store = useTechDebtStore();
 
+  // Tracks the query most recently requested via the `getX` wrapper methods.
+  // The actual useQuery calls live at the top level of this hook (React Query
+  // hooks must never be called inside callbacks or effects), so the wrappers
+  // below simply activate the matching query.
+  const [active, setActive] = useState({
+    type: null,
+    projectId: null,
+    itemId: null,
+    params: {},
+  });
+
   // Query Keys
   const TD_KEYS = {
     items: (projectId, params) => ["techDebt", "items", projectId, params],
@@ -22,151 +34,199 @@ export const useTechDebt = () => {
     score: (projectId) => ["techDebt", "score", projectId],
     statistics: (projectId) => ["techDebt", "statistics", projectId],
     suggestions: (projectId) => ["techDebt", "suggestions", projectId],
-    globalStats: (params) => ["techDebt", "globalStats", params], // NEW
+    globalStats: (params) => ["techDebt", "globalStats", params],
   };
 
-  // ============ Existing Queries ============
+  // ============ Queries (defined unconditionally at hook top level) ============
+
+  const itemParams = techDebtFilterSchema.cast(active.params || {});
+  const globalStatsParams = { page: 1, limit: 20, ...(active.params || {}) };
 
   // Get tech debt items query
-  const getItemsQuery = (projectId, params = {}) => {
-    const validatedParams = techDebtFilterSchema.cast(params);
-    return useQuery({
-      queryKey: TD_KEYS.items(projectId, validatedParams),
-      queryFn: () => techDebtService.getItems(projectId, validatedParams),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setItems(response.data, response.meta);
-          store.setPagination({
-            page: validatedParams.page || 1,
-            limit: validatedParams.limit || 20,
-          });
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch tech debt items");
-      },
-    });
-  };
+  const itemsQuery = useQuery({
+    queryKey: TD_KEYS.items(active.projectId || "", itemParams),
+    queryFn: () => techDebtService.getItems(active.projectId, itemParams),
+    enabled: active.type === "items" && !!active.projectId,
+  });
 
   // Get single tech debt item query
-  const getItemQuery = (id) => {
-    return useQuery({
-      queryKey: TD_KEYS.item(id),
-      queryFn: () => techDebtService.getItem(id),
-      enabled: !!id,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setCurrentItem(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch tech debt item");
-      },
-    });
-  };
+  const itemQuery = useQuery({
+    queryKey: TD_KEYS.item(active.itemId || ""),
+    queryFn: () => techDebtService.getItem(active.itemId),
+    enabled: active.type === "item" && !!active.itemId,
+  });
 
   // Get overview query
-  const getOverviewQuery = (projectId) => {
-    return useQuery({
-      queryKey: TD_KEYS.overview(projectId),
-      queryFn: () => techDebtService.getOverview(projectId),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setOverview(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch overview");
-      },
-    });
-  };
+  const overviewQuery = useQuery({
+    queryKey: TD_KEYS.overview(active.projectId || ""),
+    queryFn: () => techDebtService.getOverview(active.projectId),
+    enabled: active.type === "overview" && !!active.projectId,
+  });
 
   // Get score query
-  const getScoreQuery = (projectId) => {
-    return useQuery({
-      queryKey: TD_KEYS.score(projectId),
-      queryFn: () => techDebtService.getScore(projectId),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setScore(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch score");
-      },
-    });
-  };
+  const scoreQuery = useQuery({
+    queryKey: TD_KEYS.score(active.projectId || ""),
+    queryFn: () => techDebtService.getScore(active.projectId),
+    enabled: active.type === "score" && !!active.projectId,
+  });
 
   // Get statistics query
-  const getStatisticsQuery = (projectId) => {
-    return useQuery({
-      queryKey: TD_KEYS.statistics(projectId),
-      queryFn: () => techDebtService.getStatistics(projectId),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setStatistics(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch statistics");
-      },
-    });
-  };
+  const statisticsQuery = useQuery({
+    queryKey: TD_KEYS.statistics(active.projectId || ""),
+    queryFn: () => techDebtService.getStatistics(active.projectId),
+    enabled: active.type === "statistics" && !!active.projectId,
+  });
 
   // Get refactoring suggestions query
-  const getSuggestionsQuery = (projectId) => {
-    return useQuery({
-      queryKey: TD_KEYS.suggestions(projectId),
-      queryFn: () => techDebtService.getRefactoringSuggestions(projectId),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setSuggestions(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch suggestions");
-      },
-    });
-  };
+  const suggestionsQuery = useQuery({
+    queryKey: TD_KEYS.suggestions(active.projectId || ""),
+    queryFn: () => techDebtService.getRefactoringSuggestions(active.projectId),
+    enabled: active.type === "suggestions" && !!active.projectId,
+  });
 
-  // ============ NEW: Global Stats Query ============
+  // Get global stats query (across all projects)
+  const globalStatsQuery = useQuery({
+    queryKey: TD_KEYS.globalStats(globalStatsParams),
+    queryFn: () => techDebtService.getGlobalStats(globalStatsParams),
+    enabled: active.type === "globalStats",
+  });
 
-  /**
-   * Get global tech debt statistics across all projects
-   * Endpoint: GET /api/tech-debt/stats
-   * @param {Object} params - Query parameters (page, limit)
-   */
-  const getGlobalStatsQuery = (params = {}) => {
-    const { page = 1, limit = 20 } = params;
-    return useQuery({
-      queryKey: TD_KEYS.globalStats({ page, limit }),
-      queryFn: () => techDebtService.getGlobalStats({ page, limit }),
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setGlobalStats(response.data);
-          // Update pagination if needed
-          if (response.data?.latest?.pagination) {
-            store.setPagination({
-              page: response.data.latest.pagination.page || page,
-              limit: response.data.latest.pagination.limit || limit,
-              total: response.data.latest.pagination.total || 0,
-              pages: response.data.latest.pagination.totalPages || 0,
-            });
-          }
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch global statistics");
-      },
-    });
-  };
+  // ============ Query -> Store sync (React Query v5 removed onSuccess/onError) ============
 
-  // ============ Existing Mutations ============
+  useEffect(() => {
+    const response = itemsQuery.data;
+    if (response?.success) {
+      store.setItems(response.data, response.meta);
+      store.setPagination({
+        page: itemParams.page || 1,
+        limit: itemParams.limit || 20,
+      });
+    }
+  }, [itemsQuery.data]);
+
+  useEffect(() => {
+    if (itemsQuery.isError && itemsQuery.error) {
+      store.setError(
+        itemsQuery.error?.response?.data?.message ||
+          itemsQuery.error.message ||
+          "Failed to fetch tech debt items"
+      );
+    }
+  }, [itemsQuery.isError, itemsQuery.error]);
+
+  useEffect(() => {
+    const response = itemQuery.data;
+    if (response?.success) {
+      store.setCurrentItem(response.data);
+    }
+  }, [itemQuery.data]);
+
+  useEffect(() => {
+    if (itemQuery.isError && itemQuery.error) {
+      store.setError(
+        itemQuery.error?.response?.data?.message ||
+          itemQuery.error.message ||
+          "Failed to fetch tech debt item"
+      );
+    }
+  }, [itemQuery.isError, itemQuery.error]);
+
+  useEffect(() => {
+    const response = overviewQuery.data;
+    if (response?.success) {
+      store.setOverview(response.data);
+    }
+  }, [overviewQuery.data]);
+
+  useEffect(() => {
+    if (overviewQuery.isError && overviewQuery.error) {
+      store.setError(
+        overviewQuery.error?.response?.data?.message ||
+          overviewQuery.error.message ||
+          "Failed to fetch overview"
+      );
+    }
+  }, [overviewQuery.isError, overviewQuery.error]);
+
+  useEffect(() => {
+    const response = scoreQuery.data;
+    if (response?.success) {
+      store.setScore(response.data);
+    }
+  }, [scoreQuery.data]);
+
+  useEffect(() => {
+    if (scoreQuery.isError && scoreQuery.error) {
+      store.setError(
+        scoreQuery.error?.response?.data?.message ||
+          scoreQuery.error.message ||
+          "Failed to fetch score"
+      );
+    }
+  }, [scoreQuery.isError, scoreQuery.error]);
+
+  useEffect(() => {
+    const response = statisticsQuery.data;
+    if (response?.success) {
+      store.setStatistics(response.data);
+    }
+  }, [statisticsQuery.data]);
+
+  useEffect(() => {
+    if (statisticsQuery.isError && statisticsQuery.error) {
+      store.setError(
+        statisticsQuery.error?.response?.data?.message ||
+          statisticsQuery.error.message ||
+          "Failed to fetch statistics"
+      );
+    }
+  }, [statisticsQuery.isError, statisticsQuery.error]);
+
+  useEffect(() => {
+    const response = suggestionsQuery.data;
+    if (response?.success) {
+      store.setSuggestions(response.data);
+    }
+  }, [suggestionsQuery.data]);
+
+  useEffect(() => {
+    if (suggestionsQuery.isError && suggestionsQuery.error) {
+      store.setError(
+        suggestionsQuery.error?.response?.data?.message ||
+          suggestionsQuery.error.message ||
+          "Failed to fetch suggestions"
+      );
+    }
+  }, [suggestionsQuery.isError, suggestionsQuery.error]);
+
+  useEffect(() => {
+    const response = globalStatsQuery.data;
+    if (response?.success) {
+      store.setGlobalStats(response.data);
+      // Update pagination if needed (backend exposes `totalPages`)
+      if (response.data?.latest?.pagination) {
+        store.setPagination({
+          page: response.data.latest.pagination.page || globalStatsParams.page,
+          limit:
+            response.data.latest.pagination.limit || globalStatsParams.limit,
+          total: response.data.latest.pagination.total || 0,
+          pages: response.data.latest.pagination.totalPages || 0,
+        });
+      }
+    }
+  }, [globalStatsQuery.data]);
+
+  useEffect(() => {
+    if (globalStatsQuery.isError && globalStatsQuery.error) {
+      store.setError(
+        globalStatsQuery.error?.response?.data?.message ||
+          globalStatsQuery.error.message ||
+          "Failed to fetch global statistics"
+      );
+    }
+  }, [globalStatsQuery.isError, globalStatsQuery.error]);
+
+  // ============ Mutations ============
 
   // Create tech debt item mutation
   const createItemMutation = useMutation({
@@ -187,7 +247,7 @@ export const useTechDebt = () => {
         queryClient.invalidateQueries({ queryKey: ["techDebt", "statistics"] });
         queryClient.invalidateQueries({
           queryKey: ["techDebt", "globalStats"],
-        }); // NEW
+        });
       }
     },
     onError: (error) => {
@@ -224,7 +284,7 @@ export const useTechDebt = () => {
         queryClient.invalidateQueries({ queryKey: ["techDebt", "statistics"] });
         queryClient.invalidateQueries({
           queryKey: ["techDebt", "globalStats"],
-        }); // NEW
+        });
       }
     },
     onError: (error) => {
@@ -261,7 +321,7 @@ export const useTechDebt = () => {
         queryClient.invalidateQueries({ queryKey: ["techDebt", "statistics"] });
         queryClient.invalidateQueries({
           queryKey: ["techDebt", "globalStats"],
-        }); // NEW
+        });
       }
     },
     onError: (error) => {
@@ -278,7 +338,7 @@ export const useTechDebt = () => {
       queryClient.invalidateQueries({ queryKey: ["techDebt", "overview"] });
       queryClient.invalidateQueries({ queryKey: ["techDebt", "score"] });
       queryClient.invalidateQueries({ queryKey: ["techDebt", "statistics"] });
-      queryClient.invalidateQueries({ queryKey: ["techDebt", "globalStats"] }); // NEW
+      queryClient.invalidateQueries({ queryKey: ["techDebt", "globalStats"] });
     },
     onError: (error) => {
       store.setError(error.message || "Failed to delete tech debt item");
@@ -287,40 +347,43 @@ export const useTechDebt = () => {
 
   // ============ API Methods ============
 
+  // These are plain (non-hook) methods that activate the matching top-level
+  // query above; results are synced to the store by the effects above.
+
   const getItems = (projectId, params = {}) => {
     store.clearError();
-    return getItemsQuery(projectId, params);
+    setActive({ type: "items", projectId, itemId: null, params });
   };
 
   const getItem = (id) => {
     store.clearError();
-    return getItemQuery(id);
+    setActive({ type: "item", projectId: null, itemId: id, params: {} });
   };
 
   const getOverview = (projectId) => {
     store.clearError();
-    return getOverviewQuery(projectId);
+    setActive({ type: "overview", projectId, itemId: null, params: {} });
   };
 
   const getScore = (projectId) => {
     store.clearError();
-    return getScoreQuery(projectId);
+    setActive({ type: "score", projectId, itemId: null, params: {} });
   };
 
   const getStatistics = (projectId) => {
     store.clearError();
-    return getStatisticsQuery(projectId);
+    setActive({ type: "statistics", projectId, itemId: null, params: {} });
   };
 
   const getSuggestions = (projectId) => {
     store.clearError();
-    return getSuggestionsQuery(projectId);
+    setActive({ type: "suggestions", projectId, itemId: null, params: {} });
   };
 
-  // NEW: Get global stats
+  // Get global stats
   const getGlobalStats = (params = {}) => {
     store.clearError();
-    return getGlobalStatsQuery(params);
+    setActive({ type: "globalStats", projectId: null, itemId: null, params });
   };
 
   const createItem = async (projectId, data) => {
@@ -381,7 +444,7 @@ export const useTechDebt = () => {
     overview: store.overview,
     score: store.score,
     statistics: store.statistics,
-    globalStats: store.globalStats, // NEW
+    globalStats: store.globalStats,
     suggestions: store.suggestions,
     isLoading: store.isLoading,
     error: store.error,
@@ -389,12 +452,13 @@ export const useTechDebt = () => {
     filters: store.filters,
 
     // Query loading states
-    isItemsLoading: getItemsQuery("", {}).isLoading,
-    isOverviewLoading: getOverviewQuery("").isLoading,
-    isScoreLoading: getScoreQuery("").isLoading,
-    isStatisticsLoading: getStatisticsQuery("").isLoading,
-    isSuggestionsLoading: getSuggestionsQuery("").isLoading,
-    isGlobalStatsLoading: getGlobalStatsQuery({}).isLoading, // NEW
+    isItemsLoading: itemsQuery.isLoading,
+    isItemLoading: itemQuery.isLoading,
+    isOverviewLoading: overviewQuery.isLoading,
+    isScoreLoading: scoreQuery.isLoading,
+    isStatisticsLoading: statisticsQuery.isLoading,
+    isSuggestionsLoading: suggestionsQuery.isLoading,
+    isGlobalStatsLoading: globalStatsQuery.isLoading,
 
     // Mutation loading states
     isCreating: createItemMutation.isPending,
@@ -409,7 +473,7 @@ export const useTechDebt = () => {
     getScore,
     getStatistics,
     getSuggestions,
-    getGlobalStats, // NEW
+    getGlobalStats,
 
     // Mutation methods
     createItem,

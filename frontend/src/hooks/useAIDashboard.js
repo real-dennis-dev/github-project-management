@@ -1,57 +1,57 @@
 // src/hooks/useAIDashboard.js
+import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAIDashboardStore } from "../store/aiDashboardStore";
-import aiDashboardService from "../services/aiDashboardService";
+import aiService from "../services/aiService";
 
-export const useAIDashboard = () => {
+export const useAIDashboard = (params = {}) => {
   const queryClient = useQueryClient();
   const store = useAIDashboardStore();
 
   const AI_DASHBOARD_KEYS = {
-    stats: (params) => ["aiDashboard", "stats", params],
+    stats: (keyParams) => ["aiDashboard", "stats", keyParams],
   };
 
-  // ============ Query ============
+  // ============ Query (defined unconditionally at hook top level) ============
 
-  const getStatsQuery = (params = {}) => {
-    return useQuery({
-      queryKey: AI_DASHBOARD_KEYS.stats(params),
-      queryFn: () => aiDashboardService.getGlobalAIStats(params),
-      enabled: true,
-      staleTime: 1000 * 60, // 1 minute
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setStats(response.data);
-          if (response.data?.activities) {
-            store.setActivities(
-              response.data.activities || [],
-              response.data.pagination || {}
-            );
-          }
-        }
-      },
-      onError: (error) => {
-        store.setError(
-          error.message || "Failed to fetch AI dashboard statistics"
-        );
-      },
-    });
-  };
+  const statsQuery = useQuery({
+    queryKey: AI_DASHBOARD_KEYS.stats(params),
+    // Service resolves to the API envelope: { success, message, data }
+    queryFn: () => aiService.getDashboardStats(params),
+    enabled: true,
+    staleTime: 1000 * 60, // 1 minute
+  });
+
+  // ============ Query -> Store sync (React Query v5 removed onSuccess/onError) ============
+  // Unwrap the envelope's `data` object: { stats, activities, pagination, filters }
+
+  useEffect(() => {
+    const response = statsQuery.data;
+    const data = response?.data;
+    if (response?.success && data) {
+      store.setStats(data);
+      if (data.activities) {
+        store.setActivities(data.activities || [], data.pagination || {});
+      }
+    }
+  }, [statsQuery.data]);
+
+  useEffect(() => {
+    if (statsQuery.isError && statsQuery.error) {
+      store.setError(
+        statsQuery.error?.response?.data?.message ||
+          statsQuery.error.message ||
+          "Failed to fetch AI dashboard statistics"
+      );
+    }
+  }, [statsQuery.isError, statsQuery.error]);
 
   // ============ API Methods ============
-
-  const getStats = (params = {}) => {
-    store.clearError();
-    store.setLoading(true);
-    const query = getStatsQuery(params);
-    // We'll use the query's isLoading state
-    return query;
-  };
 
   const refetch = () => {
     store.clearError();
     queryClient.invalidateQueries({ queryKey: ["aiDashboard"] });
-    return queryClient.refetchQueries({ queryKey: ["aiDashboard"] });
+    return statsQuery.refetch();
   };
 
   // ============ Store Actions ============
@@ -65,16 +65,13 @@ export const useAIDashboard = () => {
     stats: store.stats,
     activities: store.activities,
     pagination: store.pagination,
-    isLoading: store.isLoading,
+    isLoading: statsQuery.isLoading,
+    isFetching: statsQuery.isFetching,
     error: store.error,
     filters: store.filters,
 
     // Query
-    getStats,
     refetch,
-
-    // Query status (from the latest query)
-    isFetching: getStatsQuery({}).isFetching,
 
     // Store actions
     clearError,

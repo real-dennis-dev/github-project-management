@@ -269,7 +269,11 @@ class ProgressController {
     try {
       const filters = req.query;
 
-      const result = await ProgressService.getProgressTimelineStats(filters);
+      const result = await ProgressService.getProgressTimelineStats(
+        filters,
+        req.user?.id,
+        req.user?.role
+      );
 
       if (!result.success) {
         return ResponseUtils.sendError(

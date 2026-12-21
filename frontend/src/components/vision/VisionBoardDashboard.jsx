@@ -295,7 +295,7 @@ const VisionBoardDashboard = () => {
               }}
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
                 isActive
-                  ? "bg-primary-500 text-white"
+                  ? "bg-primary-500 text-brand-black"
                   : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
               }`}
             >
@@ -329,7 +329,7 @@ const VisionBoardDashboard = () => {
               onClick={() => setViewMode("grid")}
               className={`px-3 py-1.5 text-sm transition-colors ${
                 viewMode === "grid"
-                  ? "bg-primary-500 text-white"
+                  ? "bg-primary-500 text-brand-black"
                   : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
               }`}
               title="Grid view"
@@ -340,7 +340,7 @@ const VisionBoardDashboard = () => {
               onClick={() => setViewMode("list")}
               className={`px-3 py-1.5 text-sm transition-colors ${
                 viewMode === "list"
-                  ? "bg-primary-500 text-white"
+                  ? "bg-primary-500 text-brand-black"
                   : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
               }`}
               title="List view"

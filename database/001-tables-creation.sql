@@ -600,6 +600,9 @@ CREATE TABLE vision_board (
     goal TEXT NOT NULL,
     description TEXT,
     target_timeline TEXT,
+    priority INTEGER DEFAULT 0,
+    status TEXT DEFAULT 'active',
+    category TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

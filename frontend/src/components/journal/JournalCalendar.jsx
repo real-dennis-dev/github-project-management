@@ -196,10 +196,10 @@ const JournalCalendar = () => {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+            <h1 className="text-2xl font-bold text-neutral-900">
               Journal Calendar
             </h1>
-            <p className="text-neutral-500 dark:text-neutral-400">
+            <p className="text-neutral-500">
               View and manage your journal entries by date
             </p>
           </div>
@@ -225,25 +225,25 @@ const JournalCalendar = () => {
             <ChevronRight className="w-4 h-4" />
           </Button>
         </div>
-        <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-800">
+        <h2 className="text-lg font-semibold text-neutral-900">
           {getMonthName(currentDate.getMonth())} {currentDate.getFullYear()}
         </h2>
         <div className="flex items-center gap-2">
           <CalendarIcon className="w-4 h-4 text-neutral-400" />
-          <span className="text-sm text-neutral-500 dark:text-neutral-400">
+          <span className="text-sm text-neutral-500">
             {entries.length} entries total
           </span>
         </div>
       </div>
 
       {/* Calendar Grid */}
-      <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-300 overflow-hidden">
+      <div className="bg-neutral-200 rounded-lg shadow-sm border border-neutral-300 overflow-hidden">
         {/* Weekday Headers */}
-        <div className="grid grid-cols-7 bg-neutral-50 dark:bg-neutral-200 border-b border-neutral-200 dark:border-neutral-300">
+        <div className="grid grid-cols-7 bg-neutral-100 border-b border-neutral-300">
           {getWeekdayNames().map((name) => (
             <div
               key={name}
-              className="py-2 text-center text-sm font-medium text-neutral-600 dark:text-neutral-500"
+              className="py-2 text-center text-sm font-medium text-neutral-600"
             >
               {name}
             </div>
@@ -254,14 +254,14 @@ const JournalCalendar = () => {
         {weeks.map((week, weekIndex) => (
           <div
             key={weekIndex}
-            className="grid grid-cols-7 border-b border-neutral-200 dark:border-neutral-300 last:border-b-0"
+            className="grid grid-cols-7 border-b border-neutral-300 last:border-b-0"
           >
             {week.map((day, dayIndex) => {
               if (!day) {
                 return (
                   <div
                     key={`empty-${weekIndex}-${dayIndex}`}
-                    className="aspect-square bg-neutral-50 dark:bg-neutral-200"
+                    className="aspect-square bg-neutral-100"
                   />
                 );
               }
@@ -276,9 +276,9 @@ const JournalCalendar = () => {
                   onClick={() => handleDateClick(day.date)}
                   className={`
                     aspect-square flex flex-col items-center justify-center p-1
-                    hover:bg-neutral-100 dark:hover:bg-neutral-300 transition-colors
+                    hover:bg-neutral-200 transition-colors
                     relative
-                    ${isToday ? "bg-primary-500/10 dark:bg-primary-400/10" : ""}
+                    ${isToday ? "bg-primary-500/10" : ""}
                   `}
                 >
                   <span
@@ -287,7 +287,7 @@ const JournalCalendar = () => {
                       ${
                         isToday
                           ? "text-primary-600 dark:text-primary-400"
-                          : "text-neutral-700 dark:text-neutral-600"
+                          : "text-neutral-700"
                       }
                       ${hasEntry ? "font-bold" : ""}
                     `}
@@ -313,19 +313,19 @@ const JournalCalendar = () => {
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-primary-500" />
-          <span className="text-sm text-neutral-600 dark:text-neutral-500">
+          <span className="text-sm text-neutral-600">
             Today
           </span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-green-500" />
-          <span className="text-sm text-neutral-600 dark:text-neutral-500">
+          <span className="text-sm text-neutral-600">
             Has Entry
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full border border-neutral-300 dark:border-neutral-400" />
-          <span className="text-sm text-neutral-600 dark:text-neutral-500">
+          <div className="w-3 h-3 rounded-full border border-neutral-300" />
+          <span className="text-sm text-neutral-600">
             No Entry
           </span>
         </div>
@@ -333,8 +333,8 @@ const JournalCalendar = () => {
 
       {/* Entry count summary */}
       {Object.keys(entriesByDate).length > 0 && (
-        <div className="mt-6 p-4 bg-neutral-100 dark:bg-neutral-200 rounded-lg">
-          <p className="text-sm text-neutral-600 dark:text-neutral-500">
+        <div className="mt-6 p-4 bg-neutral-200 rounded-lg">
+          <p className="text-sm text-neutral-600">
             <span className="font-medium">
               {Object.keys(entriesByDate).length}
             </span>{" "}

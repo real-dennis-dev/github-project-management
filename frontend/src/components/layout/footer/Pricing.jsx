@@ -83,15 +83,15 @@ const Pricing = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
             Choose Your
             <span className="text-primary-500"> Plan</span>
           </h1>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
             Select the perfect plan for your team's needs. All plans include a
             14-day free trial.
           </p>
@@ -101,7 +101,7 @@ const Pricing = () => {
             <span
               className={`text-sm font-medium ${
                 billingCycle === "monthly"
-                  ? "text-neutral-900 dark:text-white"
+                  ? "text-neutral-900"
                   : "text-neutral-400"
               }`}
             >
@@ -113,7 +113,7 @@ const Pricing = () => {
                   billingCycle === "monthly" ? "yearly" : "monthly"
                 )
               }
-              className="relative w-14 h-7 bg-neutral-300 dark:bg-neutral-700 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="relative w-14 h-7 bg-neutral-400 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
             >
               <div
                 className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-transform ${
@@ -124,7 +124,7 @@ const Pricing = () => {
             <span
               className={`text-sm font-medium ${
                 billingCycle === "yearly"
-                  ? "text-neutral-900 dark:text-white"
+                  ? "text-neutral-900"
                   : "text-neutral-400"
               }`}
             >
@@ -141,14 +141,14 @@ const Pricing = () => {
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`relative bg-white dark:bg-neutral-900 rounded-2xl shadow-sm border ${
+              className={`relative bg-neutral-200 rounded-2xl shadow-sm border ${
                 plan.popular
                   ? "border-primary-500 shadow-lg shadow-primary-500/10"
-                  : "border-neutral-200 dark:border-neutral-800"
+                  : "border-neutral-300"
               } p-8 flex flex-col transition-all hover:shadow-xl`}
             >
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-500 text-white text-xs font-semibold px-4 py-1 rounded-full">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-500 text-brand-black text-xs font-semibold px-4 py-1 rounded-full">
                   Most Popular
                 </div>
               )}
@@ -171,23 +171,23 @@ const Pricing = () => {
                     }`}
                   />
                 </div>
-                <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">
+                <h2 className="text-2xl font-bold text-neutral-900">
                   {plan.name}
                 </h2>
-                <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+                <p className="text-sm text-neutral-500 mt-1">
                   {plan.description}
                 </p>
               </div>
 
               {/* Price */}
               <div className="text-center mb-6">
-                <span className="text-4xl font-bold text-neutral-900 dark:text-white">
+                <span className="text-4xl font-bold text-neutral-900">
                   $
                   {billingCycle === "monthly"
                     ? plan.price.monthly
                     : plan.price.yearly}
                 </span>
-                <span className="text-neutral-500 dark:text-neutral-400">
+                <span className="text-neutral-500">
                   /{billingCycle === "monthly" ? "month" : "year"}
                 </span>
                 {billingCycle === "yearly" && (
@@ -206,7 +206,7 @@ const Pricing = () => {
                         icon={faCheck}
                         className="w-4 h-4 text-success mt-0.5 flex-shrink-0"
                       />
-                      <span className="text-neutral-600 dark:text-neutral-300">
+                      <span className="text-neutral-600">
                         {feature}
                       </span>
                     </li>
@@ -231,8 +231,8 @@ const Pricing = () => {
                 to={plan.name === "Enterprise" ? "/contact" : "/signup"}
                 className={`mt-8 w-full py-3 px-4 rounded-lg font-medium text-center transition-colors ${
                   plan.popular
-                    ? "bg-primary-500 hover:bg-primary-600 text-white"
-                    : "bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-900 dark:text-white"
+                    ? "bg-primary-500 hover:bg-primary-400 text-brand-black"
+                    : "bg-neutral-200 hover:bg-neutral-200 text-neutral-900"
                 }`}
               >
                 {plan.cta}
@@ -243,7 +243,7 @@ const Pricing = () => {
 
         {/* FAQ Section */}
         <div className="mt-16 text-center">
-          <p className="text-neutral-600 dark:text-neutral-400">
+          <p className="text-neutral-600">
             Need a custom plan?{" "}
             <Link
               to="/contact"

@@ -329,7 +329,10 @@ class VisionBoardController {
    */
   async getStatistics(req, res) {
     try {
-      const statistics = await VisionBoardService.getStatistics();
+      const statistics = await VisionBoardService.getStatistics(
+        req.user?.id,
+        req.user?.role
+      );
 
       return ResponseUtils.sendSuccess(
         res,
@@ -443,7 +446,11 @@ class VisionBoardController {
       /*
        * Get aggregated dashboard data.
        */
-      const dashboard = await VisionBoardService.getDashboard(value);
+      const dashboard = await VisionBoardService.getDashboard(
+        value,
+        req.user?.id,
+        req.user?.role
+      );
 
       return ResponseUtils.sendSuccess(
         res,

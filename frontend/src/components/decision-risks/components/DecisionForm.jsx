@@ -160,7 +160,7 @@ const DecisionForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
             Impact Level
           </label>
           <select
@@ -169,13 +169,13 @@ const DecisionForm = ({
             onChange={handleChange}
             className={`
               w-full px-3 py-2 rounded-lg border
-              bg-neutral-50 dark:bg-neutral-800
-              text-neutral-900 dark:text-neutral-100
+              bg-neutral-200
+              text-neutral-900
               focus:ring-2 focus:ring-primary-500 focus:border-transparent
               ${
                 validationErrors.impact
                   ? "border-error"
-                  : "border-neutral-300 dark:border-neutral-600"
+                  : "border-neutral-300"
               }
             `}
           >
@@ -212,7 +212,7 @@ const DecisionForm = ({
         fullWidth
       />
 
-      <div className="flex justify-end gap-3 pt-4 border-t border-neutral-200 dark:border-neutral-700">
+      <div className="flex justify-end gap-3 pt-4 border-t border-neutral-300">
         {onCancel && (
           <Button variant="outline" onClick={onCancel} type="button">
             Cancel

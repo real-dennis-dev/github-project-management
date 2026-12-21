@@ -54,7 +54,7 @@ const RiskScore = ({ score }) => {
   const progressPercentage = Math.min((avgScore / maxScore) * 100, 100);
 
   return (
-    <div className="bg-neutral-50 dark:bg-neutral-800 rounded-xl p-6 border border-neutral-200 dark:border-neutral-700">
+    <div className="bg-neutral-200 rounded-xl p-6 border border-neutral-300">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="flex items-center gap-3">
           <div
@@ -69,10 +69,10 @@ const RiskScore = ({ score }) => {
             />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+            <h3 className="text-lg font-semibold text-neutral-900">
               Risk Score Summary
             </h3>
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="text-sm text-neutral-500">
               Overall risk assessment for this project
             </p>
           </div>
@@ -83,35 +83,35 @@ const RiskScore = ({ score }) => {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-        <div className="text-center p-3 bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-600">
-          <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+        <div className="text-center p-3 bg-neutral-200 rounded-lg border border-neutral-300">
+          <div className="text-2xl font-bold text-neutral-900">
             {score.totalRisks || 0}
           </div>
-          <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="text-xs text-neutral-500">
             Total Risks
           </div>
         </div>
-        <div className="text-center p-3 bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-600">
-          <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+        <div className="text-center p-3 bg-neutral-200 rounded-lg border border-neutral-300">
+          <div className="text-2xl font-bold text-neutral-900">
             {score.averageScore || 0}
           </div>
-          <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="text-xs text-neutral-500">
             Avg Score
           </div>
         </div>
-        <div className="text-center p-3 bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-600">
-          <div className="text-2xl font-bold text-error-500">
+        <div className="text-center p-3 bg-neutral-200 rounded-lg border border-neutral-300">
+          <div className="text-2xl font-bold text-error">
             {score.criticalCount || 0}
           </div>
-          <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="text-xs text-neutral-500">
             Critical
           </div>
         </div>
-        <div className="text-center p-3 bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-600">
-          <div className="text-2xl font-bold text-warning-500">
+        <div className="text-center p-3 bg-neutral-200 rounded-lg border border-neutral-300">
+          <div className="text-2xl font-bold text-warning">
             {score.highCount || 0}
           </div>
-          <div className="text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="text-xs text-neutral-500">
             High
           </div>
         </div>
@@ -119,10 +119,10 @@ const RiskScore = ({ score }) => {
 
       <div className="mt-6">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          <span className="text-sm font-medium text-neutral-700">
             Overall Risk Score
           </span>
-          <span className="text-sm text-neutral-500 dark:text-neutral-400">
+          <span className="text-sm text-neutral-500">
             {avgScore} / {maxScore}
           </span>
         </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProgressTimelineStore } from "../store/progressTimelineStore";
 import progressService from "../services/progressService";
@@ -19,7 +19,26 @@ export const useProgressTimeline = (initialParams = {}) => {
     enabled: true,
   });
 
-  // Sync query results to Zustand store if needed, or handle side effects
+  // Sync query results to the Zustand store (the dashboard component reads
+  // globalStats/projects/chartData/meta from the store). The service resolves
+  // to the API envelope { success, data: { globalStats, projects, chartData, meta } }.
+  useEffect(() => {
+    const response = statsQuery.data;
+    if (response?.success && response.data) {
+      store.setStats(response.data);
+    }
+  }, [statsQuery.data]);
+
+  useEffect(() => {
+    if (statsQuery.isError && statsQuery.error) {
+      store.setError(
+        statsQuery.error?.response?.data?.message ||
+          statsQuery.error.message ||
+          "Failed to fetch progress timeline stats"
+      );
+    }
+  }, [statsQuery.isError, statsQuery.error]);
+
   const fetchStats = (newParams = {}) => {
     store.clearError();
     setParams(newParams);

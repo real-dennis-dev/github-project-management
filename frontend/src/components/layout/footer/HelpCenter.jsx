@@ -84,7 +84,7 @@ const HelpCenter = () => {
   );
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="text-center mb-12">
@@ -94,10 +94,10 @@ const HelpCenter = () => {
               Help Center
             </span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
             How Can We Help?
           </h1>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
             Find answers to common questions, browse tutorials, or get in touch
             with our support team.
           </p>
@@ -115,7 +115,7 @@ const HelpCenter = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search for help articles..."
-              className="w-full pl-12 pr-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-neutral-900 dark:text-white placeholder:text-neutral-400"
+              className="w-full pl-12 pr-4 py-3 bg-neutral-200 border border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-neutral-900 placeholder:text-neutral-400"
             />
           </div>
         </div>
@@ -124,7 +124,7 @@ const HelpCenter = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
           <Link
             to="/help/getting-started"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon
               icon={faBook}
@@ -138,7 +138,7 @@ const HelpCenter = () => {
           </Link>
           <Link
             to="/help/video-tutorials"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon icon={faVideo} className="text-success w-5 h-5" />
             <span className="text-sm font-medium">Video Tutorials</span>
@@ -149,7 +149,7 @@ const HelpCenter = () => {
           </Link>
           <Link
             to="/help/community"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon icon={faComments} className="text-info w-5 h-5" />
             <span className="text-sm font-medium">Community</span>
@@ -160,7 +160,7 @@ const HelpCenter = () => {
           </Link>
           <Link
             to="/contact"
-            className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg hover:shadow-md transition-all"
+            className="flex items-center gap-3 px-4 py-3 bg-neutral-200 border border-neutral-300 rounded-lg hover:shadow-md transition-all"
           >
             <FontAwesomeIcon
               icon={faEnvelope}
@@ -180,15 +180,15 @@ const HelpCenter = () => {
             <Link
               key={index}
               to={category.link}
-              className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 hover:shadow-lg transition-all group"
+              className="bg-neutral-200 rounded-xl border border-neutral-300 p-6 hover:shadow-lg transition-all group"
             >
               <div className="w-12 h-12 rounded-lg bg-primary-500/10 text-primary-500 flex items-center justify-center mb-4 group-hover:bg-primary-500 group-hover:text-white transition-colors">
                 <FontAwesomeIcon icon={category.icon} className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-1">
+              <h3 className="text-lg font-semibold text-neutral-900 mb-1">
                 {category.title}
               </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">
+              <p className="text-sm text-neutral-600">
                 {category.description}
               </p>
             </Link>
@@ -196,13 +196,13 @@ const HelpCenter = () => {
         </div>
 
         {/* FAQ Section */}
-        <div className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-8">
+        <div className="bg-neutral-200 rounded-xl border border-neutral-300 p-8">
           <div className="flex items-center gap-3 mb-6">
             <FontAwesomeIcon
               icon={faQuestionCircle}
               className="text-primary-500 w-6 h-6"
             />
-            <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">
+            <h2 className="text-2xl font-bold text-neutral-900">
               Frequently Asked Questions
             </h2>
           </div>
@@ -212,19 +212,19 @@ const HelpCenter = () => {
               {filteredFaqs.map((faq, index) => (
                 <div
                   key={index}
-                  className="border-b border-neutral-200 dark:border-neutral-800 pb-4 last:border-0 last:pb-0"
+                  className="border-b border-neutral-300 pb-4 last:border-0 last:pb-0"
                 >
-                  <h3 className="font-medium text-neutral-900 dark:text-white mb-2">
+                  <h3 className="font-medium text-neutral-900 mb-2">
                     {faq.question}
                   </h3>
-                  <p className="text-neutral-600 dark:text-neutral-400 text-sm">
+                  <p className="text-neutral-600 text-sm">
                     {faq.answer}
                   </p>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-neutral-500 dark:text-neutral-400 text-center py-4">
+            <p className="text-neutral-500 text-center py-4">
               No results found for "{searchQuery}"
             </p>
           )}
@@ -232,14 +232,14 @@ const HelpCenter = () => {
 
         {/* Contact Section */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 text-center">
+          <div className="bg-neutral-200 rounded-xl border border-neutral-300 p-6 text-center">
             <div className="w-12 h-12 rounded-lg bg-success/10 text-success flex items-center justify-center mx-auto mb-4">
               <FontAwesomeIcon icon={faMessage} className="w-6 h-6" />
             </div>
-            <h3 className="font-semibold text-neutral-900 dark:text-white mb-1">
+            <h3 className="font-semibold text-neutral-900 mb-1">
               Live Chat
             </h3>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
+            <p className="text-sm text-neutral-600 mb-4">
               Chat with our support team
             </p>
             <Link
@@ -250,14 +250,14 @@ const HelpCenter = () => {
             </Link>
           </div>
 
-          <div className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 text-center">
+          <div className="bg-neutral-200 rounded-xl border border-neutral-300 p-6 text-center">
             <div className="w-12 h-12 rounded-lg bg-info/10 text-info flex items-center justify-center mx-auto mb-4">
               <FontAwesomeIcon icon={faEnvelope} className="w-6 h-6" />
             </div>
-            <h3 className="font-semibold text-neutral-900 dark:text-white mb-1">
+            <h3 className="font-semibold text-neutral-900 mb-1">
               Email Support
             </h3>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
+            <p className="text-sm text-neutral-600 mb-4">
               We'll get back within 24 hours
             </p>
             <Link
@@ -268,14 +268,14 @@ const HelpCenter = () => {
             </Link>
           </div>
 
-          <div className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 text-center">
+          <div className="bg-neutral-200 rounded-xl border border-neutral-300 p-6 text-center">
             <div className="w-12 h-12 rounded-lg bg-warning/10 text-warning flex items-center justify-center mx-auto mb-4">
               <FontAwesomeIcon icon={faPhone} className="w-6 h-6" />
             </div>
-            <h3 className="font-semibold text-neutral-900 dark:text-white mb-1">
+            <h3 className="font-semibold text-neutral-900 mb-1">
               Phone Support
             </h3>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
+            <p className="text-sm text-neutral-600 mb-4">
               Available 9am - 5pm EST
             </p>
             <Link

@@ -7,7 +7,8 @@ import TechDebtStatusBadge from "./TechDebtStatusBadge";
 import { AlertTriangle, CheckCircle, Clock, Zap } from "lucide-react";
 
 const TechDebtOverview = ({ projectId }) => {
-  const { getOverview, overview, isLoading, error, clearError } = useTechDebt();
+  const { getOverview, overview, isOverviewLoading, error, clearError } =
+    useTechDebt();
 
   useEffect(() => {
     if (projectId) {
@@ -15,7 +16,7 @@ const TechDebtOverview = ({ projectId }) => {
     }
   }, [projectId]);
 
-  if (isLoading) {
+  if (isOverviewLoading) {
     return <LoadingSpinner size="lg" className="my-8" />;
   }
 

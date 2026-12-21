@@ -18,8 +18,8 @@ export const Stepper = ({
                 <button
                   onClick={() => onStepChange && onStepChange(index)}
                   className={`
-                    flex h-10 w-10 items-center justify-center rounded-full font-weight-bold transition-colors
-                    ${isCompleted ? "bg-primary-500 text-neutral-100" : ""}
+                    flex h-10 w-10 items-center justify-center rounded-full font-bold transition-colors
+                    ${isCompleted ? "bg-primary-500 text-brand-black" : ""}
                     ${
                       isCurrent
                         ? "border-2 border-primary-500 bg-neutral-100 text-primary-500"
@@ -37,7 +37,7 @@ export const Stepper = ({
                 </button>
                 <span
                   className={`
-                  mt-2 text-xs font-weight-medium
+                  mt-2 text-xs font-medium
                   ${
                     isCompleted || isCurrent
                       ? "text-primary-500"

@@ -134,11 +134,11 @@ const JournalChart = () => {
                     if (active && payload && payload.length) {
                       const data = payload[0].payload;
                       return (
-                        <div className="bg-white dark:bg-neutral-100 p-3 rounded-lg shadow-lg border border-neutral-200 dark:border-neutral-300">
-                          <p className="font-medium text-neutral-900 dark:text-neutral-800">
+                        <div className="bg-neutral-200 p-3 rounded-lg shadow-lg border border-neutral-300">
+                          <p className="font-medium text-neutral-900">
                             {data.date}
                           </p>
-                          <p className="text-sm text-neutral-600 dark:text-neutral-500">
+                          <p className="text-sm text-neutral-600">
                             Mood: {data.moodEmoji} {data.moodLabel} ({data.mood}
                             /5)
                           </p>
@@ -198,11 +198,11 @@ const JournalChart = () => {
                       if (active && payload && payload.length) {
                         const data = payload[0].payload;
                         return (
-                          <div className="bg-white dark:bg-neutral-100 p-3 rounded-lg shadow-lg border border-neutral-200 dark:border-neutral-300">
-                            <p className="font-medium text-neutral-900 dark:text-neutral-800">
+                          <div className="bg-neutral-200 p-3 rounded-lg shadow-lg border border-neutral-300">
+                            <p className="font-medium text-neutral-900">
                               {data.name} {data.label}
                             </p>
-                            <p className="text-sm text-neutral-600 dark:text-neutral-500">
+                            <p className="text-sm text-neutral-600">
                               {data.value} entries
                             </p>
                           </div>
@@ -214,7 +214,7 @@ const JournalChart = () => {
                 </RechartsPieChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-neutral-500 dark:text-neutral-400">
+              <p className="text-neutral-500">
                 No mood data available
               </p>
             )}
@@ -250,11 +250,11 @@ const JournalChart = () => {
                     if (active && payload && payload.length) {
                       const data = payload[0].payload;
                       return (
-                        <div className="bg-white dark:bg-neutral-100 p-3 rounded-lg shadow-lg border border-neutral-200 dark:border-neutral-300">
-                          <p className="font-medium text-neutral-900 dark:text-neutral-800">
+                        <div className="bg-neutral-200 p-3 rounded-lg shadow-lg border border-neutral-300">
+                          <p className="font-medium text-neutral-900">
                             {data.name}
                           </p>
-                          <p className="text-sm text-neutral-600 dark:text-neutral-500">
+                          <p className="text-sm text-neutral-600">
                             {data.value} entries
                           </p>
                         </div>
@@ -286,10 +286,10 @@ const JournalChart = () => {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+            <h1 className="text-2xl font-bold text-neutral-900">
               Journal Charts
             </h1>
-            <p className="text-neutral-500 dark:text-neutral-400">
+            <p className="text-neutral-500">
               Visualize your journal data with interactive charts
             </p>
           </div>
@@ -329,33 +329,33 @@ const JournalChart = () => {
       </div>
 
       {/* Chart */}
-      <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-300 p-6">
+      <div className="bg-neutral-200 rounded-lg shadow-sm border border-neutral-300 p-6">
         {renderChart()}
       </div>
 
       {/* Stats Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm p-4 border border-neutral-200 dark:border-neutral-300">
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+        <div className="bg-neutral-200 rounded-lg shadow-sm p-4 border border-neutral-300">
+          <p className="text-sm text-neutral-500">
             Total Entries
           </p>
-          <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+          <p className="text-2xl font-bold text-neutral-900">
             {stats.totalEntries || 0}
           </p>
         </div>
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm p-4 border border-neutral-200 dark:border-neutral-300">
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+        <div className="bg-neutral-200 rounded-lg shadow-sm p-4 border border-neutral-300">
+          <p className="text-sm text-neutral-500">
             Current Streak
           </p>
-          <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+          <p className="text-2xl font-bold text-neutral-900">
             {stats.streak?.currentStreak || 0} days
           </p>
         </div>
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm p-4 border border-neutral-200 dark:border-neutral-300">
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+        <div className="bg-neutral-200 rounded-lg shadow-sm p-4 border border-neutral-300">
+          <p className="text-sm text-neutral-500">
             Avg. Mood Score
           </p>
-          <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+          <p className="text-2xl font-bold text-neutral-900">
             {stats.moodTrend?.averageScore?.toFixed(1) || "N/A"}
           </p>
         </div>

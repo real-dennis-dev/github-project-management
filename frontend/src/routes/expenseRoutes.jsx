@@ -1,7 +1,8 @@
 // src/routes/expenseRoutes.jsx
 
 import React, { Suspense } from "react";
-import { LoadingSpinner } from "../components/common";
+import { LoadingSpinner, EmptyState } from "../components/common";
+import { useProjectStore } from "../store/projectStore";
 const ExpensesDashboard = React.lazy(() =>
   import("../components/expenses/ExpensesDashboard")
 );
@@ -45,6 +46,31 @@ const withSuspense = (Component) => (
   </Suspense>
 );
 
+// Resolves the active project from the project store for project-scoped pages
+const withActiveProject = (Component) => {
+  const Wrapper = () => {
+    const currentProject = useProjectStore((state) => state.currentProject);
+    const projectId = currentProject?.id || currentProject?.project_id;
+
+    return projectId ? (
+      <Suspense fallback={<LoadingFallback />}>
+        <Component projectId={projectId} />
+      </Suspense>
+    ) : (
+      <EmptyState
+        title="No project selected"
+        description="Select or create a project to view expense insights."
+      />
+    );
+  };
+  return Wrapper;
+};
+
+const ExpenseSummaryPage = withActiveProject(ExpenseSummary);
+const ExpenseCategoriesPage = withActiveProject(ExpenseCategories);
+const ExpenseMonthlyPage = withActiveProject(ExpenseMonthly);
+const ExpenseStatisticsPage = withActiveProject(ExpenseStatistics);
+
 const expenseRoutes = [
   {
     path: "expenses",
@@ -56,19 +82,19 @@ const expenseRoutes = [
   },
   {
     path: "expenses/summary",
-    element: withSuspense(ExpenseSummary),
+    element: <ExpenseSummaryPage />,
   },
   {
     path: "expenses/categories",
-    element: withSuspense(ExpenseCategories),
+    element: <ExpenseCategoriesPage />,
   },
   {
     path: "expenses/monthly",
-    element: withSuspense(ExpenseMonthly),
+    element: <ExpenseMonthlyPage />,
   },
   {
     path: "expenses/statistics",
-    element: withSuspense(ExpenseStatistics),
+    element: <ExpenseStatisticsPage />,
   },
   {
     path: "expenses/export",

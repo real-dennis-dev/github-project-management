@@ -28,9 +28,8 @@ const ProjectSelect = ({
       onChange={(e) => onChange(e.target.value || null)}
       required={required}
       disabled={disabled}
-      className={`w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm
-        focus:outline-none focus:ring-2 focus:ring-primary-500
-        dark:bg-neutral-100 dark:border-neutral-400 ${className}`}
+      className={`w-full rounded-md border border-neutral-300 bg-neutral-200 px-3 py-2 text-sm
+        focus:outline-none focus:ring-2 focus:ring-primary-500 ${className}`}
     >
       <option value="">{placeholder}</option>
       {(projectNames || []).map((p) => (

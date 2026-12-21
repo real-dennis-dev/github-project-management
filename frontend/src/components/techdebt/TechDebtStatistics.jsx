@@ -14,8 +14,13 @@ import {
 } from "lucide-react";
 
 const TechDebtStatistics = ({ projectId }) => {
-  const { getStatistics, statistics, isLoading, error, clearError } =
-    useTechDebt();
+  const {
+    getStatistics,
+    statistics,
+    isStatisticsLoading,
+    error,
+    clearError,
+  } = useTechDebt();
 
   useEffect(() => {
     if (projectId) {
@@ -23,7 +28,7 @@ const TechDebtStatistics = ({ projectId }) => {
     }
   }, [projectId]);
 
-  if (isLoading) {
+  if (isStatisticsLoading) {
     return <LoadingSpinner size="lg" className="my-8" />;
   }
 

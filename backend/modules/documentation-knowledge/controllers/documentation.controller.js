@@ -191,12 +191,16 @@ class DocumentationController {
       const { limit, offset, sortBy, sortOrder } = req.query;
 
       // Validation is done by middleware / schema
-      const result = await documentationKnowledgeStatsService.getStats({
-        limit: limit ? parseInt(limit, 10) : 20,
-        offset: offset ? parseInt(offset, 10) : 0,
-        sortBy,
-        sortOrder,
-      });
+      const result = await documentationKnowledgeStatsService.getStats(
+        {
+          limit: limit ? parseInt(limit, 10) : 20,
+          offset: offset ? parseInt(offset, 10) : 0,
+          sortBy,
+          sortOrder,
+        },
+        req.user?.id,
+        req.user?.role
+      );
 
       return responseUtils.sendSuccess(
         res,

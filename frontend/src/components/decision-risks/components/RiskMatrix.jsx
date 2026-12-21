@@ -40,7 +40,7 @@ const RiskMatrix = ({ matrix, isLoading = false }) => {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+      <h3 className="text-lg font-semibold text-neutral-900">
         Risk Matrix
       </h3>
 
@@ -55,13 +55,13 @@ const RiskMatrix = ({ matrix, isLoading = false }) => {
           return (
             <div
               key={level}
-              className="bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden"
+              className="bg-neutral-200 rounded-xl border border-neutral-300 overflow-hidden"
             >
               <div
-                className={`p-3 bg-${levelColors[level]}/10 border-b border-neutral-200 dark:border-neutral-700`}
+                className={`p-3 bg-${levelColors[level]}/10 border-b border-neutral-300`}
               >
                 <div className="flex justify-between items-center">
-                  <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                  <span className="font-medium text-neutral-900">
                     {levelLabels[level]}
                   </span>
                   <Badge variant={levelColors[level]} size="sm">
@@ -77,19 +77,19 @@ const RiskMatrix = ({ matrix, isLoading = false }) => {
 
                   return (
                     <div key={subLevel} className="space-y-1">
-                      <div className="text-xs text-neutral-500 dark:text-neutral-400">
+                      <div className="text-xs text-neutral-500">
                         {levelLabels[subLevel]}:
                       </div>
                       {items.map((risk) => (
                         <div
                           key={risk.id}
-                          className="text-sm p-2 bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-600"
+                          className="text-sm p-2 bg-neutral-200 rounded-lg border border-neutral-300"
                         >
-                          <div className="font-medium text-neutral-900 dark:text-neutral-100 truncate">
+                          <div className="font-medium text-neutral-900 truncate">
                             {risk.title}
                           </div>
                           {risk.status && (
-                            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+                            <div className="text-xs text-neutral-500">
                               Status: {risk.status}
                             </div>
                           )}
@@ -100,7 +100,7 @@ const RiskMatrix = ({ matrix, isLoading = false }) => {
                 })}
 
                 {totalRisks === 0 && (
-                  <div className="text-sm text-neutral-500 dark:text-neutral-400 text-center py-4">
+                  <div className="text-sm text-neutral-500 text-center py-4">
                     No risks at this level
                   </div>
                 )}

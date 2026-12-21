@@ -89,7 +89,7 @@ export const FileUpload = ({
             />
           </svg>
           <p className="mt-2 text-sm text-neutral-600">
-            <span className="font-weight-medium text-primary-500">
+            <span className="font-medium text-primary-500">
               Click to upload
             </span>{" "}
             or drag and drop

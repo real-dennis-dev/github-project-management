@@ -73,6 +73,12 @@ class AIService {
     const response = await axiosInstance.get(`/ai/status`);
     return response.data;
   }
+
+  // Get aggregated AI dashboard stats + activity feed
+  async getDashboardStats(params = {}) {
+    const response = await axiosInstance.get(`/ai/stats`, { params });
+    return response.data;
+  }
 }
 
 export const aiService = new AIService();

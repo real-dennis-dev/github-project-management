@@ -41,7 +41,7 @@ const NewExpense = () => {
         </div>
 
         {/* Main card */}
-        <div className="bg-white border border-neutral-200 rounded-lg shadow-sm p-6">
+        <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-6">
           {/* Project */}
           <div className="mb-6">
             <label

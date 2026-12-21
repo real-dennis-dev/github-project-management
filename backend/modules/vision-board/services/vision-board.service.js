@@ -526,12 +526,64 @@ class VisionBoardService {
   }
 
   /**
+   * Resolve the set of vision ids associated with the projects
+   * owned by the given user. Returns null when unscoped (admin).
+   */
+  async getScopedVisionIds(userId, userRole) {
+    if (!userId || userRole === "admin") {
+      return null;
+    }
+
+    const { data: ownedProjects, error: ownerError } = await supabase
+      .from("projects")
+      .select("id")
+      .eq("owner_id", userId);
+
+    if (ownerError) {
+      logger.error("Error fetching owned projects for vision scoping:", ownerError);
+      throw new Error("Failed to resolve accessible projects");
+    }
+
+    const ownerProjectIds = (ownedProjects || []).map((project) => project.id);
+
+    if (ownerProjectIds.length === 0) {
+      return [];
+    }
+
+    const { data: links, error: linksError } = await supabase
+      .from("vision_projects")
+      .select("vision_id")
+      .in("project_id", ownerProjectIds);
+
+    if (linksError) {
+      logger.error("Error fetching vision links for scoping:", linksError);
+      throw new Error("Failed to resolve accessible vision goals");
+    }
+
+    return [...new Set((links || []).map((link) => link.vision_id))];
+  }
+
+  /**
    * Gets goal statistics
+   * @param {string} [userId] Authenticated user id (for tenant scoping)
+   * @param {string} [userRole] Authenticated user role
    * @returns {Promise<Object>} - Statistics
    */
-  async getStatistics() {
+  async getStatistics(userId, userRole) {
     try {
-      const { data, error } = await supabase.from("vision_board").select("*");
+      let query = supabase.from("vision_board").select("*");
+
+      const scopedVisionIds = await this.getScopedVisionIds(userId, userRole);
+
+      if (scopedVisionIds !== null) {
+        if (scopedVisionIds.length === 0) {
+          return VisionUtils.getGoalStatistics([]);
+        }
+
+        query = query.in("id", scopedVisionIds);
+      }
+
+      const { data, error } = await query;
 
       if (error) {
         logger.error("Error fetching statistics:", error);
@@ -558,19 +610,26 @@ class VisionBoardService {
    * - Goal progress
    *
    * @param {Object} options
+   * @param {string} [userId] Authenticated user id (for tenant scoping)
+   * @param {string} [userRole] Authenticated user role
    * @returns {Promise<Object>}
    */
-  async getDashboard(options = {}) {
+  async getDashboard(options = {}, userId, userRole) {
     try {
       const { page = 1, limit = 20, sortOrder = "DESC" } = options;
 
       /*
        * ============================================================
        * 1. Fetch all vision goals
+       *
+       * Tenant scoping: restrict to goals linked to projects owned
+       * by the authenticated user unless the caller is an admin.
        * ============================================================
        */
 
-      const { data: goals, error: goalsError } = await supabase.from(
+      const scopedVisionIds = await this.getScopedVisionIds(userId, userRole);
+
+      let goalsQuery = supabase.from(
         "vision_board"
       ).select(`
         *,
@@ -590,6 +649,49 @@ class VisionBoardService {
           )
         )
       `);
+
+      let projectsQuery = supabase.from("projects").select(`
+        id,
+        name,
+        status,
+        completion_percentage,
+        priority,
+        created_at,
+        updated_at
+      `);
+
+      let ownerProjectIds = null;
+
+      if (scopedVisionIds !== null) {
+        if (scopedVisionIds.length > 0) {
+          goalsQuery = goalsQuery.in("id", scopedVisionIds);
+        }
+
+        const { data: ownedProjects, error: ownedError } = await supabase
+          .from("projects")
+          .select("id")
+          .eq("owner_id", userId);
+
+        if (ownedError) {
+          logger.error(
+            "Error fetching owned projects for dashboard:",
+            ownedError
+          );
+
+          throw new Error("Failed to fetch vision board dashboard");
+        }
+
+        ownerProjectIds = (ownedProjects || []).map((project) => project.id);
+
+        if (ownerProjectIds.length > 0) {
+          projectsQuery = projectsQuery.in("id", ownerProjectIds);
+        }
+      }
+
+      const [{ data: goals, error: goalsError }, { data: allProjects, error: allProjectsError }] =
+        scopedVisionIds !== null && scopedVisionIds.length === 0
+          ? [{ data: [], error: null }, { data: [], error: null }]
+          : await Promise.all([goalsQuery, projectsQuery]);
 
       if (goalsError) {
         logger.error("Error fetching dashboard vision goals:", goalsError);
@@ -728,25 +830,12 @@ class VisionBoardService {
        * ============================================================
        */
 
-      const { data: allProjects, error: allProjectsError } =
-        await supabase.from("projects").select(`
-        id,
-        name,
-        status,
-        completion_percentage,
-        priority,
-        created_at,
-        updated_at
-      `);
-
-      if (allProjectsError) {
-        logger.error(
-          "Error fetching all projects for dashboard:",
-          allProjectsError
-        );
-
-        throw new Error("Failed to fetch project dashboard statistics");
-      }
+      /*
+       * ============================================================
+       * 5. Projects for the "ALL projects" statistics
+       *    (fetched above together with the goals)
+       * ============================================================
+       */
 
       const projects = allProjects || [];
 

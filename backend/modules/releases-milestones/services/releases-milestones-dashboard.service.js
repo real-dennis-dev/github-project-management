@@ -6,25 +6,49 @@ const logger = require("../../../common/config/logger");
 class ReleasesMilestonesDashboardService {
   /**
    * Get dashboard statistics and combined
-   * releases/milestones activity across ALL projects.
+   * releases/milestones activity.
    *
-   * No projectId is accepted.
+   * Results are scoped to the projects owned by the
+   * authenticated user unless the user is an admin.
    *
    * @param {Object} options
+   * @param {string} [userId] Authenticated user id (for tenant scoping)
+   * @param {string} [userRole] Authenticated user role
    * @returns {Promise<Object>}
    */
-  async getDashboard(options = {}) {
+  async getDashboard(options = {}, userId, userRole) {
     try {
       const { page = 1, limit = 20 } = options;
 
       /*
-       * Fetch releases and milestones independently.
-       *
-       * We intentionally do NOT filter by project_id.
+       * Tenant scoping: resolve the project ids owned by the user
+       * unless the caller is an admin.
        */
 
-      const [releasesResult, milestonesResult] = await Promise.all([
-        supabase.from("releases").select(`
+      let ownerProjectIds = null;
+
+      if (userId && userRole !== "admin") {
+        const { data: ownedProjects, error: ownerError } = await supabase
+          .from("projects")
+          .select("id")
+          .eq("owner_id", userId);
+
+        if (ownerError) {
+          logger.error(
+            "Dashboard owned projects query failed:",
+            ownerError
+          );
+
+          throw new Error("Failed to resolve accessible projects");
+        }
+
+        ownerProjectIds = (ownedProjects || []).map((project) => project.id);
+      }
+
+      const userOwnsNoProjects =
+        Array.isArray(ownerProjectIds) && ownerProjectIds.length === 0;
+
+      let releasesQuery = supabase.from("releases").select(`
             *,
             release_features (
               feature_id,
@@ -36,10 +60,18 @@ class ReleasesMilestonesDashboardService {
                 status
               )
             )
-          `),
+          `);
 
-        supabase.from("milestones").select("*"),
-      ]);
+      let milestonesQuery = supabase.from("milestones").select("*");
+
+      if (ownerProjectIds) {
+        releasesQuery = releasesQuery.in("project_id", ownerProjectIds);
+        milestonesQuery = milestonesQuery.in("project_id", ownerProjectIds);
+      }
+
+      const [releasesResult, milestonesResult] = userOwnsNoProjects
+        ? [{ data: [], error: null }, { data: [], error: null }]
+        : await Promise.all([releasesQuery, milestonesQuery]);
 
       if (releasesResult.error) {
         logger.error("Dashboard releases query failed:", releasesResult.error);

@@ -1,5 +1,5 @@
 // src/components/github/GithubDashboard.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGithubDashboard } from "../../hooks/useGithubDashboard";
 import { useToast } from "../../hooks/useToast";
@@ -44,7 +44,6 @@ const GithubDashboard = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const {
-    getStats,
     stats,
     activity,
     pagination,
@@ -52,11 +51,7 @@ const GithubDashboard = () => {
     error,
     clearError,
     refetch,
-  } = useGithubDashboard();
-
-  useEffect(() => {
-    getStats({ page, limit });
-  }, [page, limit]);
+  } = useGithubDashboard({ page, limit });
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -495,10 +490,10 @@ const GithubDashboard = () => {
           </div>
         )}
 
-        {pagination?.pages > 1 && (
+        {pagination?.totalPages > 1 && (
           <Pagination
             currentPage={page}
-            totalPages={pagination.pages || 1}
+            totalPages={pagination.totalPages || 1}
             onPageChange={handlePageChange}
           />
         )}
@@ -676,7 +671,7 @@ const GithubDashboard = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-t-lg transition-colors ${
                   activeTab === tab.id
-                    ? "bg-primary-500 text-white"
+                    ? "bg-primary-500 text-brand-black"
                     : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-200"
                 }`}
               >

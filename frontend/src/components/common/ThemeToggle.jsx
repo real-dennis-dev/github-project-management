@@ -1,19 +1,30 @@
 // ThemeToggle.jsx
 import React from "react";
+import { Moon, Sun } from "lucide-react";
+
+const THEME_KEY = "pm-theme";
+
+const getInitialDark = () => {
+  if (typeof window === "undefined") return true;
+  const stored = window.localStorage.getItem(THEME_KEY);
+  if (stored !== null) return stored === "dark";
+  // Dark is the default experience
+  return true;
+};
+
 export const ThemeToggle = ({ className = "", size = "md" }) => {
   const [isDark, setIsDark] = React.useState(() => {
     if (typeof window !== "undefined") {
-      return document.documentElement.classList.contains("dark");
+      const initial = getInitialDark();
+      document.documentElement.classList.toggle("dark", initial);
+      return initial;
     }
-    return false;
+    return true;
   });
 
   React.useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", isDark);
+    window.localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
   }, [isDark]);
 
   const sizes = {
@@ -42,7 +53,7 @@ export const ThemeToggle = ({ className = "", size = "md" }) => {
     >
       <span
         className={`
-          pointer-events-none inline-block transform rounded-full bg-neutral-100 shadow-lg ring-0 transition duration-200 ease-in-out
+          pointer-events-none inline-flex items-center justify-center rounded-full bg-neutral-100 shadow-lg ring-0 transition duration-200 ease-in-out text-neutral-900
           ${
             isDark
               ? `translate-x-5 ${toggleSizes[size]}`
@@ -50,7 +61,11 @@ export const ThemeToggle = ({ className = "", size = "md" }) => {
           }
         `}
       >
-        {isDark ? "🌙" : "☀️"}
+        {isDark ? (
+          <Moon size={12} strokeWidth={2} aria-hidden="true" />
+        ) : (
+          <Sun size={12} strokeWidth={2} aria-hidden="true" />
+        )}
       </span>
     </button>
   );

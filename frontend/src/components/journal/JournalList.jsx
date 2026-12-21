@@ -108,10 +108,10 @@ const JournalList = () => {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+          <h1 className="text-2xl font-bold text-neutral-900">
             Journal
           </h1>
-          <p className="text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-neutral-500 mt-1">
             Track your daily progress and reflections
           </p>
         </div>
@@ -144,7 +144,7 @@ const JournalList = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-neutral-100 dark:bg-neutral-200 rounded-lg p-4 mb-6">
+      <div className="bg-neutral-200 rounded-lg p-4 mb-6">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex-1 min-w-[200px]">
             <SearchBar
@@ -218,7 +218,7 @@ const JournalList = () => {
             )}
           </div>
 
-          <div className="flex items-center gap-1 border-l border-neutral-300 dark:border-neutral-500 pl-4">
+          <div className="flex items-center gap-1 border-l border-neutral-400 pl-4">
             <Button
               variant={viewMode === "list" ? "primary" : "ghost"}
               size="sm"
@@ -261,13 +261,13 @@ const JournalList = () => {
               entries.map((entry) => (
                 <div
                   key={entry.id}
-                  className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm hover:shadow-md transition-shadow p-4 border border-neutral-200 dark:border-neutral-300"
+                  className="bg-neutral-200 rounded-lg shadow-sm hover:shadow-md transition-shadow p-4 border border-neutral-300"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         <span className="text-2xl">{entry.mood || "😐"}</span>
-                        <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                        <span className="text-sm text-neutral-500">
                           {formatDate(entry.entry_date)}
                         </span>
                         <Badge variant="primary" size="sm">
@@ -277,7 +277,7 @@ const JournalList = () => {
 
                       {entry.finished_today && (
                         <div className="mb-2">
-                          <p className="text-sm text-neutral-700 dark:text-neutral-600">
+                          <p className="text-sm text-neutral-700">
                             <span className="font-medium">Finished:</span>{" "}
                             {truncateText(entry.finished_today, 100)}
                           </p>
@@ -286,7 +286,7 @@ const JournalList = () => {
 
                       {entry.problems && (
                         <div className="mb-2">
-                          <p className="text-sm text-neutral-700 dark:text-neutral-600">
+                          <p className="text-sm text-neutral-700">
                             <span className="font-medium">Problems:</span>{" "}
                             {truncateText(entry.problems, 100)}
                           </p>
@@ -295,7 +295,7 @@ const JournalList = () => {
 
                       {entry.tomorrow_plan && (
                         <div>
-                          <p className="text-sm text-neutral-700 dark:text-neutral-600">
+                          <p className="text-sm text-neutral-700">
                             <span className="font-medium">Plan:</span>{" "}
                             {truncateText(entry.tomorrow_plan, 100)}
                           </p>
@@ -335,7 +335,7 @@ const JournalList = () => {
                 {entries.map((entry) => (
                   <div
                     key={entry.id}
-                    className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm hover:shadow-md transition-shadow p-4 border border-neutral-200 dark:border-neutral-300"
+                    className="bg-neutral-200 rounded-lg shadow-sm hover:shadow-md transition-shadow p-4 border border-neutral-300"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
@@ -348,18 +348,18 @@ const JournalList = () => {
                           {getMoodLabel(entry.mood || "😐")}
                         </Badge>
                       </div>
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                      <span className="text-xs text-neutral-500">
                         {formatDate(entry.entry_date)}
                       </span>
                     </div>
 
                     {entry.finished_today && (
-                      <p className="text-sm text-neutral-700 dark:text-neutral-600 line-clamp-2 mb-2">
+                      <p className="text-sm text-neutral-700 line-clamp-2 mb-2">
                         {truncateText(entry.finished_today, 80)}
                       </p>
                     )}
 
-                    <div className="flex items-center gap-2 mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-300">
+                    <div className="flex items-center gap-2 mt-3 pt-3 border-t border-neutral-300">
                       <Link
                         to={`/projects/${projectId}/journal/${entry.id}`}
                         className="flex-1"

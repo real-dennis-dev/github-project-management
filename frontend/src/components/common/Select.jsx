@@ -37,10 +37,10 @@ const Select = forwardRef(
       px-3
       py-2
       pr-10
-      bg-white
+      bg-neutral-100
       border
       rounded-lg
-      text-neutral-900
+      text-neutral-800
       text-sm
       appearance-none
       transition-colors
@@ -48,7 +48,7 @@ const Select = forwardRef(
       ease-in-out
       focus:outline-none
       focus:ring-2
-      disabled:bg-neutral-100
+      disabled:bg-neutral-200
       disabled:text-neutral-400
       disabled:cursor-not-allowed
       ${borderClasses}

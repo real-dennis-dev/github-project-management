@@ -27,7 +27,11 @@ class ReleasesMilestonesDashboardController {
         return ResponseUtils.sendValidationError(res, error.details);
       }
 
-      const dashboard = await DashboardService.getDashboard(value);
+      const dashboard = await DashboardService.getDashboard(
+        value,
+        req.user?.id,
+        req.user?.role
+      );
 
       return ResponseUtils.sendSuccess(
         res,

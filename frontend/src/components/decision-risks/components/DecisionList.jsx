@@ -112,12 +112,12 @@ const DecisionList = ({ projectId }) => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+          <h2 className="text-2xl font-bold text-neutral-900">
             Decisions
           </h2>
           {decisionStats && (
             <div className="flex flex-wrap gap-3 mt-1">
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">
+              <span className="text-sm text-neutral-600">
                 Total: <strong>{decisionStats.total}</strong>
               </span>
               {decisionStats.byImpact &&
@@ -148,7 +148,7 @@ const DecisionList = ({ projectId }) => {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 p-4 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700">
+      <div className="flex flex-wrap items-center gap-3 p-4 bg-neutral-200 rounded-xl border border-neutral-300">
         <form onSubmit={handleSearch} className="flex-1 min-w-[200px]">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-neutral-400" />
@@ -157,7 +157,7 @@ const DecisionList = ({ projectId }) => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search decisions..."
-              className="w-full pl-9 pr-3 py-2 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-600 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full pl-9 pr-3 py-2 rounded-lg bg-neutral-200 border border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             />
           </div>
         </form>
@@ -165,7 +165,7 @@ const DecisionList = ({ projectId }) => {
         <select
           value={decisionFilters.impact || ""}
           onChange={(e) => handleFilterChange("impact", e.target.value || null)}
-          className="px-3 py-2 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-600 text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          className="px-3 py-2 rounded-lg bg-neutral-200 border border-neutral-300 text-neutral-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
         >
           {impactOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -177,7 +177,7 @@ const DecisionList = ({ projectId }) => {
         <select
           value={decisionFilters.sortBy || "created_at"}
           onChange={(e) => handleFilterChange("sortBy", e.target.value)}
-          className="px-3 py-2 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-600 text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          className="px-3 py-2 rounded-lg bg-neutral-200 border border-neutral-300 text-neutral-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
         >
           {sortOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -188,7 +188,7 @@ const DecisionList = ({ projectId }) => {
 
         <button
           onClick={resetDecisionFilters}
-          className="p-2 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400 transition-colors"
+          className="p-2 rounded-lg hover:bg-neutral-200 text-neutral-500 transition-colors"
           aria-label="Reset filters"
         >
           <RefreshCw className="w-4 h-4" />
@@ -202,12 +202,12 @@ const DecisionList = ({ projectId }) => {
             ([impact, count]) => (
               <div
                 key={impact}
-                className="p-3 bg-neutral-50 dark:bg-neutral-800 rounded-lg border border-neutral-200 dark:border-neutral-700"
+                className="p-3 bg-neutral-200 rounded-lg border border-neutral-300"
               >
-                <div className="text-xs text-neutral-500 dark:text-neutral-400 capitalize">
+                <div className="text-xs text-neutral-500 capitalize">
                   {impact}
                 </div>
-                <div className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+                <div className="text-xl font-bold text-neutral-900">
                   {count}
                 </div>
               </div>

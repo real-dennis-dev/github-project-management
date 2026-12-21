@@ -1,10 +1,18 @@
 const Joi = require("joi");
 
 class ValidationMiddleware {
-  // Validates request body against Joi schema
-  validateRequest(schema) {
+  // Validates request data against a Joi schema.
+  // `source` selects which part of the request to validate:
+  // "body" (default), "query" or "params".
+  validateRequest(schema, source = "body") {
     return (req, res, next) => {
-      const { error, value } = schema.validate(req.body, {
+      const target =
+        source === "query"
+          ? req.query
+          : source === "params"
+          ? req.params
+          : req.body;
+      const { error, value } = schema.validate(target, {
         abortEarly: false,
         stripUnknown: true,
       });
@@ -17,7 +25,13 @@ class ValidationMiddleware {
         return res.status(400).json({ errors });
       }
 
-      req.body = value;
+      if (source === "query") {
+        req.query = value;
+      } else if (source === "params") {
+        req.params = value;
+      } else {
+        req.body = value;
+      }
       next();
     };
   }

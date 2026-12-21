@@ -269,14 +269,14 @@ const DecisionRisksDashboard = () => {
             return (
               <div
                 key={stat.label}
-                className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4 hover:border-primary-400 transition-colors"
+                className="bg-neutral-200 border border-neutral-300 rounded-lg p-4 hover:border-primary-400 transition-colors"
               >
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs text-neutral-500 truncate">
                       {stat.label}
                     </p>
-                    <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+                    <p className="text-2xl font-bold text-neutral-900">
                       {stat.value}
                     </p>
                     {stat.description && (
@@ -297,8 +297,8 @@ const DecisionRisksDashboard = () => {
         {/* Decisions & Risks Breakdown */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Decisions by Impact */}
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-3">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-neutral-700 mb-3">
               Decisions by Impact
             </h4>
             <div className="space-y-2">
@@ -311,7 +311,7 @@ const DecisionRisksDashboard = () => {
                     <Badge variant={getImpactColor(impact)} size="sm">
                       {impact.charAt(0).toUpperCase() + impact.slice(1)}
                     </Badge>
-                    <span className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+                    <span className="text-lg font-bold text-neutral-900">
                       {count}
                     </span>
                   </div>
@@ -320,8 +320,8 @@ const DecisionRisksDashboard = () => {
           </div>
 
           {/* Risks by Level */}
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-3">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-neutral-700 mb-3">
               Risks by Level
             </h4>
             <div className="space-y-2">
@@ -334,7 +334,7 @@ const DecisionRisksDashboard = () => {
                     <Badge variant={getRiskLevelColor(level)} size="sm">
                       {level.charAt(0).toUpperCase() + level.slice(1)}
                     </Badge>
-                    <span className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+                    <span className="text-lg font-bold text-neutral-900">
                       {count}
                     </span>
                   </div>
@@ -344,8 +344,8 @@ const DecisionRisksDashboard = () => {
         </div>
 
         {/* Risks by Status */}
-        <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
-          <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-3">
+        <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
+          <h4 className="text-sm font-medium text-neutral-700 mb-3">
             Risks by Status
           </h4>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -353,10 +353,10 @@ const DecisionRisksDashboard = () => {
               Object.entries(risks.byStatus).map(([status, count]) => (
                 <div
                   key={status}
-                  className="flex items-center justify-between p-2 bg-neutral-200 dark:bg-neutral-700 rounded-lg"
+                  className="flex items-center justify-between p-2 bg-neutral-300 rounded-lg"
                 >
                   <RiskStatusBadge status={status} size="sm" />
-                  <span className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+                  <span className="text-lg font-bold text-neutral-900">
                     {count}
                   </span>
                 </div>
@@ -366,8 +366,8 @@ const DecisionRisksDashboard = () => {
 
         {/* Trend Data */}
         {trends?.data && trends.data.length > 0 && (
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-3 flex items-center gap-2">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-neutral-700 mb-3 flex items-center gap-2">
               <TrendingUp className="w-4 h-4" />
               Monthly Trends ({trends.months} months)
             </h4>
@@ -396,7 +396,7 @@ const DecisionRisksDashboard = () => {
                         </div>
                         <div className="flex flex-col items-center">
                           <div
-                            className="w-3 bg-warning-500 rounded-t"
+                            className="w-3 bg-warning rounded-t"
                             style={{
                               height: `${Math.min(monthData.risks * 8, 60)}px`,
                             }}
@@ -421,7 +421,7 @@ const DecisionRisksDashboard = () => {
                 Decisions
               </span>
               <span className="flex items-center gap-1">
-                <span className="w-3 h-3 bg-warning-500 rounded" />
+                <span className="w-3 h-3 bg-warning rounded" />
                 Risks
               </span>
             </div>
@@ -430,14 +430,14 @@ const DecisionRisksDashboard = () => {
 
         {/* Projects */}
         {projects && projects.length > 0 && (
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-3">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-neutral-700 mb-3">
               Projects Overview
             </h4>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-neutral-300 dark:border-neutral-700">
+                  <tr className="border-b border-neutral-300">
                     <th className="text-left py-2 px-3 text-neutral-500">
                       Project
                     </th>
@@ -462,12 +462,12 @@ const DecisionRisksDashboard = () => {
                   {projects.map((project) => (
                     <tr
                       key={project.projectId}
-                      className="border-b border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700 cursor-pointer transition-colors"
+                      className="border-b border-neutral-300 hover:bg-neutral-200 cursor-pointer transition-colors"
                       onClick={() =>
                         navigate(`/projects/${project.projectId}/overview`)
                       }
                     >
-                      <td className="py-2 px-3 font-medium text-neutral-800 dark:text-neutral-200">
+                      <td className="py-2 px-3 font-medium text-neutral-800">
                         Project {project.projectId.slice(0, 8)}
                       </td>
                       <td className="text-center py-2 px-3">
@@ -514,11 +514,11 @@ const DecisionRisksDashboard = () => {
     return (
       <div className="space-y-6">
         {/* Filters */}
-        <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
+        <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center space-x-2">
               <Filter className="w-4 h-4 text-neutral-500" />
-              <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              <span className="text-sm font-medium text-neutral-700">
                 Filters:
               </span>
             </div>
@@ -550,14 +550,14 @@ const DecisionRisksDashboard = () => {
                 type="date"
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
-                className="px-2 py-1.5 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-600 rounded text-sm text-neutral-900 dark:text-neutral-100"
+                className="px-2 py-1.5 bg-neutral-200 border border-neutral-300 rounded text-sm text-neutral-900"
               />
               <span className="text-neutral-500">to</span>
               <input
                 type="date"
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
-                className="px-2 py-1.5 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-600 rounded text-sm text-neutral-900 dark:text-neutral-100"
+                className="px-2 py-1.5 bg-neutral-200 border border-neutral-300 rounded text-sm text-neutral-900"
               />
             </div>
 
@@ -591,7 +591,7 @@ const DecisionRisksDashboard = () => {
           {feedItems?.map((item) => (
             <div
               key={`${item.type}-${item.id}`}
-              className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4 hover:border-primary-400 transition-colors cursor-pointer"
+              className="bg-neutral-200 border border-neutral-300 rounded-lg p-4 hover:border-primary-400 transition-colors cursor-pointer"
               onClick={() => handleItemClick(item)}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -619,7 +619,7 @@ const DecisionRisksDashboard = () => {
                         </Badge>
                       )}
                   </div>
-                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">
+                  <h4 className="font-medium text-neutral-900">
                     {item.title}
                   </h4>
                   <div className="flex items-center gap-3 mt-1 text-xs text-neutral-500">
@@ -659,9 +659,9 @@ const DecisionRisksDashboard = () => {
       <div className="space-y-6">
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
             <p className="text-sm text-neutral-500">Decision-to-Risk Ratio</p>
-            <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+            <p className="text-2xl font-bold text-neutral-900">
               {overview?.totalRisks > 0
                 ? (overview?.totalDecisions / overview?.totalRisks).toFixed(1)
                 : "N/A"}
@@ -671,7 +671,7 @@ const DecisionRisksDashboard = () => {
               risks
             </p>
           </div>
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
             <p className="text-sm text-neutral-500">Risk Resolution Rate</p>
             <p className="text-2xl font-bold text-success">
               {overview?.totalRisks > 0
@@ -687,7 +687,7 @@ const DecisionRisksDashboard = () => {
               {overview?.mitigatedRisks + overview?.closedRisks} resolved
             </p>
           </div>
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
             <p className="text-sm text-neutral-500">Critical Items</p>
             <p className="text-2xl font-bold text-error">
               {overview?.criticalDecisions + overview?.criticalRisks}
@@ -697,7 +697,7 @@ const DecisionRisksDashboard = () => {
               {overview?.criticalRisks} risks
             </p>
           </div>
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
             <p className="text-sm text-neutral-500">Active Items</p>
             <p className="text-2xl font-bold text-warning">
               {overview?.activeRisks +
@@ -713,8 +713,8 @@ const DecisionRisksDashboard = () => {
 
         {/* Risk Score Distribution */}
         {risks && (
-          <div className="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-3 flex items-center gap-2">
+          <div className="bg-neutral-200 border border-neutral-300 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-neutral-700 mb-3 flex items-center gap-2">
               <PieChart className="w-4 h-4" />
               Risk Score Distribution
             </h4>
@@ -722,12 +722,12 @@ const DecisionRisksDashboard = () => {
               {Object.entries(risks.byLevel || {}).map(([level, count]) => (
                 <div
                   key={level}
-                  className="text-center p-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg"
+                  className="text-center p-3 bg-neutral-300 rounded-lg"
                 >
                   <Badge variant={getRiskLevelColor(level)} size="sm">
                     {level}
                   </Badge>
-                  <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-1">
+                  <p className="text-2xl font-bold text-neutral-900 mt-1">
                     {count}
                   </p>
                   <p className="text-xs text-neutral-500">
@@ -775,10 +775,10 @@ const DecisionRisksDashboard = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+          <h1 className="text-2xl font-bold text-neutral-900">
             Decisions & Risks Dashboard
           </h1>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+          <p className="text-sm text-neutral-500 mt-1">
             Aggregated view across all projects
           </p>
         </div>
@@ -802,7 +802,7 @@ const DecisionRisksDashboard = () => {
         </div>
       </div>
 
-      <div className="border-b border-neutral-300 dark:border-neutral-700">
+      <div className="border-b border-neutral-300">
         <nav className="flex flex-wrap gap-1">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -812,8 +812,8 @@ const DecisionRisksDashboard = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-t-lg transition-colors ${
                   activeTab === tab.id
-                    ? "bg-primary-500 text-white"
-                    : "text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                    ? "bg-primary-500 text-brand-black"
+                    : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-200"
                 }`}
               >
                 <Icon className="w-4 h-4" />

@@ -31,7 +31,7 @@ const { visionSchemas } = require("../validations/vision-board.validation");
 // ============================================
 /**
  * @swagger
- * /api/dashboard:
+ * /api/vision-board/dashboard:
  *   get:
  *     summary: Get Vision Board dashboard
  *     description: |

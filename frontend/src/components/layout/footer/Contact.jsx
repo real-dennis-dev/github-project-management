@@ -53,15 +53,15 @@ const Contact = () => {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white dark:bg-neutral-900 rounded-2xl shadow-lg p-8 text-center">
+      <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-neutral-200 rounded-2xl shadow-lg p-8 text-center">
           <div className="w-16 h-16 rounded-full bg-success/10 text-success flex items-center justify-center mx-auto mb-4">
             <FontAwesomeIcon icon={faCheckCircle} className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-neutral-900 dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-neutral-900 mb-2">
             Message Sent!
           </h2>
-          <p className="text-neutral-600 dark:text-neutral-400 mb-4">
+          <p className="text-neutral-600 mb-4">
             Thank you for reaching out. We'll get back to you as soon as
             possible.
           </p>
@@ -80,7 +80,7 @@ const Contact = () => {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Column - Contact Info */}
@@ -89,10 +89,10 @@ const Contact = () => {
               <span className="text-sm font-semibold text-primary-500 uppercase tracking-wider">
                 Contact Us
               </span>
-              <h1 className="text-4xl font-bold text-neutral-900 dark:text-white mt-2">
+              <h1 className="text-4xl font-bold text-neutral-900 mt-2">
                 Get in Touch
               </h1>
-              <p className="text-lg text-neutral-600 dark:text-neutral-400 mt-2">
+              <p className="text-lg text-neutral-600 mt-2">
                 Have questions or feedback? We'd love to hear from you.
               </p>
             </div>
@@ -103,13 +103,13 @@ const Contact = () => {
                   <FontAwesomeIcon icon={faEnvelope} className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-neutral-900 dark:text-white">
+                  <h3 className="font-medium text-neutral-900">
                     Email
                   </h3>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     support@projmate.com
                   </p>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     sales@projmate.com
                   </p>
                 </div>
@@ -120,13 +120,13 @@ const Contact = () => {
                   <FontAwesomeIcon icon={faPhone} className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-neutral-900 dark:text-white">
+                  <h3 className="font-medium text-neutral-900">
                     Phone
                   </h3>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     +1 (555) 123-4567
                   </p>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     +1 (555) 765-4321
                   </p>
                 </div>
@@ -137,13 +137,13 @@ const Contact = () => {
                   <FontAwesomeIcon icon={faMapMarkerAlt} className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-neutral-900 dark:text-white">
+                  <h3 className="font-medium text-neutral-900">
                     Location
                   </h3>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     123 Tech Street
                   </p>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     San Francisco, CA 94105
                   </p>
                 </div>
@@ -154,13 +154,13 @@ const Contact = () => {
                   <FontAwesomeIcon icon={faClock} className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-neutral-900 dark:text-white">
+                  <h3 className="font-medium text-neutral-900">
                     Hours
                   </h3>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     Mon - Fri: 9am - 6pm EST
                   </p>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     Weekend: 10am - 4pm EST
                   </p>
                 </div>
@@ -168,7 +168,7 @@ const Contact = () => {
             </div>
 
             {/* Live Chat Badge */}
-            <div className="mt-8 p-4 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800">
+            <div className="mt-8 p-4 bg-neutral-200 rounded-xl border border-neutral-300">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="relative">
@@ -176,7 +176,7 @@ const Contact = () => {
                     <div className="absolute inset-0 w-3 h-3 bg-success rounded-full animate-ping opacity-75"></div>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-neutral-900 dark:text-white">
+                    <p className="text-sm font-medium text-neutral-900">
                       Live Chat Available
                     </p>
                     <p className="text-xs text-neutral-500">
@@ -184,7 +184,7 @@ const Contact = () => {
                     </p>
                   </div>
                 </div>
-                <button className="px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-2">
+                <button className="px-4 py-2 bg-primary-500 hover:bg-primary-400 text-brand-black text-sm font-medium rounded-lg transition-colors flex items-center gap-2">
                   <FontAwesomeIcon icon={faMessage} className="w-4 h-4" />
                   Chat Now
                 </button>
@@ -193,14 +193,14 @@ const Contact = () => {
           </div>
 
           {/* Right Column - Contact Form */}
-          <div className="bg-white dark:bg-neutral-900 rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 p-8">
-            <h2 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6">
+          <div className="bg-neutral-200 rounded-2xl shadow-lg border border-neutral-300 p-8">
+            <h2 className="text-2xl font-bold text-neutral-900 mb-6">
               Send a Message
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block text-sm font-medium text-neutral-700 mb-1">
                   Full Name
                 </label>
                 <input
@@ -208,10 +208,10 @@ const Contact = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-neutral-200 text-neutral-900 ${
                     errors.name
                       ? "border-error"
-                      : "border-neutral-200 dark:border-neutral-700"
+                      : "border-neutral-300"
                   }`}
                   placeholder="John Doe"
                 />
@@ -221,7 +221,7 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block text-sm font-medium text-neutral-700 mb-1">
                   Email Address
                 </label>
                 <input
@@ -229,10 +229,10 @@ const Contact = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-neutral-200 text-neutral-900 ${
                     errors.email
                       ? "border-error"
-                      : "border-neutral-200 dark:border-neutral-700"
+                      : "border-neutral-300"
                   }`}
                   placeholder="john@example.com"
                 />
@@ -242,7 +242,7 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block text-sm font-medium text-neutral-700 mb-1">
                   Subject
                 </label>
                 <input
@@ -250,10 +250,10 @@ const Contact = () => {
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-neutral-200 text-neutral-900 ${
                     errors.subject
                       ? "border-error"
-                      : "border-neutral-200 dark:border-neutral-700"
+                      : "border-neutral-300"
                   }`}
                   placeholder="How can we help you?"
                 />
@@ -263,7 +263,7 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                <label className="block text-sm font-medium text-neutral-700 mb-1">
                   Message
                 </label>
                 <textarea
@@ -271,10 +271,10 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-neutral-200 text-neutral-900 ${
                     errors.message
                       ? "border-error"
-                      : "border-neutral-200 dark:border-neutral-700"
+                      : "border-neutral-300"
                   }`}
                   placeholder="Tell us about your question or feedback..."
                 />
@@ -285,7 +285,7 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 bg-primary-500 hover:bg-primary-400 text-brand-black font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
               >
                 <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4" />
                 Send Message

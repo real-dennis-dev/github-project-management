@@ -1,7 +1,8 @@
 // src/hooks/useExpenses.js
+import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useExpenseStore } from "../store/expenseStore";
-import expenseService from "../services/expenseService";
+import expenseService from "../services/ExpenseService";
 import {
   createExpenseSchema,
   updateExpenseSchema,
@@ -12,6 +13,17 @@ import {
 export const useExpenses = () => {
   const queryClient = useQueryClient();
   const store = useExpenseStore();
+
+  // Tracks the query most recently requested via the `getX` wrapper methods.
+  // The actual useQuery calls live at the top level of this hook (React Query
+  // hooks must never be called inside callbacks or effects), so the wrappers
+  // below simply activate the matching query.
+  const [active, setActive] = useState({
+    type: null,
+    projectId: null,
+    expenseId: null,
+    params: {},
+  });
 
   // Query Keys
   const EXPENSE_KEYS = {
@@ -30,125 +42,181 @@ export const useExpenses = () => {
     total: (projectId, params) => ["expenses", "total", projectId, params],
   };
 
-  // ============ Queries ============
+  // ============ Queries (defined unconditionally at hook top level) ============
+
+  const listParams = expenseFiltersSchema.cast(active.params || {});
 
   // Get expenses query
-  const getExpensesQuery = (projectId, params = {}) => {
-    const validatedParams = expenseFiltersSchema.cast(params);
-    return useQuery({
-      queryKey: EXPENSE_KEYS.list(projectId, validatedParams),
-      queryFn: () => expenseService.getExpenses(projectId, validatedParams),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setExpenses(response.data, response.meta);
-          if (response.meta?.statistics) {
-            store.setStatistics(response.meta.statistics);
-          }
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch expenses");
-      },
-    });
-  };
+  const expensesQuery = useQuery({
+    queryKey: EXPENSE_KEYS.list(active.projectId || "", listParams),
+    queryFn: () => expenseService.getExpenses(active.projectId, listParams),
+    enabled: active.type === "list" && !!active.projectId,
+  });
 
   // Get single expense query
-  const getExpenseQuery = (expenseId) => {
-    return useQuery({
-      queryKey: EXPENSE_KEYS.detail(expenseId),
-      queryFn: () => expenseService.getExpense(expenseId),
-      enabled: !!expenseId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setCurrentExpense(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch expense");
-      },
-    });
-  };
+  const expenseQuery = useQuery({
+    queryKey: EXPENSE_KEYS.detail(active.expenseId || ""),
+    queryFn: () => expenseService.getExpense(active.expenseId),
+    enabled: active.type === "detail" && !!active.expenseId,
+  });
 
   // Get summary query
-  const getSummaryQuery = (projectId, params = {}) => {
-    return useQuery({
-      queryKey: EXPENSE_KEYS.summary(projectId, params),
-      queryFn: () => expenseService.getSummary(projectId, params),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setSummary(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch summary");
-      },
-    });
-  };
+  const summaryQuery = useQuery({
+    queryKey: EXPENSE_KEYS.summary(active.projectId || "", active.params || {}),
+    queryFn: () =>
+      expenseService.getSummary(active.projectId, active.params || {}),
+    enabled: active.type === "summary" && !!active.projectId,
+  });
 
   // Get categories query
-  const getCategoriesQuery = (projectId, params = {}) => {
-    return useQuery({
-      queryKey: EXPENSE_KEYS.categories(projectId, params),
-      queryFn: () => expenseService.getCategories(projectId, params),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setCategories(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch categories");
-      },
-    });
-  };
+  const categoriesQuery = useQuery({
+    queryKey: EXPENSE_KEYS.categories(
+      active.projectId || "",
+      active.params || {}
+    ),
+    queryFn: () =>
+      expenseService.getCategories(active.projectId, active.params || {}),
+    enabled: active.type === "categories" && !!active.projectId,
+  });
 
   // Get monthly query
-  const getMonthlyQuery = (projectId, params = {}) => {
-    return useQuery({
-      queryKey: EXPENSE_KEYS.monthly(projectId, params),
-      queryFn: () => expenseService.getMonthly(projectId, params),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setMonthlyData(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch monthly data");
-      },
-    });
-  };
+  const monthlyQuery = useQuery({
+    queryKey: EXPENSE_KEYS.monthly(active.projectId || "", active.params || {}),
+    queryFn: () =>
+      expenseService.getMonthly(active.projectId, active.params || {}),
+    enabled: active.type === "monthly" && !!active.projectId,
+  });
 
   // Get statistics query
-  const getStatisticsQuery = (projectId) => {
-    return useQuery({
-      queryKey: EXPENSE_KEYS.statistics(projectId),
-      queryFn: () => expenseService.getStatistics(projectId),
-      enabled: !!projectId,
-      onSuccess: (response) => {
-        if (response.success) {
-          store.setStatistics(response.data);
-        }
-      },
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch statistics");
-      },
-    });
-  };
+  const statisticsQuery = useQuery({
+    queryKey: EXPENSE_KEYS.statistics(active.projectId || ""),
+    queryFn: () => expenseService.getStatistics(active.projectId),
+    enabled: active.type === "statistics" && !!active.projectId,
+  });
 
   // Get total query
-  const getTotalQuery = (projectId, params = {}) => {
-    return useQuery({
-      queryKey: EXPENSE_KEYS.total(projectId, params),
-      queryFn: () => expenseService.getTotal(projectId, params),
-      enabled: !!projectId,
-      onError: (error) => {
-        store.setError(error.message || "Failed to fetch total");
-      },
-    });
-  };
+  const totalQuery = useQuery({
+    queryKey: EXPENSE_KEYS.total(active.projectId || "", active.params || {}),
+    queryFn: () => expenseService.getTotal(active.projectId, active.params || {}),
+    enabled: active.type === "total" && !!active.projectId,
+  });
+
+  // ============ Query -> Store sync (React Query v5 removed onSuccess/onError) ============
+
+  useEffect(() => {
+    const response = expensesQuery.data;
+    if (response?.success) {
+      store.setExpenses(response.data, response.meta);
+      if (response.meta?.statistics) {
+        store.setStatistics(response.meta.statistics);
+      }
+    }
+  }, [expensesQuery.data]);
+
+  useEffect(() => {
+    if (expensesQuery.isError && expensesQuery.error) {
+      store.setError(
+        expensesQuery.error?.response?.data?.message ||
+          expensesQuery.error.message ||
+          "Failed to fetch expenses"
+      );
+    }
+  }, [expensesQuery.isError, expensesQuery.error]);
+
+  useEffect(() => {
+    const response = expenseQuery.data;
+    if (response?.success) {
+      store.setCurrentExpense(response.data);
+    }
+  }, [expenseQuery.data]);
+
+  useEffect(() => {
+    if (expenseQuery.isError && expenseQuery.error) {
+      store.setError(
+        expenseQuery.error?.response?.data?.message ||
+          expenseQuery.error.message ||
+          "Failed to fetch expense"
+      );
+    }
+  }, [expenseQuery.isError, expenseQuery.error]);
+
+  useEffect(() => {
+    const response = summaryQuery.data;
+    if (response?.success) {
+      store.setSummary(response.data);
+    }
+  }, [summaryQuery.data]);
+
+  useEffect(() => {
+    if (summaryQuery.isError && summaryQuery.error) {
+      store.setError(
+        summaryQuery.error?.response?.data?.message ||
+          summaryQuery.error.message ||
+          "Failed to fetch summary"
+      );
+    }
+  }, [summaryQuery.isError, summaryQuery.error]);
+
+  useEffect(() => {
+    const response = categoriesQuery.data;
+    if (response?.success) {
+      store.setCategories(response.data);
+    }
+  }, [categoriesQuery.data]);
+
+  useEffect(() => {
+    if (categoriesQuery.isError && categoriesQuery.error) {
+      store.setError(
+        categoriesQuery.error?.response?.data?.message ||
+          categoriesQuery.error.message ||
+          "Failed to fetch categories"
+      );
+    }
+  }, [categoriesQuery.isError, categoriesQuery.error]);
+
+  useEffect(() => {
+    const response = monthlyQuery.data;
+    if (response?.success) {
+      store.setMonthlyData(response.data);
+    }
+  }, [monthlyQuery.data]);
+
+  useEffect(() => {
+    if (monthlyQuery.isError && monthlyQuery.error) {
+      store.setError(
+        monthlyQuery.error?.response?.data?.message ||
+          monthlyQuery.error.message ||
+          "Failed to fetch monthly data"
+      );
+    }
+  }, [monthlyQuery.isError, monthlyQuery.error]);
+
+  useEffect(() => {
+    const response = statisticsQuery.data;
+    if (response?.success) {
+      store.setStatistics(response.data);
+    }
+  }, [statisticsQuery.data]);
+
+  useEffect(() => {
+    if (statisticsQuery.isError && statisticsQuery.error) {
+      store.setError(
+        statisticsQuery.error?.response?.data?.message ||
+          statisticsQuery.error.message ||
+          "Failed to fetch statistics"
+      );
+    }
+  }, [statisticsQuery.isError, statisticsQuery.error]);
+
+  useEffect(() => {
+    if (totalQuery.isError && totalQuery.error) {
+      store.setError(
+        totalQuery.error?.response?.data?.message ||
+          totalQuery.error.message ||
+          "Failed to fetch total"
+      );
+    }
+  }, [totalQuery.isError, totalQuery.error]);
 
   // ============ Mutations ============
 
@@ -232,32 +300,42 @@ export const useExpenses = () => {
 
   // ============ API Methods ============
 
+  // These are plain (non-hook) methods that activate the matching top-level
+  // query above; results are synced to the store by the effects above.
+
   const getExpenses = (projectId, params = {}) => {
-    return getExpensesQuery(projectId, params);
+    store.clearError();
+    setActive({ type: "list", projectId, expenseId: null, params });
   };
 
   const getExpense = (expenseId) => {
-    return getExpenseQuery(expenseId);
+    store.clearError();
+    setActive({ type: "detail", projectId: null, expenseId, params: {} });
   };
 
   const getSummary = (projectId, params = {}) => {
-    return getSummaryQuery(projectId, params);
+    store.clearError();
+    setActive({ type: "summary", projectId, expenseId: null, params });
   };
 
   const getCategories = (projectId, params = {}) => {
-    return getCategoriesQuery(projectId, params);
+    store.clearError();
+    setActive({ type: "categories", projectId, expenseId: null, params });
   };
 
   const getMonthly = (projectId, params = {}) => {
-    return getMonthlyQuery(projectId, params);
+    store.clearError();
+    setActive({ type: "monthly", projectId, expenseId: null, params });
   };
 
   const getStatistics = (projectId) => {
-    return getStatisticsQuery(projectId);
+    store.clearError();
+    setActive({ type: "statistics", projectId, expenseId: null, params: {} });
   };
 
   const getTotal = (projectId, params = {}) => {
-    return getTotalQuery(projectId, params);
+    store.clearError();
+    setActive({ type: "total", projectId, expenseId: null, params });
   };
 
   const createExpense = async (projectId, data) => {
@@ -332,12 +410,13 @@ export const useExpenses = () => {
     filters: store.filters,
 
     // Query loading states
-    isExpensesLoading: getExpensesQuery("", {}).isLoading,
-    isExpenseLoading: getExpenseQuery("").isLoading,
-    isSummaryLoading: getSummaryQuery("").isLoading,
-    isCategoriesLoading: getCategoriesQuery("").isLoading,
-    isMonthlyLoading: getMonthlyQuery("").isLoading,
-    isStatisticsLoading: getStatisticsQuery("").isLoading,
+    isExpensesLoading: expensesQuery.isLoading,
+    isExpenseLoading: expenseQuery.isLoading,
+    isSummaryLoading: summaryQuery.isLoading,
+    isCategoriesLoading: categoriesQuery.isLoading,
+    isMonthlyLoading: monthlyQuery.isLoading,
+    isStatisticsLoading: statisticsQuery.isLoading,
+    isTotalLoading: totalQuery.isLoading,
 
     // Mutation loading states
     isCreating: createExpenseMutation.isPending,

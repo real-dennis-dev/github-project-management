@@ -5,7 +5,9 @@ import { LoadingSpinner, Alert, Badge } from "../common";
 import { Target, CheckCircle, Clock, FileText, TrendingUp } from "lucide-react";
 
 const VisionStatistics = () => {
-  const { statistics, isStatisticsLoading, error, clearError } = useVision();
+  const { statistics, isStatisticsLoading, error, clearError } = useVision({
+    enableStatistics: true,
+  });
 
   if (isStatisticsLoading && !statistics) {
     return <LoadingSpinner size="md" className="my-4" />;

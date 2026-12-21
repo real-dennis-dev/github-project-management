@@ -183,7 +183,7 @@ const Changelog = () => {
       security: "bg-warning/10 text-warning",
       major: "bg-primary-500/10 text-primary-500",
       minor: "bg-secondary-400/10 text-secondary-400",
-      patch: "bg-neutral-100 dark:bg-neutral-800 text-neutral-500",
+      patch: "bg-neutral-200 text-neutral-500",
     };
     return colors[type] || colors.patch;
   };
@@ -203,15 +203,15 @@ const Changelog = () => {
 
   const getVersionBadge = (type) => {
     const badges = {
-      major: "bg-primary-500 text-white",
-      minor: "bg-secondary-400 text-white",
-      patch: "bg-neutral-500 text-white",
+      major: "bg-primary-500 text-brand-black",
+      minor: "bg-secondary-400 text-brand-black",
+      patch: "bg-neutral-500 text-brand-black",
     };
     return badges[type] || badges.patch;
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="text-center mb-12">
@@ -221,10 +221,10 @@ const Changelog = () => {
               Changelog
             </span>
           </div>
-          <h1 className="text-4xl font-bold text-neutral-900 dark:text-white mb-4">
+          <h1 className="text-4xl font-bold text-neutral-900 mb-4">
             Product Updates
           </h1>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400">
+          <p className="text-lg text-neutral-600">
             All the latest features, improvements, and fixes
           </p>
         </div>
@@ -234,7 +234,7 @@ const Changelog = () => {
           {releases.map((release, index) => (
             <div
               key={index}
-              className="bg-white dark:bg-neutral-900 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 overflow-hidden"
+              className="bg-neutral-200 rounded-xl shadow-sm border border-neutral-300 overflow-hidden"
             >
               {/* Release Header */}
               <button
@@ -243,7 +243,7 @@ const Changelog = () => {
                     expandedVersion === release.version ? null : release.version
                   )
                 }
-                className="w-full text-left p-6 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
+                className="w-full text-left p-6 hover:bg-neutral-200 transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
@@ -266,14 +266,14 @@ const Changelog = () => {
                         >
                           v{release.version}
                         </span>
-                        <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                        <span className="text-sm text-neutral-500">
                           {release.date}
                         </span>
                       </div>
-                      <h2 className="text-xl font-bold text-neutral-900 dark:text-white mt-1">
+                      <h2 className="text-xl font-bold text-neutral-900 mt-1">
                         {release.title}
                       </h2>
-                      <p className="text-neutral-600 dark:text-neutral-400 text-sm mt-1">
+                      <p className="text-neutral-600 text-sm mt-1">
                         {release.description}
                       </p>
                     </div>
@@ -291,8 +291,8 @@ const Changelog = () => {
 
               {/* Release Details */}
               {expandedVersion === release.version && (
-                <div className="px-6 pb-6 border-t border-neutral-200 dark:border-neutral-800 pt-4">
-                  <h3 className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-3">
+                <div className="px-6 pb-6 border-t border-neutral-300 pt-4">
+                  <h3 className="text-sm font-semibold text-neutral-700 mb-3">
                     Changes
                   </h3>
                   <ul className="space-y-3">
@@ -309,10 +309,10 @@ const Changelog = () => {
                           />
                         </span>
                         <div>
-                          <span className="font-medium text-neutral-900 dark:text-white">
+                          <span className="font-medium text-neutral-900">
                             {change.title}
                           </span>
-                          <p className="text-neutral-600 dark:text-neutral-400">
+                          <p className="text-neutral-600">
                             {change.description}
                           </p>
                         </div>
@@ -326,8 +326,8 @@ const Changelog = () => {
         </div>
 
         {/* Subscribe */}
-        <div className="mt-12 p-6 bg-primary-500/5 dark:bg-primary-500/10 rounded-xl border border-primary-500/20 text-center">
-          <p className="text-neutral-600 dark:text-neutral-400">
+        <div className="mt-12 p-6 bg-primary-500/10 rounded-xl border border-primary-500/20 text-center">
+          <p className="text-neutral-600">
             Stay up to date with our latest releases.
             <a
               href="#"

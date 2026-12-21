@@ -81,7 +81,7 @@ export const Pagination = ({
             rounded px-3 py-1 text-sm transition-colors
             ${
               pageNumber === currentPage
-                ? "bg-primary-500 text-neutral-100"
+                ? "bg-primary-500 text-brand-black"
                 : "text-neutral-600 hover:bg-neutral-200"
             }
             ${

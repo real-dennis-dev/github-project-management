@@ -1,5 +1,6 @@
 // src/routes/releasesRoutes.jsx
 import React from "react";
+import { useParams } from "react-router-dom";
 
 // Direct imports
 import ReleasesDashboard from "../components/releases/ReleasesDashboard";
@@ -13,6 +14,21 @@ import MilestoneDetail from "../components/releases/MilestoneDetail";
 import MilestoneStats from "../components/releases/MilestoneStats";
 import BulkUpdateProgress from "../components/releases/BulkUpdateProgress";
 
+// Reads :projectId from the route and passes it to project-scoped pages
+const withProjectId = (Component) => {
+  const Wrapper = () => {
+    const { projectId } = useParams();
+    return <Component projectId={projectId} />;
+  };
+  return Wrapper;
+};
+
+const ReleaseListPage = withProjectId(ReleaseList);
+const ReleaseStatsPage = withProjectId(ReleaseStats);
+const MilestoneListPage = withProjectId(MilestoneList);
+const MilestoneStatsPage = withProjectId(MilestoneStats);
+const BulkUpdateProgressPage = withProjectId(BulkUpdateProgress);
+
 const releasesRoutes = [
   // Top-level dashboard
   {
@@ -23,7 +39,7 @@ const releasesRoutes = [
   // ========== Project-scoped routes ==========
   {
     path: "projects/:projectId/releases",
-    element: <ReleaseList />,
+    element: <ReleaseListPage />,
   },
   {
     path: "projects/:projectId/releases/create",
@@ -31,12 +47,12 @@ const releasesRoutes = [
   },
   {
     path: "projects/:projectId/releases/stats",
-    element: <ReleaseStats />,
+    element: <ReleaseStatsPage />,
   },
 
   {
     path: "projects/:projectId/milestones",
-    element: <MilestoneList />,
+    element: <MilestoneListPage />,
   },
   {
     path: "projects/:projectId/milestones/create",
@@ -44,11 +60,11 @@ const releasesRoutes = [
   },
   {
     path: "projects/:projectId/milestones/stats",
-    element: <MilestoneStats />,
+    element: <MilestoneStatsPage />,
   },
   {
     path: "projects/:projectId/milestones/bulk-update",
-    element: <BulkUpdateProgress />,
+    element: <BulkUpdateProgressPage />,
   },
 
   // ========== By ID routes ==========

@@ -69,10 +69,10 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
           <Shield className="w-4 h-4" />
           Project Governance
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
           Decisions & Risks
         </h1>
-        <p className="mt-3 text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl">
+        <p className="mt-3 text-lg text-neutral-600 max-w-2xl">
           Capture important decisions and manage risks in one place. Keep your
           project transparent, auditable, and under control.
         </p>
@@ -87,7 +87,7 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
           return (
             <div
               key={section.title}
-              className="group relative flex flex-col bg-neutral-50 dark:bg-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-700 p-6 sm:p-8 hover:border-primary-400 dark:hover:border-primary-500 transition-all duration-200 hover:shadow-lg hover:shadow-primary-500/5"
+              className="group relative flex flex-col bg-neutral-200 rounded-2xl border border-neutral-300 p-6 sm:p-8 hover:border-primary-400 dark:hover:border-primary-500 transition-all duration-200 hover:shadow-lg hover:shadow-primary-500/5"
             >
               <div className="flex items-start gap-4">
                 <div
@@ -96,17 +96,17 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
                     ${
                       isPrimary
                         ? "bg-primary-500/10 text-primary-600 dark:text-primary-400"
-                        : "bg-warning-500/10 text-warning-600 dark:text-warning-400"
+                        : "bg-warning/10 text-warning"
                     }
                   `}
                 >
                   <Icon className="w-7 h-7" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+                  <h2 className="text-xl font-semibold text-neutral-900">
                     {section.title}
                   </h2>
-                  <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
                     {section.description}
                   </p>
                 </div>
@@ -116,12 +116,12 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
                 {section.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-300"
+                    className="flex items-center gap-2 text-sm text-neutral-700"
                   >
                     <span
                       className={`
                         w-1.5 h-1.5 rounded-full flex-shrink-0
-                        ${isPrimary ? "bg-primary-500" : "bg-warning-500"}
+                        ${isPrimary ? "bg-primary-500" : "bg-warning"}
                       `}
                     />
                     {feature}
@@ -129,7 +129,7 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
                 ))}
               </ul>
 
-              <div className="mt-8 pt-4 border-t border-neutral-200 dark:border-neutral-700">
+              <div className="mt-8 pt-4 border-t border-neutral-300">
                 <Link to={section.href} className="block">
                   <Button
                     variant={isPrimary ? "primary" : "outline"}
@@ -149,14 +149,14 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Link
           to={`${basePath}/decisions`}
-          className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 hover:border-primary-400 dark:hover:border-primary-500 transition-colors"
+          className="flex items-center gap-3 p-4 rounded-xl bg-neutral-200 border border-neutral-300 hover:border-primary-400 dark:hover:border-primary-500 transition-colors"
         >
           <FileText className="w-5 h-5 text-primary-500" />
           <div>
-            <div className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+            <div className="text-sm font-medium text-neutral-900">
               Decision Log
             </div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="text-xs text-neutral-500">
               View all decisions
             </div>
           </div>
@@ -164,14 +164,14 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
 
         <Link
           to={`${basePath}/risks`}
-          className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 hover:border-primary-400 dark:hover:border-primary-500 transition-colors"
+          className="flex items-center gap-3 p-4 rounded-xl bg-neutral-200 border border-neutral-300 hover:border-primary-400 dark:hover:border-primary-500 transition-colors"
         >
-          <AlertTriangle className="w-5 h-5 text-warning-500" />
+          <AlertTriangle className="w-5 h-5 text-warning" />
           <div>
-            <div className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+            <div className="text-sm font-medium text-neutral-900">
               Risk Register
             </div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="text-xs text-neutral-500">
               View & manage risks
             </div>
           </div>
@@ -179,14 +179,14 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
 
         <Link
           to={`${basePath}/risks`}
-          className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 hover:border-primary-400 dark:hover:border-primary-500 transition-colors"
+          className="flex items-center gap-3 p-4 rounded-xl bg-neutral-200 border border-neutral-300 hover:border-primary-400 dark:hover:border-primary-500 transition-colors"
         >
-          <LayoutGrid className="w-5 h-5 text-neutral-500 dark:text-neutral-400" />
+          <LayoutGrid className="w-5 h-5 text-neutral-500" />
           <div>
-            <div className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+            <div className="text-sm font-medium text-neutral-900">
               Risk Matrix
             </div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="text-xs text-neutral-500">
               Visual risk overview
             </div>
           </div>
@@ -194,11 +194,11 @@ const DecisionRisksHome = ({ projectId: projectIdProp }) => {
       </div>
 
       {/* Optional tip / info */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-4 rounded-xl bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-4 rounded-xl bg-neutral-200/80 border border-neutral-300">
         <Badge variant="info" size="sm">
           Tip
         </Badge>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="text-sm text-neutral-600">
           Use Decisions to document why choices were made. Use Risks to track
           what could go wrong and how you plan to handle it. Both feed into
           better project visibility and accountability.

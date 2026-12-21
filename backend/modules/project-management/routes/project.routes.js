@@ -266,7 +266,7 @@ router.delete(
 
 /**
  * @swagger
- * /api/projects/{id}/analytics:
+ * /api/projects/{id}/stats:
  *   get:
  *     summary: Get project analytics
  *     tags: [Projects]

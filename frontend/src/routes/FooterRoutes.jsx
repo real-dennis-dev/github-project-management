@@ -1,7 +1,6 @@
-// src/components/footer/FooterRoutes.jsx
+// src/routes/FooterRoutes.jsx
 
 import React from "react";
-import { Routes, Route } from "react-router-dom";
 
 // Import all footer-related components
 import Features from "../components/layout/footer/Features";
@@ -13,13 +12,13 @@ import Contact from "../components/layout/footer/Contact";
 
 // Legal pages (placeholder components)
 const PrivacyPolicy = () => (
-  <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 py-16 px-4">
-    <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-900 rounded-2xl shadow-lg p-8">
-      <h1 className="text-3xl font-bold text-neutral-900 dark:text-white mb-6">
+  <div className="min-h-screen bg-neutral-50 py-16 px-4">
+    <div className="max-w-4xl mx-auto bg-neutral-200 border border-neutral-300 rounded-2xl p-8">
+      <h1 className="text-3xl font-bold text-neutral-900 mb-6">
         Privacy Policy
       </h1>
       <div className="prose dark:prose-invert max-w-none">
-        <p className="text-neutral-600 dark:text-neutral-400">
+        <p className="text-neutral-600">
           Last updated: January 2024
         </p>
         <h2>Information We Collect</h2>
@@ -53,13 +52,13 @@ const PrivacyPolicy = () => (
 );
 
 const TermsOfService = () => (
-  <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 py-16 px-4">
-    <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-900 rounded-2xl shadow-lg p-8">
-      <h1 className="text-3xl font-bold text-neutral-900 dark:text-white mb-6">
+  <div className="min-h-screen bg-neutral-50 py-16 px-4">
+    <div className="max-w-4xl mx-auto bg-neutral-200 border border-neutral-300 rounded-2xl p-8">
+      <h1 className="text-3xl font-bold text-neutral-900 mb-6">
         Terms of Service
       </h1>
       <div className="prose dark:prose-invert max-w-none">
-        <p className="text-neutral-600 dark:text-neutral-400">
+        <p className="text-neutral-600">
           Last updated: January 2024
         </p>
         <h2>Acceptance of Terms</h2>
@@ -94,29 +93,17 @@ const TermsOfService = () => (
   </div>
 );
 
-const FooterRoutes = () => {
-  return (
-    <Routes>
-      {/* Main footer links */}
-      <Route path="/features" element={<Features />} />
-      <Route path="/pricing" element={<Pricing />} />
-      <Route path="/docs" element={<Docs />} />
-      <Route path="/docs/*" element={<Docs />} />
-      <Route path="/changelog" element={<Changelog />} />
-
-      {/* Support links */}
-      <Route path="/help" element={<HelpCenter />} />
-      <Route path="/help/*" element={<HelpCenter />} />
-      <Route path="/contact" element={<Contact />} />
-
-      {/* Legal pages */}
-      <Route path="/privacy" element={<PrivacyPolicy />} />
-      <Route path="/terms" element={<TermsOfService />} />
-
-      {/* Redirect */}
-      <Route path="*" element={<div>Page not found</div>} />
-    </Routes>
-  );
-};
+const FooterRoutes = [
+  { path: "/features", element: <Features /> },
+  { path: "/pricing", element: <Pricing /> },
+  { path: "/docs", element: <Docs /> },
+  { path: "/docs/*", element: <Docs /> },
+  { path: "/changelog", element: <Changelog /> },
+  { path: "/help", element: <HelpCenter /> },
+  { path: "/help/*", element: <HelpCenter /> },
+  { path: "/contact", element: <Contact /> },
+  { path: "/privacy", element: <PrivacyPolicy /> },
+  { path: "/terms", element: <TermsOfService /> },
+];
 
 export default FooterRoutes;

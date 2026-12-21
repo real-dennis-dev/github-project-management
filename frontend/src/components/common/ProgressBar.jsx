@@ -29,7 +29,7 @@ export const ProgressBar = ({
       {showLabel && (
         <div className="mb-1 flex items-center justify-between text-sm">
           {label && <span className="text-neutral-600">{label}</span>}
-          <span className="font-weight-medium text-neutral-700">
+          <span className="font-medium text-neutral-700">
             {Math.round(percentage)}%
           </span>
         </div>

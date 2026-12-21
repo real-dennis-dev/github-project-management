@@ -5,7 +5,7 @@ import { LoadingSpinner, Alert, Badge, ProgressBar } from "../common";
 import { AlertTriangle, CheckCircle, Clock, TrendingUp } from "lucide-react";
 
 const TechDebtScore = ({ projectId }) => {
-  const { getScore, score, isLoading, error, clearError } = useTechDebt();
+  const { getScore, score, isScoreLoading, error, clearError } = useTechDebt();
 
   useEffect(() => {
     if (projectId) {
@@ -13,7 +13,7 @@ const TechDebtScore = ({ projectId }) => {
     }
   }, [projectId]);
 
-  if (isLoading) {
+  if (isScoreLoading) {
     return <LoadingSpinner size="lg" className="my-8" />;
   }
 

@@ -15,7 +15,7 @@ const securityMiddleware = require("./common/middleware/security.middleware");
 const dataMiddleware = require("./common/middleware/data.middleware");
 
 // Routes
-// const AIAssistantRoutes = require("./modules/ai-assistant/routes/ai-assistant.routes");
+const AIAssistantRoutes = require("./modules/ai-assistant/routes/ai-assistant.routes");
 const authRoutes = require("./modules/auth/routes/auth.routes");
 const dailyJournalRoutes = require("./modules/daily-journal/routes/daily-journal.routes");
 const decisionRisksRoutes = require("./modules/decisions-risks/routes/decision-risks.routes");
@@ -29,6 +29,7 @@ const projectRoutes = require("./modules/project-management/routes/project.route
 const releaseMilestoneRoutes = require("./modules/releases-milestones/routes/release-milestone.routes");
 const techDebtRoutes = require("./modules/tech-debt/routes/tech-debt.routes");
 const visionBoardRoutes = require("./modules/vision-board/routes/vision-board");
+const subscriptionRoutes = require("./modules/subscription/routes");
 
 // Logger
 const logger = require("./common/config/logger");
@@ -138,8 +139,9 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // =======================
 // API Routes
 // =======================
-// AI Assistant
-// app.use("/api/ai", AIAssistantRoutes);
+// AI Assistant (routes define /ai/... and /projects/:projectId/ai/... paths,
+// mounted at /api so e.g. GET /api/ai/status works)
+app.use("/api", AIAssistantRoutes);
 
 // Authentication
 app.use("/api/auth", authRoutes);
@@ -161,6 +163,10 @@ app.use("/api", projectRoutes);
 app.use("/api", releaseMilestoneRoutes);
 app.use("/api", techDebtRoutes);
 app.use("/api/vision-board", visionBoardRoutes);
+
+// Subscriptions (routes define /subscriptions, /plans and /webhooks paths,
+// mounted at /api so e.g. GET /api/subscriptions/current works)
+app.use("/api", subscriptionRoutes);
 
 // =======================
 // Error Handling

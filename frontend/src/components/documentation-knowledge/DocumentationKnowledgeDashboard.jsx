@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDocumentationKnowledge } from "../../hooks/useDocumentationKnowledge";
+import { useProjectStore } from "../../store/projectStore";
 import { useToast } from "../../hooks/useToast";
 import {
   LoadingSpinner,
@@ -28,13 +29,15 @@ const DocumentationKnowledgeDashboard = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
 
+  const currentProject = useProjectStore((state) => state.currentProject);
+  const projectId = currentProject?.id || currentProject?.project_id;
+
   const limit = 20;
 
   const {
     stats,
     recentItems,
     pagination,
-    isLoading,
     isStatsLoading,
     isStatsFetching,
     error,
@@ -42,9 +45,11 @@ const DocumentationKnowledgeDashboard = () => {
     clearSearch,
     searchResults,
     isSearching,
-    searchDocumentation,
+    search,
     searchKnowledge,
+    setSearchResults,
   } = useDocumentationKnowledge({
+    projectId,
     statsParams: {
       limit,
       offset: (page - 1) * limit,
@@ -53,30 +58,27 @@ const DocumentationKnowledgeDashboard = () => {
     },
   });
 
-  const handleSearch = async (query) => {
-    if (query.trim().length < 2) {
-      clearSearch();
-      return;
-    }
+  const isLoading = isStatsLoading || isStatsFetching;
 
+  const handleSearch = async (query) => {
     setSearchQuery(query);
     try {
-      // Search both documentation and knowledge base
-      const docResults = await searchDocumentation("", { query, limit: 10 });
-      const knowledgeResults = await searchKnowledge({ query, limit: 10 });
-
-      // Combine results
-      const combined = [
-        ...(docResults?.data?.data || []).map((item) => ({
-          ...item,
-          type: "documentation",
-        })),
-        ...(knowledgeResults?.data?.data || []).map((item) => ({
-          ...item,
-          type: "knowledge",
-        })),
-      ];
-      // Store will handle setting search results via the query hooks
+      if (!projectId) {
+        // No project selected: global knowledge-base search only
+        const knowledgeResponse = await searchKnowledge({
+          query,
+          limit: 10,
+        });
+        const knowledgeResults =
+          knowledgeResponse?.data?.data || knowledgeResponse?.data || [];
+        setSearchResults(
+          knowledgeResults.map((item) => ({ ...item, type: "knowledge" }))
+        );
+        return;
+      }
+      // Combined search: documentation + knowledge base, results land in the
+      // store via the hook's search orchestrator.
+      await search(query, { documentationLimit: 10, knowledgeLimit: 10 });
     } catch (err) {
       toast.error("Search failed");
     }

@@ -5,7 +5,8 @@ import { LoadingSpinner, Alert, Badge } from "../common";
 import { DollarSign, TrendingUp, Receipt, Repeat } from "lucide-react";
 
 const ExpenseSummary = ({ projectId, year }) => {
-  const { getSummary, summary, isLoading, error, clearError } = useExpenses();
+  const { getSummary, summary, isSummaryLoading, error, clearError } =
+    useExpenses();
 
   useEffect(() => {
     if (projectId) {
@@ -14,7 +15,7 @@ const ExpenseSummary = ({ projectId, year }) => {
     }
   }, [projectId, year]);
 
-  if (isLoading) {
+  if (isSummaryLoading) {
     return <LoadingSpinner size="md" className="my-4" />;
   }
 
@@ -44,13 +45,13 @@ const ExpenseSummary = ({ projectId, year }) => {
         summary.formatted_average ||
         `$${summary.average?.toFixed(2) || "0.00"}`,
       icon: TrendingUp,
-      color: "text-info-500",
+      color: "text-info",
     },
     {
       label: "Total Expenses",
       value: summary.count || 0,
       icon: Receipt,
-      color: "text-success-500",
+      color: "text-success",
     },
     {
       label: "Recurring",
@@ -58,7 +59,7 @@ const ExpenseSummary = ({ projectId, year }) => {
         ? `$${summary.recurringTotal.toFixed(2)}`
         : "$0.00",
       icon: Repeat,
-      color: "text-warning-500",
+      color: "text-warning",
     },
   ];
 

@@ -11,7 +11,7 @@ export const DateTimePicker = ({
   return (
     <div className={`space-y-2 ${className}`}>
       {label && (
-        <label className="text-sm font-weight-medium text-neutral-700">
+        <label className="text-sm font-medium text-neutral-700">
           {label}
         </label>
       )}

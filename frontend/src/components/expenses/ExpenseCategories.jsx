@@ -8,8 +8,13 @@ import {
 } from "../../utils/expenseValidation";
 
 const ExpenseCategories = ({ projectId, fromDate, toDate }) => {
-  const { getCategories, categories, isCategoriesLoading, error, clearError } =
-    useExpenses();
+  const {
+    getCategories,
+    categories,
+    isCategoriesLoading,
+    error,
+    clearError,
+  } = useExpenses();
 
   useEffect(() => {
     if (projectId) {

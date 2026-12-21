@@ -330,12 +330,12 @@ export const useJournal = (projectId) => {
       "😐": "text-yellow-500",
       "😔": "text-blue-400",
       "😡": "text-red-500",
-      "😴": "text-gray-400",
+      "😴": "text-neutral-400",
       "🤔": "text-purple-400",
       "🎉": "text-yellow-400",
       "😰": "text-orange-400",
     };
-    return colors[mood] || "text-gray-400";
+    return colors[mood] || "text-neutral-400";
   };
 
   const getMoodBgColor = (mood) => {
@@ -344,12 +344,12 @@ export const useJournal = (projectId) => {
       "😐": "bg-yellow-500/10",
       "😔": "bg-blue-500/10",
       "😡": "bg-red-500/10",
-      "😴": "bg-gray-500/10",
+      "😴": "bg-neutral-500/10",
       "🤔": "bg-purple-500/10",
       "🎉": "bg-yellow-500/10",
       "😰": "bg-orange-500/10",
     };
-    return colors[mood] || "bg-gray-500/10";
+    return colors[mood] || "bg-neutral-500/10";
   };
 
   return {

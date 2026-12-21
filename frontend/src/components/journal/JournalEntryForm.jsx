@@ -125,7 +125,7 @@ const JournalEntryForm = () => {
           >
             <ArrowLeft className="w-5 h-5" />
           </Button>
-          <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+          <h1 className="text-2xl font-bold text-neutral-900">
             {isEdit ? "Edit Journal Entry" : "New Journal Entry"}
           </h1>
         </div>
@@ -155,7 +155,7 @@ const JournalEntryForm = () => {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Date */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-1">
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
             Date
           </label>
           <div className="relative">
@@ -178,7 +178,7 @@ const JournalEntryForm = () => {
 
         {/* Mood Selection */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+          <label className="block text-sm font-medium text-neutral-700 mb-2">
             How are you feeling today?
           </label>
           <div className="flex flex-wrap gap-3">
@@ -195,12 +195,12 @@ const JournalEntryForm = () => {
                   ${
                     formData.mood === mood
                       ? "border-primary-500 bg-primary-500/10"
-                      : "border-neutral-200 dark:border-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-400"
+                      : "border-neutral-300 hover:border-neutral-400"
                   }
                 `}
               >
                 <span className="text-xl">{mood}</span>
-                <span className="text-sm text-neutral-700 dark:text-neutral-600">
+                <span className="text-sm text-neutral-700">
                   {getMoodLabel(mood)}
                 </span>
                 {formData.mood === mood && (
@@ -218,7 +218,7 @@ const JournalEntryForm = () => {
 
         {/* Finished Today */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-1">
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
             What did you finish today?
           </label>
           <Textarea
@@ -242,7 +242,7 @@ const JournalEntryForm = () => {
 
         {/* Problems */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-1">
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
             What problems did you face?
           </label>
           <Textarea
@@ -266,7 +266,7 @@ const JournalEntryForm = () => {
 
         {/* Tomorrow Plan */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-1">
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
             What are you planning for tomorrow?
           </label>
           <Textarea
@@ -290,7 +290,7 @@ const JournalEntryForm = () => {
 
         {/* Notes */}
         <div>
-          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-1">
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
             Additional Notes
           </label>
           <Textarea
@@ -311,7 +311,7 @@ const JournalEntryForm = () => {
         </div>
 
         {/* Form Actions */}
-        <div className="flex items-center gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-300">
+        <div className="flex items-center gap-4 pt-4 border-t border-neutral-300">
           <Button type="submit" disabled={isCreating || isUpdating}>
             <Save className="w-4 h-4 mr-2" />
             {isEdit ? "Update Entry" : "Create Entry"}

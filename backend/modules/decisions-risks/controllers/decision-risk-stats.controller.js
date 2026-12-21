@@ -24,7 +24,11 @@ class DecisionRiskStatsController {
         return ResponseUtils.sendValidationError(res, error.details);
       }
 
-      const stats = await DecisionRiskStatsService.getDecisionRiskStats(value);
+      const stats = await DecisionRiskStatsService.getDecisionRiskStats(
+        value,
+        req.user?.id,
+        req.user?.role
+      );
 
       return ResponseUtils.sendSuccess(
         res,

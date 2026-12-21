@@ -1,13 +1,15 @@
 import React from "react";
 
+// Card chrome follows the design system: canvas surface, 1px hairline border,
+// rounded-lg (8px). Hairlines are the elevation system — no soft shadows.
 const Card = ({ children, className = "", hoverable = true }) => {
   return (
     <div
       className={`
-      bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden
+      bg-neutral-100 border border-neutral-300 rounded-lg overflow-hidden
       ${
         hoverable
-          ? "transition-all duration-200 hover:shadow-xl transform hover:-translate-y-1"
+          ? "transition-all duration-200 hover:border-neutral-400 hover:bg-neutral-200"
           : ""
       }
       ${className}
@@ -21,7 +23,7 @@ const Card = ({ children, className = "", hoverable = true }) => {
 export const CardHeader = ({ children, className = "" }) => {
   return (
     <div
-      className={`px-6 py-4 border-b border-gray-200 dark:border-gray-700 ${className}`}
+      className={`px-6 py-4 border-b border-neutral-300 ${className}`}
     >
       {children}
     </div>
@@ -35,7 +37,7 @@ export const CardBody = ({ children, className = "" }) => {
 export const CardFooter = ({ children, className = "" }) => {
   return (
     <div
-      className={`px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 ${className}`}
+      className={`px-6 py-4 border-t border-neutral-300 bg-neutral-200 ${className}`}
     >
       {children}
     </div>

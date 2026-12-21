@@ -4,11 +4,15 @@ const logger = require("../../../common/config/logger");
 class DocumentationKnowledgeStatsService {
   /**
    * Get aggregated stats + combined latest items for the dashboard
-   * (all documentation across every project + all knowledge-base entries)
+   * (documentation scoped to the projects owned by the authenticated
+   * user unless admin + all knowledge-base entries, which have no
+   * project/owner association).
    * @param {Object} options - Pagination & sort options
+   * @param {string} [userId] Authenticated user id (for tenant scoping)
+   * @param {string} [userRole] Authenticated user role
    * @returns {Promise<Object>}
    */
-  async getStats(options = {}) {
+  async getStats(options = {}, userId, userRole) {
     try {
       const {
         limit = 20,
@@ -17,6 +21,24 @@ class DocumentationKnowledgeStatsService {
         sortOrder = "desc",
       } = options;
 
+      // Tenant scoping: resolve the project ids owned by the user
+      // unless the caller is an admin.
+      let ownerProjectIds = null;
+
+      if (userId && userRole !== "admin") {
+        const { data: ownedProjects, error: ownerError } = await db
+          .from("projects")
+          .select("id")
+          .eq("owner_id", userId);
+
+        if (ownerError) throw ownerError;
+
+        ownerProjectIds = (ownedProjects || []).map((project) => project.id);
+      }
+
+      const scopeDocumentation = (query) =>
+        ownerProjectIds ? query.in("project_id", ownerProjectIds) : query;
+
       // ---------- 1. Aggregate Stats ----------
       const [
         { count: totalDocs, error: docsCountError },
@@ -24,25 +46,26 @@ class DocumentationKnowledgeStatsService {
         { data: docsByType, error: docsByTypeError },
         { data: knowledgeByCategory, error: knowledgeByCategoryError },
       ] = await Promise.all([
-        db.from("documentation").select("*", { count: "exact", head: true }),
+        scopeDocumentation(
+          db.from("documentation").select("*", { count: "exact", head: true })
+        ),
         db.from("knowledge_base").select("*", { count: "exact", head: true }),
-        db
-          .from("documentation")
-          .select("doc_type")
-          .then(async ({ data, error }) => {
-            if (error) return { data: null, error };
-            const counts = {};
-            (data || []).forEach((row) => {
-              counts[row.doc_type] = (counts[row.doc_type] || 0) + 1;
-            });
-            return {
-              data: Object.entries(counts).map(([type, count]) => ({
-                type,
-                count,
-              })),
-              error: null,
-            };
-          }),
+        scopeDocumentation(
+          db.from("documentation").select("doc_type")
+        ).then(async ({ data, error }) => {
+          if (error) return { data: null, error };
+          const counts = {};
+          (data || []).forEach((row) => {
+            counts[row.doc_type] = (counts[row.doc_type] || 0) + 1;
+          });
+          return {
+            data: Object.entries(counts).map(([type, count]) => ({
+              type,
+              count,
+            })),
+            error: null,
+          };
+        }),
         db
           .from("knowledge_base")
           .select("category")
@@ -79,18 +102,22 @@ class DocumentationKnowledgeStatsService {
         { count: docsLast30 },
         { count: knowledgeLast30 },
       ] = await Promise.all([
-        db
-          .from("documentation")
-          .select("*", { count: "exact", head: true })
-          .gte("updated_at", sevenDaysAgo.toISOString()),
+        scopeDocumentation(
+          db
+            .from("documentation")
+            .select("*", { count: "exact", head: true })
+            .gte("updated_at", sevenDaysAgo.toISOString())
+        ),
         db
           .from("knowledge_base")
           .select("*", { count: "exact", head: true })
           .gte("updated_at", sevenDaysAgo.toISOString()),
-        db
-          .from("documentation")
-          .select("*", { count: "exact", head: true })
-          .gte("updated_at", thirtyDaysAgo.toISOString()),
+        scopeDocumentation(
+          db
+            .from("documentation")
+            .select("*", { count: "exact", head: true })
+            .gte("updated_at", thirtyDaysAgo.toISOString())
+        ),
         db
           .from("knowledge_base")
           .select("*", { count: "exact", head: true })
@@ -129,13 +156,15 @@ class DocumentationKnowledgeStatsService {
         { data: docs, error: docsError },
         { data: knowledge, error: knowledgeError },
       ] = await Promise.all([
-        db
-          .from("documentation")
-          .select(
-            "id, project_id, title, doc_type, tags, version, created_at, updated_at"
-          )
-          .order(sortBy, { ascending: sortOrder === "asc" })
-          .limit(fetchLimit),
+        scopeDocumentation(
+          db
+            .from("documentation")
+            .select(
+              "id, project_id, title, doc_type, tags, version, created_at, updated_at"
+            )
+            .order(sortBy, { ascending: sortOrder === "asc" })
+            .limit(fetchLimit)
+        ),
         db
           .from("knowledge_base")
           .select(

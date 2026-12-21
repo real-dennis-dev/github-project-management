@@ -153,10 +153,10 @@ const JournalStats = () => {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+            <h1 className="text-2xl font-bold text-neutral-900">
               Journal Statistics
             </h1>
-            <p className="text-neutral-500 dark:text-neutral-400">
+            <p className="text-neutral-500">
               Analytics and insights from your journal entries
             </p>
           </div>
@@ -178,8 +178,8 @@ const JournalStats = () => {
 
       {/* Date Range */}
       {dateRange && (
-        <div className="bg-neutral-100 dark:bg-neutral-200 rounded-lg p-4 mb-6">
-          <p className="text-sm text-neutral-600 dark:text-neutral-500">
+        <div className="bg-neutral-200 rounded-lg p-4 mb-6">
+          <p className="text-sm text-neutral-600">
             <Calendar className="w-4 h-4 inline mr-2" />
             {dateRange.start} - {dateRange.end} ({dateRange.days} days)
           </p>
@@ -188,13 +188,13 @@ const JournalStats = () => {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm p-4 border border-neutral-200 dark:border-neutral-300">
+        <div className="bg-neutral-200 rounded-lg shadow-sm p-4 border border-neutral-300">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-sm text-neutral-500">
                 Total Entries
               </p>
-              <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+              <p className="text-2xl font-bold text-neutral-900">
                 {totalEntries || 0}
               </p>
             </div>
@@ -202,13 +202,13 @@ const JournalStats = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm p-4 border border-neutral-200 dark:border-neutral-300">
+        <div className="bg-neutral-200 rounded-lg shadow-sm p-4 border border-neutral-300">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-sm text-neutral-500">
                 Current Streak
               </p>
-              <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+              <p className="text-2xl font-bold text-neutral-900">
                 {streak?.currentStreak || 0} days
               </p>
             </div>
@@ -219,10 +219,10 @@ const JournalStats = () => {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm p-4 border border-neutral-200 dark:border-neutral-300">
+        <div className="bg-neutral-200 rounded-lg shadow-sm p-4 border border-neutral-300">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-sm text-neutral-500">
                 Overall Mood
               </p>
               <p
@@ -240,13 +240,13 @@ const JournalStats = () => {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm p-4 border border-neutral-200 dark:border-neutral-300">
+        <div className="bg-neutral-200 rounded-lg shadow-sm p-4 border border-neutral-300">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-sm text-neutral-500">
                 Avg. Mood Score
               </p>
-              <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-800">
+              <p className="text-2xl font-bold text-neutral-900">
                 {moodTrend?.averageScore?.toFixed(1) || "N/A"}
               </p>
             </div>
@@ -262,18 +262,18 @@ const JournalStats = () => {
 
       {/* Mood Distribution */}
       {moodDistribution && Object.keys(moodDistribution).length > 0 && (
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-300 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-800 mb-4">
+        <div className="bg-neutral-200 rounded-lg shadow-sm border border-neutral-300 p-6 mb-6">
+          <h3 className="text-lg font-semibold text-neutral-900 mb-4">
             Mood Distribution
           </h3>
           <div className="space-y-3">
             {Object.entries(moodDistribution).map(([mood, count]) => (
               <div key={mood} className="flex items-center gap-3">
                 <span className="text-xl w-10 text-center">{mood}</span>
-                <span className="text-sm text-neutral-600 dark:text-neutral-500 w-24">
+                <span className="text-sm text-neutral-600 w-24">
                   {getMoodLabel(mood)}
                 </span>
-                <div className="flex-1 h-2 bg-neutral-200 dark:bg-neutral-300 rounded-full overflow-hidden">
+                <div className="flex-1 h-2 bg-neutral-300 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
                       mood === "😊" || mood === "🎉"
@@ -291,7 +291,7 @@ const JournalStats = () => {
                     }}
                   />
                 </div>
-                <span className="text-sm text-neutral-500 dark:text-neutral-400 w-12 text-right">
+                <span className="text-sm text-neutral-500 w-12 text-right">
                   {count}
                 </span>
               </div>
@@ -302,19 +302,19 @@ const JournalStats = () => {
 
       {/* Weekly Summary */}
       {weeklySummary && weeklySummary.hasEntries && weeklySummary.summary && (
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-300 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-800 mb-4">
+        <div className="bg-neutral-200 rounded-lg shadow-sm border border-neutral-300 p-6 mb-6">
+          <h3 className="text-lg font-semibold text-neutral-900 mb-4">
             Weekly Summary
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <p className="text-sm text-neutral-600 dark:text-neutral-500">
+              <p className="text-sm text-neutral-600">
                 Week: {weeklySummary.summary.weekRange?.start} -{" "}
                 {weeklySummary.summary.weekRange?.end}
               </p>
               <div className="mt-2 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-neutral-600 dark:text-neutral-500">
+                  <span className="text-sm text-neutral-600">
                     Completion Rate
                   </span>
                   <span className="text-sm font-medium">
@@ -329,7 +329,7 @@ const JournalStats = () => {
               </div>
               <div className="mt-3 space-y-1">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-neutral-600 dark:text-neutral-500">
+                  <span className="text-neutral-600">
                     Avg. Mood
                   </span>
                   <span className="font-medium">
@@ -337,7 +337,7 @@ const JournalStats = () => {
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-neutral-600 dark:text-neutral-500">
+                  <span className="text-neutral-600">
                     Dominant Mood
                   </span>
                   <span>{weeklySummary.summary.dominantMood || "N/A"}</span>
@@ -345,7 +345,7 @@ const JournalStats = () => {
               </div>
             </div>
             <div>
-              <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-600 mb-2">
+              <h4 className="text-sm font-medium text-neutral-700 mb-2">
                 Key Accomplishments
               </h4>
               <ul className="list-disc list-inside space-y-1">
@@ -353,7 +353,7 @@ const JournalStats = () => {
                   (item, index) => (
                     <li
                       key={index}
-                      className="text-sm text-neutral-600 dark:text-neutral-500"
+                      className="text-sm text-neutral-600"
                     >
                       {item}
                     </li>
@@ -369,8 +369,8 @@ const JournalStats = () => {
             </div>
           </div>
           {weeklySummary.summary.summaryText && (
-            <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-300">
-              <p className="text-sm text-neutral-600 dark:text-neutral-500">
+            <div className="mt-4 pt-4 border-t border-neutral-300">
+              <p className="text-sm text-neutral-600">
                 {weeklySummary.summary.summaryText}
               </p>
             </div>
@@ -380,40 +380,40 @@ const JournalStats = () => {
 
       {/* Completion Stats */}
       {completionStats && (
-        <div className="bg-white dark:bg-neutral-100 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-300 p-6">
-          <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-800 mb-4">
+        <div className="bg-neutral-200 rounded-lg shadow-sm border border-neutral-300 p-6">
+          <h3 className="text-lg font-semibold text-neutral-900 mb-4">
             Entry Completion Stats
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-neutral-50 dark:bg-neutral-200">
+            <div className="flex items-center gap-3 p-3 rounded-lg bg-neutral-100">
               <CheckCircle className="w-5 h-5 text-success" />
               <div>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs text-neutral-500">
                   With Finished
                 </p>
-                <p className="text-lg font-semibold text-neutral-900 dark:text-neutral-800">
+                <p className="text-lg font-semibold text-neutral-900">
                   {completionStats.withFinished || 0}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-neutral-50 dark:bg-neutral-200">
+            <div className="flex items-center gap-3 p-3 rounded-lg bg-neutral-100">
               <AlertCircle className="w-5 h-5 text-warning" />
               <div>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs text-neutral-500">
                   With Problems
                 </p>
-                <p className="text-lg font-semibold text-neutral-900 dark:text-neutral-800">
+                <p className="text-lg font-semibold text-neutral-900">
                   {completionStats.withProblems || 0}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-neutral-50 dark:bg-neutral-200">
+            <div className="flex items-center gap-3 p-3 rounded-lg bg-neutral-100">
               <ClipboardList className="w-5 h-5 text-info" />
               <div>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs text-neutral-500">
                   With Plans
                 </p>
-                <p className="text-lg font-semibold text-neutral-900 dark:text-neutral-800">
+                <p className="text-lg font-semibold text-neutral-900">
                   {completionStats.withPlans || 0}
                 </p>
               </div>

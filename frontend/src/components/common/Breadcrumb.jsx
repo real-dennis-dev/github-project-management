@@ -20,7 +20,7 @@ export const Breadcrumb = ({ items, separator = "/", className = "" }) => {
                 {item.label}
               </a>
             ) : (
-              <span className="text-primary-500 font-weight-medium">
+              <span className="text-primary-500 font-medium">
                 {item.label}
               </span>
             )}

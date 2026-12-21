@@ -115,15 +115,15 @@ const Features = () => {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen bg-neutral-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
             Powerful Features for
             <span className="text-primary-500"> Project Success</span>
           </h1>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
             Everything you need to manage projects efficiently, from planning to
             execution.
           </p>
@@ -134,7 +134,7 @@ const Features = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white dark:bg-neutral-900 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+              className="bg-neutral-200 rounded-xl shadow-sm border border-neutral-300 p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >
               <div
                 className={`w-12 h-12 rounded-lg ${getColorClasses(
@@ -143,10 +143,10 @@ const Features = () => {
               >
                 <FontAwesomeIcon icon={feature.icon} className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-2">
+              <h3 className="text-lg font-semibold text-neutral-900 mb-2">
                 {feature.title}
               </h3>
-              <p className="text-neutral-600 dark:text-neutral-400 text-sm">
+              <p className="text-neutral-600 text-sm">
                 {feature.description}
               </p>
             </div>
@@ -154,17 +154,17 @@ const Features = () => {
         </div>
 
         {/* CTA Section */}
-        <div className="mt-16 text-center bg-primary-500/5 dark:bg-primary-500/10 rounded-2xl p-12 border border-primary-500/20">
-          <h2 className="text-2xl font-bold text-neutral-900 dark:text-white mb-4">
+        <div className="mt-16 text-center bg-primary-500/10 rounded-2xl p-12 border border-primary-500/20">
+          <h2 className="text-2xl font-bold text-neutral-900 mb-4">
             Ready to Get Started?
           </h2>
-          <p className="text-neutral-600 dark:text-neutral-400 mb-6">
+          <p className="text-neutral-600 mb-6">
             Join thousands of teams already using ProjMate to streamline their
             workflows.
           </p>
           <Link
             to="/pricing"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-500 hover:bg-primary-400 text-brand-black font-medium rounded-lg transition-colors"
           >
             View Pricing
             <FontAwesomeIcon icon={faRocket} className="w-4 h-4" />

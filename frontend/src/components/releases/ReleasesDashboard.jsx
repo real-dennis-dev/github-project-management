@@ -628,7 +628,7 @@ const ReleasesDashboard = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-t-lg transition-colors ${
                   activeTab === tab.id
-                    ? "bg-primary-500 text-white"
+                    ? "bg-primary-500 text-brand-black"
                     : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-200"
                 }`}
               >

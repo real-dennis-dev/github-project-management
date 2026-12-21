@@ -21,14 +21,14 @@ export const Comment = ({
             className="h-10 w-10 rounded-full object-cover"
           />
         ) : (
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 text-neutral-100">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 text-brand-black">
             {author.charAt(0).toUpperCase()}
           </div>
         )}
         <div className="flex-1">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-weight-medium text-neutral-800">{author}</h4>
+              <h4 className="font-medium text-neutral-800">{author}</h4>
               {date && <span className="text-xs text-neutral-500">{date}</span>}
             </div>
             {rating && <Rating value={rating} readOnly size="sm" />}

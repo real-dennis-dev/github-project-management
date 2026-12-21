@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useExpensesDashboardStore } from "../store/expensesDashboardStore";
-import expenseService from "../services/expenseService";
+import expenseService from "../services/ExpenseService";
 
 const DASHBOARD_KEYS = {
   dashboard: (params) => ["expenses", "dashboard", params],

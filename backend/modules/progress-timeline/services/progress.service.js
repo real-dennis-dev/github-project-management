@@ -726,10 +726,12 @@ class ProgressService {
     }
   }
   /**
-   * Dashboard: Global progress timeline stats across ALL projects
+   * Dashboard: Global progress timeline stats.
+   * Results are scoped to the projects owned by the authenticated
+   * user unless the user is an admin.
    * Returns aggregated overview + list of project-level stats sorted by latest activity
    */
-  static async getProgressTimelineStats(filters = {}) {
+  static async getProgressTimelineStats(filters = {}, userId, userRole) {
     try {
       const months = parseInt(filters.months) || 12;
       const limit = parseInt(filters.limit) || 20;
@@ -763,6 +765,50 @@ class ProgressService {
         )
         .gte("month_year", dateLimit.toISOString())
         .order("updated_at", { ascending: false });
+
+      // Tenant scoping: restrict to projects owned by the user
+      // unless the caller is an admin.
+      if (userId && userRole !== "admin") {
+        const { data: ownedProjects, error: ownerError } = await supabase
+          .from("projects")
+          .select("id")
+          .eq("owner_id", userId);
+
+        if (ownerError) {
+          throw new Error(
+            `Failed to resolve accessible projects: ${ownerError.message}`
+          );
+        }
+
+        const ownerProjectIds = (ownedProjects || []).map(
+          (project) => project.id
+        );
+
+        // User owns no projects: nothing to report.
+        if (ownerProjectIds.length === 0) {
+          return {
+            success: true,
+            data: {
+              globalStats: {
+                totalProjects: 0,
+                totalEntries: 0,
+                totalFeatures: 0,
+                completedFeatures: 0,
+                overallAverageProgress: 0,
+                completionRate: 0,
+                dateRange: {
+                  from: dateLimit.toISOString().split("T")[0],
+                  to: new Date().toISOString().split("T")[0],
+                },
+              },
+              projects: [],
+              chartData: { labels: [], datasets: [], features: [] },
+            },
+          };
+        }
+
+        query = query.in("project_id", ownerProjectIds);
+      }
 
       const { data: entries, error } = await query;
 

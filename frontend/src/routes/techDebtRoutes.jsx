@@ -1,6 +1,6 @@
 // src/routes/techDebtRoutes.jsx
 import React, { Suspense } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { LoadingSpinner } from "../components/common";
 const AllTechDebtDashboard = React.lazy(() =>
   import("../components/techdebt/AllTechDebtDashboard")
@@ -38,6 +38,19 @@ const LoadingFallback = () => (
     <LoadingSpinner size="lg" />
   </div>
 );
+
+// Reads :projectId from the route and passes it to project-scoped pages
+const withProjectId = (Component) => {
+  const Wrapper = () => {
+    const { projectId } = useParams();
+    return (
+      <Suspense fallback={<LoadingFallback />}>
+        <Component projectId={projectId} />
+      </Suspense>
+    );
+  };
+  return Wrapper;
+};
 
 const techDebtRoutes = [
   {
@@ -90,43 +103,23 @@ const techDebtRoutes = [
   },
   {
     path: "/tech-debt/:projectId/overview",
-    element: (
-      <Suspense fallback={<LoadingFallback />}>
-        <TechDebtOverview />
-      </Suspense>
-    ),
+    element: withProjectId(TechDebtOverview),
   },
   {
     path: "/tech-debt/:projectId/score",
-    element: (
-      <Suspense fallback={<LoadingFallback />}>
-        <TechDebtScore />
-      </Suspense>
-    ),
+    element: withProjectId(TechDebtScore),
   },
   {
     path: "/tech-debt/:projectId/statistics",
-    element: (
-      <Suspense fallback={<LoadingFallback />}>
-        <TechDebtStatistics />
-      </Suspense>
-    ),
+    element: withProjectId(TechDebtStatistics),
   },
   {
     path: "/tech-debt/:projectId/suggestions",
-    element: (
-      <Suspense fallback={<LoadingFallback />}>
-        <RefactoringSuggestions />
-      </Suspense>
-    ),
+    element: withProjectId(RefactoringSuggestions),
   },
   {
     path: "/tech-debt/:projectId/export",
-    element: (
-      <Suspense fallback={<LoadingFallback />}>
-        <TechDebtExport />
-      </Suspense>
-    ),
+    element: withProjectId(TechDebtExport),
   },
   {
     path: "/tech-debt/*",

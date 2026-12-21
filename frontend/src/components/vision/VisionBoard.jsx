@@ -69,7 +69,7 @@ const VisionBoard = () => {
               onClick={() => setViewMode("grid")}
               className={`px-3 py-1.5 text-sm ${
                 viewMode === "grid"
-                  ? "bg-primary-500 text-white"
+                  ? "bg-primary-500 text-brand-black"
                   : "bg-neutral-200 text-neutral-600 hover:bg-neutral-300"
               }`}
             >
@@ -79,7 +79,7 @@ const VisionBoard = () => {
               onClick={() => setViewMode("list")}
               className={`px-3 py-1.5 text-sm ${
                 viewMode === "list"
-                  ? "bg-primary-500 text-white"
+                  ? "bg-primary-500 text-brand-black"
                   : "bg-neutral-200 text-neutral-600 hover:bg-neutral-300"
               }`}
             >

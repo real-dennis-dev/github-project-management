@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import authRoutes from "./routes/authRoutes";
+import authRoutes from "./routes/AuthRoutes";
 import { ProtectedRoute } from "./components/auth";
 import aiRoutes from "./routes/aiRoutes";
 import subscriptionRoutes from "./routes/subscriptionRoutes";
@@ -7,7 +7,7 @@ import { decisionsRisksRoutes } from "./components/decision-risks";
 import documentationKnowledgeRoutes from "./routes/documentationKnowledgeRoutes";
 import journalRoutes from "./routes/journalRoutes";
 import expenseRoutes from "./routes/expenseRoutes";
-import githubRoutes from "./routes/githubRoutes";
+import githubRoutes from "./routes/GitHubRoutes";
 import progressRoutes from "./routes/progressRoutes";
 import projectRoutes from "./routes/projectRoutes";
 import releasesRoutes from "./routes/releasesRoutes";
@@ -28,6 +28,11 @@ const App = () => {
       {/* Render base auth routes (/login, /register, etc.) */}
       {authRoutes.map((route, index) => (
         <Route key={index} path={route.path} element={route.element} />
+      ))}
+
+      {/* Public footer pages (features, pricing, docs, help, contact, legal) */}
+      {FooterRoutes.map((route, index) => (
+        <Route key={`footer-${index}`} path={route.path} element={route.element} />
       ))}
 
       <Route
@@ -146,6 +151,9 @@ const App = () => {
             element={route.element}
           />
         ))}
+
+      {/* Public footer pages (features, pricing, docs, help, legal) */}
+      <Route element={<FooterRoutes />} />
 
       {/* 404 - Not Found */}
       <Route path="*" element={<NotFound />} />

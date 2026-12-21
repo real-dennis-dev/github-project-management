@@ -559,25 +559,23 @@ class GitHubController {
       };
 
       return this.response.sendSuccess(res, {
-        data: {
-          repository: {
-            id: repoData.id,
-            name: repoData.repo_name,
-            owner: repoData.repo_owner,
-            url: repoData.repo_url,
-            defaultBranch: repoData.default_branch,
-            lastSyncedAt: repoData.last_synced_at,
-          },
-          commits: {
-            total: commits.count || 0,
-            stats: commitStats,
-          },
-          branches: {
-            total: branches.count || 0,
-          },
-          pullRequests: prStats,
-          issues: issueStats,
+        repository: {
+          id: repoData.id,
+          name: repoData.repo_name,
+          owner: repoData.repo_owner,
+          url: repoData.repo_url,
+          defaultBranch: repoData.default_branch,
+          lastSyncedAt: repoData.last_synced_at,
         },
+        commits: {
+          total: commits.count || 0,
+          stats: commitStats,
+        },
+        branches: {
+          total: branches.count || 0,
+        },
+        pullRequests: prStats,
+        issues: issueStats,
       });
     } catch (error) {
       logger.error("Error getting repository stats:", error);
@@ -603,9 +601,7 @@ class GitHubController {
         filters
       );
 
-      return this.response.sendSuccess(res, {
-        data: result,
-      });
+      return this.response.sendSuccess(res, result);
     } catch (error) {
       logger.error("Error getting GitHub dashboard stats:", error);
 

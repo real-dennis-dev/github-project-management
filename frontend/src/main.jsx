@@ -8,6 +8,15 @@ import App from "./App";
 
 import "./index.css";
 
+// Bootstrap theme before render: dark is the default experience.
+// Persisted preference wins; also set before first paint to avoid flashes.
+(() => {
+  if (typeof window === "undefined") return;
+  const stored = window.localStorage.getItem("pm-theme");
+  const dark = stored !== null ? stored === "dark" : true;
+  document.documentElement.classList.toggle("dark", dark);
+})();
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

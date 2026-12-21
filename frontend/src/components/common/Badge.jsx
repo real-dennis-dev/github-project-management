@@ -6,12 +6,12 @@ export const Badge = ({
   className = "",
 }) => {
   const variants = {
-    primary: "bg-primary-500 text-neutral-100",
-    secondary: "bg-secondary-500 text-neutral-100",
-    success: "bg-success text-neutral-100",
-    warning: "bg-warning text-neutral-100",
-    error: "bg-error text-neutral-100",
-    info: "bg-info text-neutral-100",
+    primary: "bg-primary-500 text-brand-black",
+    secondary: "bg-secondary-500 text-brand-black",
+    success: "bg-success text-brand-black",
+    warning: "bg-warning text-brand-black",
+    error: "bg-error text-white",
+    info: "bg-info text-white",
     neutral: "bg-neutral-200 text-neutral-700",
   };
 
@@ -24,7 +24,7 @@ export const Badge = ({
   return (
     <span
       className={`
-      inline-flex items-center rounded-full font-weight-medium
+      inline-flex items-center rounded-full font-medium
       ${variants[variant]}
       ${sizes[size]}
       ${className}
